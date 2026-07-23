@@ -270,6 +270,8 @@ class _UniversalQRViewState extends State<UniversalQRView> {
                         );
                       },
                     ),
+                  ],
+                ],
               ),
             ),
           ],
