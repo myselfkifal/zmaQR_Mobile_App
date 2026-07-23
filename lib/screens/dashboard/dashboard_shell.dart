@@ -74,7 +74,7 @@ class _DashboardShellState extends State<DashboardShell> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => const QRScannerView()),
+          MaterialPageRoute(builder: (context) => UniversalQRView(user: _user)),
         );
       },
       child: AnimatedContainer(
@@ -100,7 +100,7 @@ class _DashboardShellState extends State<DashboardShell> {
           border: Border.all(color: Colors.white, width: 4),
         ),
         child: const Icon(
-          Icons.qr_code_scanner,
+          Icons.qr_code_2_rounded,
           color: Colors.white,
           size: 28,
         ),
@@ -137,7 +137,7 @@ class _DashboardShellState extends State<DashboardShell> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                    'Scan',
+                    'Universal',
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
