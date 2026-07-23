@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -28,7 +29,7 @@ class _QRScannerViewState extends State<QRScannerView> {
     if (barcodes.isEmpty) return;
 
     final String? rawValue = barcodes.first.rawValue;
-    if (rawValue == null || !rawValue.contains('ZmaQR Payment Profile')) return;
+    if (rawValue == null || !rawValue.contains('"zmaqr"')) return;
 
     setState(() {
       _isProcessing = true;
@@ -40,33 +41,28 @@ class _QRScannerViewState extends State<QRScannerView> {
 
   void _parseAndShowContact(String payload) {
     try {
-      final lines = payload.split('\n');
-      String name = '';
-      String bankName = '';
-      String accountNumber = '';
-
-      for (var line in lines) {
-        if (line.startsWith('Name: ')) {
-          name = line.substring(6).trim();
-        } else if (line.startsWith('Bank/Wallet: ')) {
-          bankName = line.substring(13).trim();
-        } else if (line.startsWith('Account/IBAN: ')) {
-          accountNumber = line.substring(14).trim();
-        }
-      }
-
-      if (name.isEmpty || bankName.isEmpty || accountNumber.isEmpty) {
+      final Map<String, dynamic> data = json.decode(payload);
+      if (data['zmaqr'] == null || data['u'] == null || data['p'] == null) {
         throw Exception('Invalid ZmaQR format');
       }
 
-      // Try to match bank name to bank info
-      final banks = StorageService.pakistanBanks;
-      final bankInfo = banks.firstWhere(
-        (b) => b.name == bankName || b.shortName == bankName,
-        orElse: () => banks[0]
+      final u = data['u'];
+      final List<dynamic> pList = data['p'];
+      
+      final contact = SavedContact(
+        id: u['h'] ?? u['n'],
+        name: u['n'] ?? 'Unknown',
+        handle: u['h'] ?? '',
+        savedAt: DateTime.now().millisecondsSinceEpoch,
+        profiles: pList.map((p) => ContactPaymentProfile(
+          bankId: p['b'] ?? '',
+          accountTitle: p['t'] ?? '',
+          accountNumber: p['a'] ?? '',
+          iban: p['i'],
+        )).toList(),
       );
 
-      _showSaveBottomSheet(name, bankInfo.id, bankName, accountNumber);
+      _showSaveBottomSheet(contact);
 
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -79,7 +75,7 @@ class _QRScannerViewState extends State<QRScannerView> {
     }
   }
 
-  void _showSaveBottomSheet(String name, String bankId, String bankName, String account) {
+  void _showSaveBottomSheet(SavedContact contact) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -123,11 +119,11 @@ class _QRScannerViewState extends State<QRScannerView> {
                 ),
                 child: Column(
                   children: [
-                    _buildRow('Name', name),
+                    _buildRow('Name', contact.name),
                     const Divider(color: Color(0xFFE2E8F0), height: 24),
-                    _buildRow('Bank', bankName),
+                    _buildRow('Handle', contact.handle),
                     const Divider(color: Color(0xFFE2E8F0), height: 24),
-                    _buildRow('Account', account),
+                    _buildRow('Payment Methods', '${contact.profiles.length} Accounts'),
                   ],
                 ),
               ),
@@ -159,14 +155,6 @@ class _QRScannerViewState extends State<QRScannerView> {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () async {
-                        final contact = SavedContact(
-                          id: 'c-${DateTime.now().millisecondsSinceEpoch}',
-                          name: name,
-                          bankId: bankId,
-                          accountTitle: name,
-                          accountNumber: account,
-                          savedAt: DateTime.now().millisecondsSinceEpoch,
-                        );
                         await StorageService.addContact(contact);
                         if (mounted) {
                           Navigator.pop(context); // close bottom sheet

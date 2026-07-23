@@ -211,6 +211,35 @@ class StorageService {
     await prefs.remove(_sessionKey);
   }
 
+  // ─── Contacts Storage ───────────────────────────────────────────
+  static Future<List<SavedContact>> loadContacts() async {
+    final prefs = await SharedPreferences.getInstance();
+    final String? raw = prefs.getString(_contactsKey);
+    if (raw == null) return [];
+    try {
+      final List<dynamic> decoded = json.decode(raw);
+      return decoded.map((item) => SavedContact.fromJson(item)).toList();
+    } catch (_) {
+      return [];
+    }
+  }
+
+  static Future<void> saveContact(SavedContact contact) async {
+    final contacts = await loadContacts();
+    // Remove if exists to update
+    contacts.removeWhere((c) => c.id == contact.id);
+    contacts.insert(0, contact); // Add to top
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_contactsKey, json.encode(contacts.map((c) => c.toJson()).toList()));
+  }
+
+  static Future<void> deleteContact(String id) async {
+    final contacts = await loadContacts();
+    contacts.removeWhere((c) => c.id == id);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_contactsKey, json.encode(contacts.map((c) => c.toJson()).toList()));
+  }
+
   // ─── Security Options ───────────────────────────────────────────
   static Future<bool> isPinEnabled() async {
     final prefs = await SharedPreferences.getInstance();
@@ -247,46 +276,16 @@ class StorageService {
   }
 
   static String generateUnifiedPayload(AppUser user, List<PaymentProfile> profiles) {
-    final lines = ['ZmaQR: ${user.name} (${user.handle})'];
-    for (var i = 0; i < profiles.length; i++) {
-      final p = profiles[i];
-      final b = getBankById(p.bankId);
-      lines.add('${i + 1}. ${b.name} | ${p.iban ?? p.accountNumber} | ${p.accountTitle}');
-    }
-    return lines.join('\n');
-  }
-
-  // ─── Contacts Storage ───────────────────────────────────────────
-  static Future<List<SavedContact>> loadContacts() async {
-    final prefs = await SharedPreferences.getInstance();
-    final String? raw = prefs.getString(_contactsKey);
-    if (raw == null) return [];
-    try {
-      final List<dynamic> decoded = json.decode(raw);
-      return decoded.map((item) => SavedContact.fromJson(item)).toList();
-    } catch (_) {
-      return [];
-    }
-  }
-
-  static Future<void> saveContacts(List<SavedContact> list) async {
-    final prefs = await SharedPreferences.getInstance();
-    final encoded = json.encode(list.map((c) => c.toJson()).toList());
-    await prefs.setString(_contactsKey, encoded);
-  }
-
-  static Future<void> addContact(SavedContact contact) async {
-    final contacts = await loadContacts();
-    // If contact with same account number exists, don't duplicate
-    if (!contacts.any((c) => c.accountNumber == contact.accountNumber)) {
-      contacts.add(contact);
-      await saveContacts(contacts);
-    }
-  }
-
-  static Future<void> deleteContact(String id) async {
-    final contacts = await loadContacts();
-    contacts.removeWhere((c) => c.id == id);
-    await saveContacts(contacts);
+    final payload = {
+      'zmaqr': 'v1',
+      'u': {'n': user.name, 'h': user.handle},
+      'p': profiles.map((p) => {
+        'b': p.bankId,
+        't': p.accountTitle,
+        'a': p.accountNumber,
+        'i': p.iban
+      }).toList(),
+    };
+    return json.encode(payload);
   }
 }
