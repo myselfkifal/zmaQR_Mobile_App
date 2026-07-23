@@ -161,7 +161,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'ZULQIFAL KHAN',
+                                          'JOHN DOE',
                                           style: GoogleFonts.plusJakartaSans(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w800,
@@ -169,7 +169,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                           ),
                                         ),
                                         Text(
-                                          '@zulkifal',
+                                          '@johndoe',
                                           style: GoogleFonts.plusJakartaSans(
                                             fontSize: 10,
                                             color: const Color(0xFF94A3B8),
@@ -179,7 +179,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     ),
                                   ),
                                   Text(
-                                    'PK12 HABB...',
+                                    'PK12 ABCD...',
                                     style: GoogleFonts.spaceGrotesk(
                                       fontSize: 10,
                                       color: const Color(0xFF64748B),

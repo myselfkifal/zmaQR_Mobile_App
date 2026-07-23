@@ -14,8 +14,8 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
   late TabController _tabController;
   final _formKey = GlobalKey<FormState>();
 
-  String _name = 'Zulqifal Khan';
-  String _email = 'zulkifal@gmail.com';
+  String _name = '';
+  String _email = '';
   String _password = '';
   bool _showPassword = false;
 
@@ -164,7 +164,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                               const SizedBox(height: 6),
                               _buildInputField(
                                 icon: Icons.person_outline,
-                                hint: 'Zulqifal Khan',
+                                hint: 'e.g. John Doe',
                                 initialValue: _name,
                                 onSaved: (val) => _name = val ?? '',
                                 validator: (val) => val == null || val.isEmpty ? 'Please enter your name' : null,
@@ -175,7 +175,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                             const SizedBox(height: 6),
                             _buildInputField(
                               icon: Icons.email_outlined,
-                              hint: 'zulkifal@gmail.com',
+                              hint: 'john.doe@example.com',
                               initialValue: _email,
                               keyboardType: TextInputType.emailAddress,
                               onSaved: (val) => _email = val ?? '',
