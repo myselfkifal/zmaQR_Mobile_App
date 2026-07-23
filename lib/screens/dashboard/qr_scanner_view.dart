@@ -155,7 +155,7 @@ class _QRScannerViewState extends State<QRScannerView> {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () async {
-                        await StorageService.addContact(contact);
+                        await StorageService.saveContact(contact);
                         if (mounted) {
                           Navigator.pop(context); // close bottom sheet
                           Navigator.pop(context); // go back to contacts
