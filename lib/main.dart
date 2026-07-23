@@ -1,0 +1,192 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'models/payment_profile.dart';
+import 'services/storage_service.dart';
+import 'screens/splash_screen.dart';
+import 'screens/onboarding_screen.dart';
+import 'screens/auth_screen.dart';
+import 'screens/otp_screen.dart';
+import 'screens/username_screen.dart';
+import 'screens/pin_lock_screen.dart';
+import 'screens/dashboard/dashboard_shell.dart';
+
+void main() {
+  runApp(const ZmaQRApp());
+}
+
+class ZmaQRApp extends StatelessWidget {
+  const ZmaQRApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'ZmaQR Mobile',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6C5CE7)),
+        useMaterial3: true,
+        textTheme: GoogleFonts.plusJakartaSansTextTheme(),
+        scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: const Color(0xFFF8FAFC),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: Color(0xFF6C5CE7), width: 2),
+          ),
+        ),
+      ),
+      builder: (context, child) {
+        return Scaffold(
+          backgroundColor: const Color(0xFF0F172A), // Dark slate page background
+          body: Center(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // If on desktop screen, render inside a centered mock mobile device viewport
+                if (constraints.maxWidth > 600) {
+                  return Container(
+                    width: 390,
+                    height: 844,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(32),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.4),
+                          blurRadius: 32,
+                          offset: const Offset(0, 12),
+                        ),
+                      ],
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: child,
+                  );
+                }
+                // On real mobile device, display fullscreen
+                return child ?? const SizedBox.shrink();
+              },
+            ),
+          ),
+        );
+      },
+      home: const FlowController(),
+    );
+  }
+}
+
+class FlowController extends StatefulWidget {
+  const FlowController({super.key});
+
+  @override
+  State<FlowController> createState() => _FlowControllerState();
+}
+
+class _FlowControllerState extends State<FlowController> {
+  String _step = 'splash'; // splash, onboarding, auth, otp, username, lock, dashboard
+  AppUser? _user;
+  String _pendingName = '';
+  String _pendingEmail = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _checkInitialState();
+  }
+
+  void _checkInitialState() async {
+    // We wait for splash state delay, but here is local load logic
+  }
+
+  void _onSplashDone() async {
+    final user = await StorageService.loadUser();
+    final pinEnabled = await StorageService.isPinEnabled();
+
+    if (user != null) {
+      setState(() {
+        _user = user;
+        _step = pinEnabled ? 'lock' : 'dashboard';
+      });
+    } else {
+      setState(() {
+        _step = 'onboarding';
+      });
+    }
+  }
+
+  void _onLogout() async {
+    await StorageService.clearUser();
+    setState(() {
+      _user = null;
+      _step = 'auth';
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_step == 'splash') {
+      return SplashScreen(onDone: _onSplashDone);
+    }
+    if (_step == 'onboarding') {
+      return OnboardingScreen(onDone: () => setState(() => _step = 'auth'));
+    }
+    if (_step == 'auth') {
+      return AuthScreen(
+        onDone: (name, email) {
+          setState(() {
+            _pendingName = name;
+            _pendingEmail = email;
+            _step = 'otp';
+          });
+        },
+      );
+    }
+    if (_step == 'otp') {
+      return OtpScreen(
+        email: _pendingEmail,
+        onVerified: () => setState(() => _step = 'username'),
+        onBack: () => setState(() => _step = 'auth'),
+      );
+    }
+    if (_step == 'username') {
+      return UsernameScreen(
+        name: _pendingName,
+        onDone: (handle) async {
+          final user = AppUser(
+            name: _pendingName,
+            handle: handle,
+            email: _pendingEmail,
+            isVerified: true,
+          );
+          await StorageService.saveUser(user);
+          setState(() {
+            _user = user;
+            _step = 'dashboard';
+          });
+        },
+      );
+    }
+    if (_step == 'lock') {
+      return PinLockScreen(
+        onUnlocked: () => setState(() => _step = 'dashboard'),
+      );
+    }
+    if (_step == 'dashboard' && _user != null) {
+      return DashboardShell(
+        user: _user!,
+        onLogout: _onLogout,
+      );
+    }
+
+    return const Scaffold(
+      body: Center(child: CircularProgressIndicator()),
+    );
+  }
+}
