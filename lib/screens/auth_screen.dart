@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AuthScreen extends StatefulWidget {
-  final Function(String name, String email) onDone;
+  final Function(String name, String email, String phone) onDone;
 
   const AuthScreen({super.key, required this.onDone});
 
@@ -16,6 +16,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
 
   String _name = '';
   String _email = '';
+  String _phone = '';
   String _password = '';
   bool _showPassword = false;
 
@@ -34,7 +35,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
   void _submit() {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
-      widget.onDone(_name, _email);
+      widget.onDone(_name, _email, _phone);
     }
   }
 
@@ -168,6 +169,17 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                                 initialValue: _name,
                                 onSaved: (val) => _name = val ?? '',
                                 validator: (val) => val == null || val.isEmpty ? 'Please enter your name' : null,
+                              ),
+                              const SizedBox(height: 16),
+                              _buildLabel('Phone Number'),
+                              const SizedBox(height: 6),
+                              _buildInputField(
+                                icon: Icons.phone_outlined,
+                                hint: 'e.g. 0300 1234567',
+                                initialValue: _phone,
+                                keyboardType: TextInputType.phone,
+                                onSaved: (val) => _phone = val ?? '',
+                                validator: (val) => val == null || val.isEmpty ? 'Please enter your phone number' : null,
                               ),
                               const SizedBox(height: 16),
                             ],

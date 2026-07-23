@@ -94,6 +94,7 @@ class _FlowControllerState extends State<FlowController> {
   AppUser? _user;
   String _pendingName = '';
   String _pendingEmail = '';
+  String _pendingPhone = '';
 
   @override
   void initState() {
@@ -139,10 +140,11 @@ class _FlowControllerState extends State<FlowController> {
     }
     if (_step == 'auth') {
       return AuthScreen(
-        onDone: (name, email) {
+        onDone: (name, email, phone) {
           setState(() {
             _pendingName = name;
             _pendingEmail = email;
+            _pendingPhone = phone;
             _step = 'otp';
           });
         },
@@ -163,6 +165,7 @@ class _FlowControllerState extends State<FlowController> {
             name: _pendingName,
             handle: handle,
             email: _pendingEmail,
+            phone: _pendingPhone.isNotEmpty ? _pendingPhone : null,
             isVerified: true,
           );
           await StorageService.saveUser(user);
