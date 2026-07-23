@@ -20,7 +20,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       'color': const Color(0xFF6C5CE7),
       'bgColor': const Color(0xFFEEF2FF),
       'title': 'Store All Your Payment Details',
-      'desc': 'Add your HBL, Meezan, JazzCash, Easypaisa, SadaPay, and Raast IDs — all in one place, fully secure on your device.',
+      'desc':
+          'Add your HBL, Meezan, JazzCash, Easypaisa, SadaPay, and Raast IDs — all in one place, fully secure on your device.',
       'badge': '🇵🇰 Made for Pakistan'
     },
     {
@@ -28,7 +29,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       'color': const Color(0xFF00835D),
       'bgColor': const Color(0xFFDCFCE7),
       'title': 'Instant QR Codes – Auto Generated',
-      'desc': 'Each payment detail gets its own QR code. Plus a Universal QR that includes all your methods in one scan.',
+      'desc':
+          'Each payment detail gets its own QR code. Plus a Universal QR that includes all your methods in one scan.',
       'badge': '⚡ No typing required'
     },
     {
@@ -36,7 +38,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       'color': const Color(0xFFF59E0B),
       'bgColor': const Color(0xFFFEF3C7),
       'title': 'Share Once. Get Paid Easily.',
-      'desc': 'When someone scans your QR, they pick any method and get your details instantly. No mistakes, no screenshots.',
+      'desc':
+          'When someone scans your QR, they pick any method and get your details instantly. No mistakes, no screenshots.',
       'badge': '🔒 Safe & Client-side'
     }
   ];
@@ -89,8 +92,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       // Illustration card
                       Container(
                         width: double.infinity,
-                        margin: const EdgeInsets.symmetric(horizontal: 22, vertical: 20),
-                        padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 30),
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 22, vertical: 20),
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 40, horizontal: 30),
                         decoration: BoxDecoration(
                           color: slide['bgColor'],
                           borderRadius: BorderRadius.circular(32),
@@ -119,7 +124,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                             const SizedBox(height: 16),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 6),
                               decoration: BoxDecoration(
                                 color: slide['color'].withOpacity(0.1),
                                 borderRadius: BorderRadius.circular(999),
@@ -140,7 +146,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(18),
-                                border: Border.all(color: slide['color'].withOpacity(0.12), width: 1.5),
+                                border: Border.all(
+                                    color: slide['color'].withOpacity(0.12),
+                                    width: 1.5),
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black.withOpacity(0.04),
@@ -153,12 +161,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   CircleAvatar(
                                     radius: 17,
                                     backgroundColor: slide['color'],
-                                    child: Icon(slide['icon'], size: 17, color: Colors.white),
+                                    child: Icon(slide['icon'],
+                                        size: 17, color: Colors.white),
                                   ),
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           'WAQAR YOUNAS',
@@ -275,7 +285,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            _currentPage == _slides.length - 1 ? 'Get Started' : 'Continue',
+                            _currentPage == _slides.length - 1
+                                ? 'Get Started'
+                                : 'Continue',
                             style: GoogleFonts.plusJakartaSans(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,

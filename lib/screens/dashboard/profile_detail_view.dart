@@ -45,29 +45,36 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           title: Text(
             'Delete Payment Profile?',
-            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 18),
+            style: GoogleFonts.plusJakartaSans(
+                fontWeight: FontWeight.bold, fontSize: 18),
           ),
           content: Text(
             'Are you sure you want to remove this profile from ZmaQR? This cannot be undone.',
-            style: GoogleFonts.plusJakartaSans(fontSize: 13, color: const Color(0xFF64748B)),
+            style: GoogleFonts.plusJakartaSans(
+                fontSize: 13, color: const Color(0xFF64748B)),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
               child: Text(
                 'Cancel',
-                style: GoogleFonts.plusJakartaSans(color: const Color(0xFF94A3B8), fontWeight: FontWeight.bold),
+                style: GoogleFonts.plusJakartaSans(
+                    color: const Color(0xFF94A3B8),
+                    fontWeight: FontWeight.bold),
               ),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(context, true),
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFDC2626)),
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFDC2626)),
               child: Text(
                 'Delete',
-                style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: Colors.white),
+                style: GoogleFonts.plusJakartaSans(
+                    fontWeight: FontWeight.bold, color: Colors.white),
               ),
             ),
           ],
@@ -91,7 +98,8 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
 
   void _setDefault() async {
     final list = await StorageService.loadProfiles();
-    final updated = list.map((p) => p.copyWith(isDefault: p.id == _profile.id)).toList();
+    final updated =
+        list.map((p) => p.copyWith(isDefault: p.id == _profile.id)).toList();
     await StorageService.saveProfiles(updated);
     widget.onProfilesChanged();
     setState(() {
@@ -112,10 +120,12 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
         emptyColor: Colors.white,
       );
 
-      final picData = await painter.toImageData(600, format: ui.ImageByteFormat.png);
+      final picData =
+          await painter.toImageData(600, format: ui.ImageByteFormat.png);
       if (picData != null) {
         final buffer = picData.buffer.asUint8List();
-        final xFile = XFile.fromData(buffer, mimeType: 'image/png', name: 'zmaqr_$bankName.png');
+        final xFile = XFile.fromData(buffer,
+            mimeType: 'image/png', name: 'zmaqr_$bankName.png');
         await Share.shareXFiles(
           [xFile],
           text: 'Here is my ZmaQR code for $bankName!',
@@ -158,7 +168,10 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
         ),
         title: Text(
           'Payment Profile',
-          style: GoogleFonts.plusJakartaSans(color: const Color(0xFF0F172A), fontWeight: FontWeight.bold, fontSize: 18),
+          style: GoogleFonts.plusJakartaSans(
+              color: const Color(0xFF0F172A),
+              fontWeight: FontWeight.bold,
+              fontSize: 18),
         ),
         actions: [
           IconButton(
@@ -180,7 +193,8 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
               );
               // Reload details
               final list = await StorageService.loadProfiles();
-              final match = list.firstWhere((p) => p.id == _profile.id, orElse: () => _profile);
+              final match = list.firstWhere((p) => p.id == _profile.id,
+                  orElse: () => _profile);
               setState(() {
                 _profile = match;
               });
@@ -264,11 +278,16 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
                             children: [
                               Text(
                                 bank.name,
-                                style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w900, color: Colors.white),
+                                style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w900,
+                                    color: Colors.white),
                               ),
                               Text(
                                 _profile.nickname,
-                                style: GoogleFonts.plusJakartaSans(fontSize: 12, color: Colors.white.withOpacity(0.8)),
+                                style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 12,
+                                    color: Colors.white.withOpacity(0.8)),
                               ),
                             ],
                           ),
@@ -307,11 +326,17 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
                       const SizedBox(height: 16),
                       Text(
                         _profile.iban ?? _profile.accountNumber,
-                        style: GoogleFonts.spaceGrotesk(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white, letterSpacing: 0.5),
+                        style: GoogleFonts.spaceGrotesk(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                            letterSpacing: 0.5),
                       ),
                       Text(
                         _profile.accountTitle,
-                        style: GoogleFonts.plusJakartaSans(fontSize: 12, color: Colors.white.withOpacity(0.75)),
+                        style: GoogleFonts.plusJakartaSans(
+                            fontSize: 12,
+                            color: Colors.white.withOpacity(0.75)),
                       ),
                     ],
                   ),
@@ -320,7 +345,8 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
                       top: 0,
                       right: 0,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.25),
                           borderRadius: BorderRadius.circular(8),
@@ -328,11 +354,15 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.star, color: Color(0xFFFDE68A), size: 12),
+                            const Icon(Icons.star,
+                                color: Color(0xFFFDE68A), size: 12),
                             const SizedBox(width: 4),
                             Text(
                               'Default',
-                              style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                              style: GoogleFonts.plusJakartaSans(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ],
                         ),
@@ -375,17 +405,22 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
                 height: 50,
                 child: ElevatedButton.icon(
                   onPressed: _setDefault,
-                  icon: const Icon(Icons.star_outline, color: Color(0xFF92400E)),
+                  icon:
+                      const Icon(Icons.star_outline, color: Color(0xFF92400E)),
                   label: Text(
                     'Set as Default Method',
-                    style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: const Color(0xFF92400E), fontSize: 14),
+                    style: GoogleFonts.plusJakartaSans(
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF92400E),
+                        fontSize: 14),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFFEF3C7),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
-                      side: const BorderSide(color: Color(0xFFFDE68A), width: 1.5),
+                      side: const BorderSide(
+                          color: Color(0xFFFDE68A), width: 1.5),
                     ),
                   ),
                 ),
@@ -433,11 +468,15 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
                 icon: const Icon(Icons.phone_iphone, color: Color(0xFF6C5CE7)),
                 label: Text(
                   'Simulate: Someone Scans Your QR',
-                  style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: const Color(0xFF6C5CE7), fontSize: 14),
+                  style: GoogleFonts.plusJakartaSans(
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF6C5CE7),
+                      fontSize: 14),
                 ),
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: Color(0xFF6C5CE7), width: 1.5),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14)),
                 ),
               ),
             ),
@@ -447,7 +486,10 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
     );
   }
 
-  Widget _buildActionBtn({required IconData icon, required String label, required VoidCallback onTap}) {
+  Widget _buildActionBtn(
+      {required IconData icon,
+      required String label,
+      required VoidCallback onTap}) {
     return SizedBox(
       height: 50,
       child: OutlinedButton.icon(
@@ -455,11 +497,15 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
         icon: Icon(icon, color: const Color(0xFF6C5CE7), size: 20),
         label: Text(
           label,
-          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: const Color(0xFF6C5CE7), fontSize: 13),
+          style: GoogleFonts.plusJakartaSans(
+              fontWeight: FontWeight.bold,
+              color: const Color(0xFF6C5CE7),
+              fontSize: 13),
         ),
         style: OutlinedButton.styleFrom(
           side: const BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           backgroundColor: Colors.white,
         ),
       ),
@@ -477,12 +523,19 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
             children: [
               Text(
                 label.toUpperCase(),
-                style: GoogleFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.bold, color: const Color(0xFF94A3B8), letterSpacing: 0.5),
+                style: GoogleFonts.plusJakartaSans(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF94A3B8),
+                    letterSpacing: 0.5),
               ),
               const SizedBox(height: 2),
               Text(
                 value,
-                style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A)),
+                style: GoogleFonts.plusJakartaSans(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF0F172A)),
               ),
             ],
           ),

@@ -30,7 +30,8 @@ class ZmaQRApp extends StatelessWidget {
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: const Color(0xFFF8FAFC),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
@@ -47,7 +48,8 @@ class ZmaQRApp extends StatelessWidget {
       ),
       builder: (context, child) {
         return Scaffold(
-          backgroundColor: const Color(0xFF0F172A), // Dark slate page background
+          backgroundColor:
+              const Color(0xFF0F172A), // Dark slate page background
           body: Center(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -90,7 +92,8 @@ class FlowController extends StatefulWidget {
 }
 
 class _FlowControllerState extends State<FlowController> {
-  String _step = 'splash'; // splash, onboarding, auth, otp, username, lock, dashboard
+  String _step =
+      'splash'; // splash, onboarding, auth, otp, username, lock, dashboard
   AppUser? _user;
   String _pendingName = '';
   String _pendingEmail = '';

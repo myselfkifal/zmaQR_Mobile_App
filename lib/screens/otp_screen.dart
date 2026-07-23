@@ -21,8 +21,9 @@ class OtpScreen extends StatefulWidget {
 class _OtpScreenState extends State<OtpScreen> {
   final List<String> _otp = ['', '', '', ''];
   final List<FocusNode> _focusNodes = List.generate(4, (_) => FocusNode());
-  final List<TextEditingController> _controllers = List.generate(4, (_) => TextEditingController());
-  
+  final List<TextEditingController> _controllers =
+      List.generate(4, (_) => TextEditingController());
+
   int _timerCount = 30;
   late Timer _timer;
   String _error = '';
@@ -132,7 +133,8 @@ class _OtpScreenState extends State<OtpScreen> {
                   GestureDetector(
                     onTap: widget.onBack,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 8),
                       decoration: BoxDecoration(
                         color: Colors.white.withOpacity(0.15),
                         borderRadius: BorderRadius.circular(12),
@@ -140,7 +142,8 @@ class _OtpScreenState extends State<OtpScreen> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.arrow_back, color: Colors.white, size: 15),
+                          const Icon(Icons.arrow_back,
+                              color: Colors.white, size: 15),
                           const SizedBox(width: 6),
                           Text(
                             'Back',
@@ -231,18 +234,22 @@ class _OtpScreenState extends State<OtpScreen> {
                             contentPadding: EdgeInsets.zero,
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14),
-                              borderSide: const BorderSide(color: Color(0xFFE2E8F0), width: 2),
+                              borderSide: const BorderSide(
+                                  color: Color(0xFFE2E8F0), width: 2),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14),
                               borderSide: BorderSide(
-                                color: _otp[index].isNotEmpty ? const Color(0xFF6C5CE7) : const Color(0xFFE2E8F0),
+                                color: _otp[index].isNotEmpty
+                                    ? const Color(0xFF6C5CE7)
+                                    : const Color(0xFFE2E8F0),
                                 width: 2,
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14),
-                              borderSide: const BorderSide(color: Color(0xFF6C5CE7), width: 2),
+                              borderSide: const BorderSide(
+                                  color: Color(0xFF6C5CE7), width: 2),
                             ),
                           ),
                         ),
@@ -265,7 +272,8 @@ class _OtpScreenState extends State<OtpScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.check_circle_outline, color: Color(0xFF16A34A), size: 18),
+                        const Icon(Icons.check_circle_outline,
+                            color: Color(0xFF16A34A), size: 18),
                         const SizedBox(width: 6),
                         Text(
                           'Verified successfully!',
@@ -283,10 +291,12 @@ class _OtpScreenState extends State<OtpScreen> {
                     width: double.infinity,
                     height: 52,
                     child: ElevatedButton(
-                      onPressed: _otp.any((d) => d.isEmpty) ? null : _verifyCode,
+                      onPressed:
+                          _otp.any((d) => d.isEmpty) ? null : _verifyCode,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF6C5CE7),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14)),
                         elevation: 0,
                       ),
                       child: Text(
@@ -305,7 +315,8 @@ class _OtpScreenState extends State<OtpScreen> {
                     child: _timerCount > 0
                         ? RichText(
                             text: TextSpan(
-                              style: GoogleFonts.plusJakartaSans(color: const Color(0xFF94A3B8), fontSize: 13),
+                              style: GoogleFonts.plusJakartaSans(
+                                  color: const Color(0xFF94A3B8), fontSize: 13),
                               children: [
                                 const TextSpan(text: 'Resend code in '),
                                 TextSpan(
@@ -325,7 +336,8 @@ class _OtpScreenState extends State<OtpScreen> {
                                 _startTimer();
                               });
                             },
-                            icon: const Icon(Icons.refresh, size: 15, color: Color(0xFF6C5CE7)),
+                            icon: const Icon(Icons.refresh,
+                                size: 15, color: Color(0xFF6C5CE7)),
                             label: Text(
                               'Resend Code',
                               style: GoogleFonts.plusJakartaSans(

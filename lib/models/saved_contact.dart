@@ -18,7 +18,8 @@ class ContactPaymentProfile {
         'iban': iban,
       };
 
-  factory ContactPaymentProfile.fromJson(Map<String, dynamic> json) => ContactPaymentProfile(
+  factory ContactPaymentProfile.fromJson(Map<String, dynamic> json) =>
+      ContactPaymentProfile(
         bankId: json['bankId'] ?? '',
         accountTitle: json['accountTitle'] ?? '',
         accountNumber: json['accountNumber'] ?? '',
@@ -53,8 +54,10 @@ class SavedContact {
         id: json['id'] ?? '',
         name: json['name'] ?? '',
         handle: json['handle'] ?? '',
-        profiles: (json['profiles'] as List?)?.map((p) => ContactPaymentProfile.fromJson(p)).toList() ?? [],
+        profiles: (json['profiles'] as List?)
+                ?.map((p) => ContactPaymentProfile.fromJson(p))
+                .toList() ??
+            [],
         savedAt: json['savedAt'] ?? DateTime.now().millisecondsSinceEpoch,
       );
 }
-

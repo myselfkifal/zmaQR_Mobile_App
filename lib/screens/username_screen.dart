@@ -15,14 +15,17 @@ class UsernameScreen extends StatefulWidget {
 class _UsernameScreenState extends State<UsernameScreen> {
   late String _suggested;
   final TextEditingController _controller = TextEditingController();
-  
+
   String _status = 'idle'; // idle, checking, available, taken
   Timer? _debounceTimer;
 
   @override
   void initState() {
     super.initState();
-    _suggested = widget.name.toLowerCase().replaceAll(RegExp(r'\s+'), '').substring(0, widget.name.length > 12 ? 12 : widget.name.length);
+    _suggested = widget.name
+        .toLowerCase()
+        .replaceAll(RegExp(r'\s+'), '')
+        .substring(0, widget.name.length > 12 ? 12 : widget.name.length);
     _controller.text = _suggested;
     _checkAvailability(_suggested);
   }
@@ -37,7 +40,8 @@ class _UsernameScreenState extends State<UsernameScreen> {
   void _onChanged(String val) {
     final clean = val.toLowerCase().replaceAll(RegExp(r'[^a-z0-9._]'), '');
     _controller.text = clean;
-    _controller.selection = TextSelection.fromPosition(TextPosition(offset: clean.length));
+    _controller.selection =
+        TextSelection.fromPosition(TextPosition(offset: clean.length));
 
     if (clean.length < 3) {
       setState(() {
@@ -71,7 +75,12 @@ class _UsernameScreenState extends State<UsernameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final suggestions = [_suggested, '${_suggested}123', '${_suggested}_pk', 'pk$_suggested'];
+    final suggestions = [
+      _suggested,
+      '${_suggested}123',
+      '${_suggested}_pk',
+      'pk$_suggested'
+    ];
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -139,10 +148,13 @@ class _UsernameScreenState extends State<UsernameScreen> {
                   // Preview card
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 18, vertical: 20),
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(colors: [Color(0xFFEEF2FF), Color(0xFFE0E7FF)]),
-                      border: Border.all(color: const Color(0xFFC7D2FE), width: 2),
+                      gradient: const LinearGradient(
+                          colors: [Color(0xFFEEF2FF), Color(0xFFE0E7FF)]),
+                      border:
+                          Border.all(color: const Color(0xFFC7D2FE), width: 2),
                       borderRadius: BorderRadius.circular(24),
                     ),
                     child: Row(
@@ -152,7 +164,10 @@ class _UsernameScreenState extends State<UsernameScreen> {
                           backgroundColor: const Color(0xFF6C5CE7),
                           child: Text(
                             widget.name.substring(0, 1).toUpperCase(),
-                            style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900),
+                            style: GoogleFonts.plusJakartaSans(
+                                color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w900),
                           ),
                         ),
                         const SizedBox(width: 14),
@@ -162,16 +177,25 @@ class _UsernameScreenState extends State<UsernameScreen> {
                             children: [
                               Text(
                                 widget.name,
-                                style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w800, color: const Color(0xFF0F172A)),
+                                style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w800,
+                                    color: const Color(0xFF0F172A)),
                               ),
                               Row(
                                 children: [
-                                  const Icon(Icons.alternate_email, size: 14, color: Color(0xFF6C5CE7)),
+                                  const Icon(Icons.alternate_email,
+                                      size: 14, color: Color(0xFF6C5CE7)),
                                   const SizedBox(width: 2),
                                   Expanded(
                                     child: Text(
-                                      _controller.text.isEmpty ? 'yourhandle' : _controller.text,
-                                      style: GoogleFonts.plusJakartaSans(color: const Color(0xFF6C5CE7), fontWeight: FontWeight.bold, fontSize: 16),
+                                      _controller.text.isEmpty
+                                          ? 'yourhandle'
+                                          : _controller.text,
+                                      style: GoogleFonts.plusJakartaSans(
+                                          color: const Color(0xFF6C5CE7),
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 16),
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
@@ -180,7 +204,8 @@ class _UsernameScreenState extends State<UsernameScreen> {
                             ],
                           ),
                         ),
-                        const Icon(Icons.stars, color: Color(0xFF6C5CE7), size: 22),
+                        const Icon(Icons.stars,
+                            color: Color(0xFF6C5CE7), size: 22),
                       ],
                     ),
                   ),
@@ -200,17 +225,25 @@ class _UsernameScreenState extends State<UsernameScreen> {
                     controller: _controller,
                     maxLength: 20,
                     onChanged: _onChanged,
-                    style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: const Color(0xFF0F172A)),
+                    style: GoogleFonts.plusJakartaSans(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF0F172A)),
                     decoration: InputDecoration(
                       prefixText: '@ ',
-                      prefixStyle: GoogleFonts.plusJakartaSans(color: const Color(0xFF6C5CE7), fontWeight: FontWeight.bold, fontSize: 16),
+                      prefixStyle: GoogleFonts.plusJakartaSans(
+                          color: const Color(0xFF6C5CE7),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16),
                       counterText: '',
                       filled: true,
                       fillColor: Colors.white,
-                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                      contentPadding: const EdgeInsets.symmetric(
+                          vertical: 16, horizontal: 16),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
-                        borderSide: const BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
+                        borderSide: const BorderSide(
+                            color: Color(0xFFE2E8F0), width: 1.5),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -241,29 +274,38 @@ class _UsernameScreenState extends State<UsernameScreen> {
                   if (_status == 'available') ...[
                     Row(
                       children: [
-                        const Icon(Icons.check_circle_outline, color: Colors.green, size: 14),
+                        const Icon(Icons.check_circle_outline,
+                            color: Colors.green, size: 14),
                         const SizedBox(width: 4),
                         Text(
                           '@${_controller.text} is available!',
-                          style: GoogleFonts.plusJakartaSans(color: Colors.green, fontSize: 12, fontWeight: FontWeight.bold),
+                          style: GoogleFonts.plusJakartaSans(
+                              color: Colors.green,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
                   ] else if (_status == 'taken') ...[
                     Row(
                       children: [
-                        const Icon(Icons.cancel_outlined, color: Colors.red, size: 14),
+                        const Icon(Icons.cancel_outlined,
+                            color: Colors.red, size: 14),
                         const SizedBox(width: 4),
                         Text(
                           '@${_controller.text} is already taken',
-                          style: GoogleFonts.plusJakartaSans(color: Colors.red, fontSize: 12, fontWeight: FontWeight.bold),
+                          style: GoogleFonts.plusJakartaSans(
+                              color: Colors.red,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
                   ] else if (_status == 'checking') ...[
                     Text(
                       'Checking availability...',
-                      style: GoogleFonts.plusJakartaSans(color: const Color(0xFF94A3B8), fontSize: 12),
+                      style: GoogleFonts.plusJakartaSans(
+                          color: const Color(0xFF94A3B8), fontSize: 12),
                     ),
                   ],
                   const SizedBox(height: 24),
@@ -289,11 +331,16 @@ class _UsernameScreenState extends State<UsernameScreen> {
                           _checkAvailability(s);
                         },
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 8),
                           decoration: BoxDecoration(
-                            color: isSelected ? const Color(0xFFEEF2FF) : const Color(0xFFF8FAFC),
+                            color: isSelected
+                                ? const Color(0xFFEEF2FF)
+                                : const Color(0xFFF8FAFC),
                             border: Border.all(
-                              color: isSelected ? const Color(0xFF6C5CE7) : const Color(0xFFE2E8F0),
+                              color: isSelected
+                                  ? const Color(0xFF6C5CE7)
+                                  : const Color(0xFFE2E8F0),
                               width: 1.5,
                             ),
                             borderRadius: BorderRadius.circular(10),
@@ -301,7 +348,9 @@ class _UsernameScreenState extends State<UsernameScreen> {
                           child: Text(
                             '@$s',
                             style: GoogleFonts.plusJakartaSans(
-                              color: isSelected ? const Color(0xFF6C5CE7) : const Color(0xFF475569),
+                              color: isSelected
+                                  ? const Color(0xFF6C5CE7)
+                                  : const Color(0xFF475569),
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                             ),
@@ -315,10 +364,14 @@ class _UsernameScreenState extends State<UsernameScreen> {
                     width: double.infinity,
                     height: 52,
                     child: ElevatedButton(
-                      onPressed: _controller.text.length < 3 || _status == 'taken' ? null : _submit,
+                      onPressed:
+                          _controller.text.length < 3 || _status == 'taken'
+                              ? null
+                              : _submit,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF6C5CE7),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14)),
                         elevation: 0,
                       ),
                       child: Row(
@@ -326,10 +379,14 @@ class _UsernameScreenState extends State<UsernameScreen> {
                         children: [
                           Text(
                             'Confirm Handle & Continue',
-                            style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                            style: GoogleFonts.plusJakartaSans(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white),
                           ),
                           const SizedBox(width: 8),
-                          const Icon(Icons.arrow_forward, color: Colors.white, size: 18),
+                          const Icon(Icons.arrow_forward,
+                              color: Colors.white, size: 18),
                         ],
                       ),
                     ),

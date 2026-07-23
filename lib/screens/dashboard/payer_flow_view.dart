@@ -25,7 +25,9 @@ class _PayerFlowViewState extends State<PayerFlowView> {
       _copied = true;
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('✓ Details copied! Open your banking app to paste & pay.')),
+      const SnackBar(
+          content:
+              Text('✓ Details copied! Open your banking app to paste & pay.')),
     );
   }
 
@@ -51,18 +53,25 @@ class _PayerFlowViewState extends State<PayerFlowView> {
                     color: Color(0xFFDCFCE7),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.check_circle_outline, size: 54, color: Color(0xFF16A34A)),
+                  child: const Icon(Icons.check_circle_outline,
+                      size: 54, color: Color(0xFF16A34A)),
                 ),
                 const SizedBox(height: 24),
                 Text(
                   'Payment Initiated! ✅',
-                  style: GoogleFonts.plusJakartaSans(fontSize: 22, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A)),
+                  style: GoogleFonts.plusJakartaSans(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFF0F172A)),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   'The payer opened their banking app and completed the transfer to ${widget.profile.accountTitle}.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.plusJakartaSans(fontSize: 14, color: const Color(0xFF64748B), height: 1.45),
+                  style: GoogleFonts.plusJakartaSans(
+                      fontSize: 14,
+                      color: const Color(0xFF64748B),
+                      height: 1.45),
                 ),
                 const SizedBox(height: 28),
                 // Summary box
@@ -72,22 +81,33 @@ class _PayerFlowViewState extends State<PayerFlowView> {
                   decoration: BoxDecoration(
                     color: const Color(0xFFF0FDF4),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFFBBF7D0), width: 1.5),
+                    border:
+                        Border.all(color: const Color(0xFFBBF7D0), width: 1.5),
                   ),
                   child: Column(
                     children: [
                       Text(
                         'Payment goes to:'.toUpperCase(),
-                        style: GoogleFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.bold, color: const Color(0xFF16A34A), letterSpacing: 0.5),
+                        style: GoogleFonts.plusJakartaSans(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFF16A34A),
+                            letterSpacing: 0.5),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         bank.name,
-                        style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A)),
+                        style: GoogleFonts.plusJakartaSans(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: const Color(0xFF0F172A)),
                       ),
                       Text(
                         widget.profile.iban ?? widget.profile.accountNumber,
-                        style: GoogleFonts.spaceGrotesk(fontSize: 13, color: const Color(0xFF475569), fontWeight: FontWeight.bold),
+                        style: GoogleFonts.spaceGrotesk(
+                            fontSize: 13,
+                            color: const Color(0xFF475569),
+                            fontWeight: FontWeight.bold),
                       ),
                     ],
                   ),
@@ -100,11 +120,15 @@ class _PayerFlowViewState extends State<PayerFlowView> {
                     onPressed: () => Navigator.pop(context),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF6C5CE7),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
                     ),
                     child: Text(
                       'Finish Simulation',
-                      style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 15),
+                      style: GoogleFonts.plusJakartaSans(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          fontSize: 15),
                     ),
                   ),
                 ),
@@ -126,7 +150,10 @@ class _PayerFlowViewState extends State<PayerFlowView> {
         ),
         title: Text(
           'ZmaQR Secure Payer Portal 🇵🇰',
-          style: GoogleFonts.plusJakartaSans(color: const Color(0xFF0F172A), fontWeight: FontWeight.bold, fontSize: 15),
+          style: GoogleFonts.plusJakartaSans(
+              color: const Color(0xFF0F172A),
+              fontWeight: FontWeight.bold,
+              fontSize: 15),
         ),
         shape: const Border(bottom: BorderSide(color: Color(0xFFE2E8F0))),
       ),
@@ -139,13 +166,16 @@ class _PayerFlowViewState extends State<PayerFlowView> {
             Row(
               children: ['select', 'view', 'copy', 'app'].map((s) {
                 final idx = ['select', 'view', 'copy', 'app'].indexOf(s);
-                final currentIdx = ['select', 'view', 'copy', 'app'].indexOf(_step);
+                final currentIdx =
+                    ['select', 'view', 'copy', 'app'].indexOf(_step);
                 return Expanded(
                   child: Container(
                     height: 4,
                     margin: const EdgeInsets.symmetric(horizontal: 2),
                     decoration: BoxDecoration(
-                      color: currentIdx >= idx ? const Color(0xFF6C5CE7) : const Color(0xFFE2E8F0),
+                      color: currentIdx >= idx
+                          ? const Color(0xFF6C5CE7)
+                          : const Color(0xFFE2E8F0),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -162,7 +192,8 @@ class _PayerFlowViewState extends State<PayerFlowView> {
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(color: const Color(0xFFE2E8F0)),
                 boxShadow: [
-                  BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 16)
+                  BoxShadow(
+                      color: Colors.black.withOpacity(0.02), blurRadius: 16)
                 ],
               ),
               child: _buildStepContent(bank),
@@ -198,7 +229,8 @@ class _PayerFlowViewState extends State<PayerFlowView> {
                           color: Colors.white.withOpacity(0.15),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.qr_code, color: Color(0xFFFDE68A), size: 16),
+                        child: const Icon(Icons.qr_code,
+                            color: Color(0xFFFDE68A), size: 16),
                       ),
                       const SizedBox(width: 8),
                       Text(
@@ -215,12 +247,19 @@ class _PayerFlowViewState extends State<PayerFlowView> {
                   const SizedBox(height: 12),
                   Text(
                     'Get Paid Instantly with ZmaQR! ⚡',
-                    style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w900, color: Colors.white, height: 1.25),
+                    style: GoogleFonts.plusJakartaSans(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
+                        height: 1.25),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     'Tired of copy-pasting numbers or sending screenshots? Download ZmaQR app to generate your own unified payment QR page for free.',
-                    style: GoogleFonts.plusJakartaSans(fontSize: 12, color: Colors.white.withOpacity(0.72), height: 1.45),
+                    style: GoogleFonts.plusJakartaSans(
+                        fontSize: 12,
+                        color: Colors.white.withOpacity(0.72),
+                        height: 1.45),
                   ),
                   const SizedBox(height: 20),
                   // Mock App stores actions
@@ -259,12 +298,16 @@ class _PayerFlowViewState extends State<PayerFlowView> {
         children: [
           Text(
             'Select Payment Method',
-            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 16, color: const Color(0xFF0F172A)),
+            style: GoogleFonts.plusJakartaSans(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+                color: const Color(0xFF0F172A)),
           ),
           const SizedBox(height: 4),
           Text(
             'Choose your preferred method to proceed.',
-            style: GoogleFonts.plusJakartaSans(fontSize: 13, color: const Color(0xFF64748B)),
+            style: GoogleFonts.plusJakartaSans(
+                fontSize: 13, color: const Color(0xFF64748B)),
           ),
           const SizedBox(height: 16),
           InkWell(
@@ -286,11 +329,15 @@ class _PayerFlowViewState extends State<PayerFlowView> {
                       children: [
                         Text(
                           bank.name,
-                          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 14, color: const Color(0xFF0F172A)),
+                          style: GoogleFonts.plusJakartaSans(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                              color: const Color(0xFF0F172A)),
                         ),
                         Text(
                           'Tap to view payment details',
-                          style: GoogleFonts.plusJakartaSans(fontSize: 11, color: const Color(0xFF94A3B8)),
+                          style: GoogleFonts.plusJakartaSans(
+                              fontSize: 11, color: const Color(0xFF94A3B8)),
                         ),
                       ],
                     ),
@@ -310,7 +357,10 @@ class _PayerFlowViewState extends State<PayerFlowView> {
         children: [
           Text(
             'Payment Details',
-            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 16, color: const Color(0xFF0F172A)),
+            style: GoogleFonts.plusJakartaSans(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+                color: const Color(0xFF0F172A)),
           ),
           const SizedBox(height: 14),
           Container(
@@ -325,7 +375,8 @@ class _PayerFlowViewState extends State<PayerFlowView> {
                 const Divider(height: 1),
                 _buildRowItem('Account Title', widget.profile.accountTitle),
                 const Divider(height: 1),
-                _buildRowItem('Account / IBAN', widget.profile.iban ?? widget.profile.accountNumber),
+                _buildRowItem('Account / IBAN',
+                    widget.profile.iban ?? widget.profile.accountNumber),
               ],
             ),
           ),
@@ -337,11 +388,15 @@ class _PayerFlowViewState extends State<PayerFlowView> {
               onPressed: () => setState(() => _step = 'copy'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF6C5CE7),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
               ),
               child: Text(
                 'Copy details',
-                style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 15),
+                style: GoogleFonts.plusJakartaSans(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    fontSize: 15),
               ),
             ),
           ),
@@ -355,7 +410,10 @@ class _PayerFlowViewState extends State<PayerFlowView> {
         children: [
           Text(
             'Copy & Open Banking App',
-            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 16, color: const Color(0xFF0F172A)),
+            style: GoogleFonts.plusJakartaSans(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+                color: const Color(0xFF0F172A)),
           ),
           const SizedBox(height: 14),
           Container(
@@ -368,7 +426,11 @@ class _PayerFlowViewState extends State<PayerFlowView> {
             ),
             child: Text(
               'Bank: ${bank.name}\nTitle: ${widget.profile.accountTitle}\nAccount: ${widget.profile.iban ?? widget.profile.accountNumber}',
-              style: GoogleFonts.spaceGrotesk(fontSize: 12, height: 1.5, color: const Color(0xFF475569), fontWeight: FontWeight.w600),
+              style: GoogleFonts.spaceGrotesk(
+                  fontSize: 12,
+                  height: 1.5,
+                  color: const Color(0xFF475569),
+                  fontWeight: FontWeight.w600),
             ),
           ),
           const SizedBox(height: 14),
@@ -377,14 +439,19 @@ class _PayerFlowViewState extends State<PayerFlowView> {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: _copyDetails,
-                  icon: Icon(_copied ? Icons.check : Icons.copy, color: const Color(0xFF6C5CE7), size: 16),
+                  icon: Icon(_copied ? Icons.check : Icons.copy,
+                      color: const Color(0xFF6C5CE7), size: 16),
                   label: Text(
                     _copied ? 'Copied!' : 'Copy Details',
-                    style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: const Color(0xFF6C5CE7), fontSize: 13),
+                    style: GoogleFonts.plusJakartaSans(
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF6C5CE7),
+                        fontSize: 13),
                   ),
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: Color(0xFFE2E8F0)),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14)),
                     backgroundColor: Colors.white,
                   ),
                 ),
@@ -397,14 +464,19 @@ class _PayerFlowViewState extends State<PayerFlowView> {
             height: 50,
             child: ElevatedButton.icon(
               onPressed: () => setState(() => _step = 'app'),
-              icon: const Icon(Icons.open_in_new, color: Colors.white, size: 18),
+              icon:
+                  const Icon(Icons.open_in_new, color: Colors.white, size: 18),
               label: Text(
                 'Open ${bank.shortName} App',
-                style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 14),
+                style: GoogleFonts.plusJakartaSans(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    fontSize: 14),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF6C5CE7),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
               ),
             ),
           ),
@@ -420,13 +492,17 @@ class _PayerFlowViewState extends State<PayerFlowView> {
         const SizedBox(height: 14),
         Text(
           'Opening ${bank.name}...',
-          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 16, color: const Color(0xFF0F172A)),
+          style: GoogleFonts.plusJakartaSans(
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+              color: const Color(0xFF0F172A)),
         ),
         const SizedBox(height: 4),
         Text(
           'The payer will paste your copied details in their official banking application to complete the transfer.',
           textAlign: TextAlign.center,
-          style: GoogleFonts.plusJakartaSans(fontSize: 12, color: const Color(0xFF64748B), height: 1.45),
+          style: GoogleFonts.plusJakartaSans(
+              fontSize: 12, color: const Color(0xFF64748B), height: 1.45),
         ),
         const SizedBox(height: 16),
         Container(
@@ -438,7 +514,10 @@ class _PayerFlowViewState extends State<PayerFlowView> {
           ),
           child: Text(
             '✓ Details copied to clipboard. Ready to paste.',
-            style: GoogleFonts.plusJakartaSans(color: const Color(0xFF047857), fontWeight: FontWeight.bold, fontSize: 12),
+            style: GoogleFonts.plusJakartaSans(
+                color: const Color(0xFF047857),
+                fontWeight: FontWeight.bold,
+                fontSize: 12),
           ),
         ),
         const SizedBox(height: 24),
@@ -449,11 +528,15 @@ class _PayerFlowViewState extends State<PayerFlowView> {
             onPressed: () => setState(() => _step = 'done'),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF6C5CE7),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14)),
             ),
             child: Text(
               'User Completes Payment →',
-              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 14),
+              style: GoogleFonts.plusJakartaSans(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontSize: 14),
             ),
           ),
         ),
@@ -471,12 +554,19 @@ class _PayerFlowViewState extends State<PayerFlowView> {
           children: [
             Text(
               label.toUpperCase(),
-              style: GoogleFonts.plusJakartaSans(fontSize: 9, fontWeight: FontWeight.bold, color: const Color(0xFF94A3B8), letterSpacing: 0.5),
+              style: GoogleFonts.plusJakartaSans(
+                  fontSize: 9,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF94A3B8),
+                  letterSpacing: 0.5),
             ),
             const SizedBox(height: 1),
             Text(
               value,
-              style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A)),
+              style: GoogleFonts.plusJakartaSans(
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF0F172A)),
             ),
           ],
         ),
@@ -484,7 +574,10 @@ class _PayerFlowViewState extends State<PayerFlowView> {
     );
   }
 
-  Widget _buildStoreBadge({required String badgeLabel, required String storeName, required IconData icon}) {
+  Widget _buildStoreBadge(
+      {required String badgeLabel,
+      required String storeName,
+      required IconData icon}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
@@ -503,11 +596,17 @@ class _PayerFlowViewState extends State<PayerFlowView> {
               children: [
                 Text(
                   badgeLabel,
-                  style: GoogleFonts.plusJakartaSans(fontSize: 6, color: Colors.white.withOpacity(0.6), fontWeight: FontWeight.bold),
+                  style: GoogleFonts.plusJakartaSans(
+                      fontSize: 6,
+                      color: Colors.white.withOpacity(0.6),
+                      fontWeight: FontWeight.bold),
                 ),
                 Text(
                   storeName,
-                  style: GoogleFonts.plusJakartaSans(fontSize: 10, color: Colors.white, fontWeight: FontWeight.bold),
+                  style: GoogleFonts.plusJakartaSans(
+                      fontSize: 10,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold),
                   overflow: TextOverflow.ellipsis,
                 ),
               ],

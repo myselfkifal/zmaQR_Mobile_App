@@ -25,7 +25,8 @@ class ContactDetailView extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: Color(0xFF0F172A), size: 20),
+          icon: const Icon(Icons.arrow_back_ios_new,
+              color: Color(0xFF0F172A), size: 20),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
@@ -101,12 +102,16 @@ class ContactDetailView extends StatelessWidget {
                   Expanded(
                     child: ListView.separated(
                       itemCount: contact.profiles.length,
-                      separatorBuilder: (context, index) => const SizedBox(height: 12),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 12),
                       itemBuilder: (context, index) {
                         final p = contact.profiles[index];
                         final bank = StorageService.getBankById(p.bankId);
-                        final displayAccount = p.iban != null && p.iban!.isNotEmpty ? p.iban! : p.accountNumber;
-                        
+                        final displayAccount =
+                            p.iban != null && p.iban!.isNotEmpty
+                                ? p.iban!
+                                : p.accountNumber;
+
                         return Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
@@ -152,8 +157,10 @@ class ContactDetailView extends StatelessWidget {
                                 ),
                               ),
                               IconButton(
-                                onPressed: () => _copyToClipboard(context, displayAccount, 'Account details'),
-                                icon: const Icon(Icons.copy, color: Color(0xFF6C5CE7)),
+                                onPressed: () => _copyToClipboard(
+                                    context, displayAccount, 'Account details'),
+                                icon: const Icon(Icons.copy,
+                                    color: Color(0xFF6C5CE7)),
                                 tooltip: 'Copy Account',
                               ),
                             ],

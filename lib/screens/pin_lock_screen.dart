@@ -78,7 +78,12 @@ class _PinLockScreenState extends State<PinLockScreen> {
   }
 
   void _onBackspace() {
-    final filledIdxs = _pin.asMap().entries.where((e) => e.value.isNotEmpty).map((e) => e.key).toList();
+    final filledIdxs = _pin
+        .asMap()
+        .entries
+        .where((e) => e.value.isNotEmpty)
+        .map((e) => e.key)
+        .toList();
     if (filledIdxs.isNotEmpty) {
       setState(() {
         _pin[filledIdxs.last] = '';
@@ -109,7 +114,8 @@ class _PinLockScreenState extends State<PinLockScreen> {
               decoration: BoxDecoration(
                 color: Colors.white.withOpacity(0.08),
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.white.withOpacity(0.15), width: 1.5),
+                border: Border.all(
+                    color: Colors.white.withOpacity(0.15), width: 1.5),
               ),
               child: const Icon(
                 Icons.lock_outline,
@@ -147,7 +153,9 @@ class _PinLockScreenState extends State<PinLockScreen> {
                   height: 16,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: filled ? const Color(0xFF6C5CE7) : Colors.white.withOpacity(0.2),
+                    color: filled
+                        ? const Color(0xFF6C5CE7)
+                        : Colors.white.withOpacity(0.2),
                     boxShadow: filled
                         ? [
                             BoxShadow(
@@ -188,14 +196,16 @@ class _PinLockScreenState extends State<PinLockScreen> {
                     // Backspace
                     return IconButton(
                       onPressed: _onBackspace,
-                      icon: Icon(Icons.backspace_outlined, color: Colors.white.withOpacity(0.7), size: 24),
+                      icon: Icon(Icons.backspace_outlined,
+                          color: Colors.white.withOpacity(0.7), size: 24),
                     );
                   }
                   if (index == 11) {
                     // Biometric button
                     return IconButton(
                       onPressed: _authenticate,
-                      icon: Icon(Icons.fingerprint, color: Colors.white.withOpacity(0.7), size: 32),
+                      icon: Icon(Icons.fingerprint,
+                          color: Colors.white.withOpacity(0.7), size: 32),
                     );
                   }
                   final key = index == 10 ? '0' : '${index + 1}';
@@ -203,7 +213,8 @@ class _PinLockScreenState extends State<PinLockScreen> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Colors.white.withOpacity(0.06),
-                      border: Border.all(color: Colors.white.withOpacity(0.08), width: 1.5),
+                      border: Border.all(
+                          color: Colors.white.withOpacity(0.08), width: 1.5),
                     ),
                     child: InkWell(
                       onTap: () => _onKeyPress(key),

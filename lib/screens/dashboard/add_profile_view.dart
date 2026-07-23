@@ -51,10 +51,12 @@ class _AddProfileViewState extends State<AddProfileView> {
       _formKey.currentState!.save();
 
       final profiles = await StorageService.loadProfiles();
-      
+
       final isNew = widget.editing == null;
       final profile = PaymentProfile(
-        id: isNew ? 'p-${DateTime.now().millisecondsSinceEpoch}' : widget.editing!.id,
+        id: isNew
+            ? 'p-${DateTime.now().millisecondsSinceEpoch}'
+            : widget.editing!.id,
         nickname: _nickname.isEmpty ? _selectedBank!.name : _nickname,
         bankId: _selectedBank!.id,
         accountTitle: _title.toUpperCase(),
@@ -63,7 +65,8 @@ class _AddProfileViewState extends State<AddProfileView> {
         profileType: widget.editing?.profileType ?? 'personal',
         isDefault: widget.editing?.isDefault ?? false,
         customTheme: _customTheme,
-        createdAt: widget.editing?.createdAt ?? DateTime.now().millisecondsSinceEpoch,
+        createdAt:
+            widget.editing?.createdAt ?? DateTime.now().millisecondsSinceEpoch,
         updatedAt: DateTime.now().millisecondsSinceEpoch,
       );
 
@@ -80,7 +83,10 @@ class _AddProfileViewState extends State<AddProfileView> {
       if (mounted) {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(isNew ? '✅ Payment profile created!' : 'Profile changes saved.')),
+          SnackBar(
+              content: Text(isNew
+                  ? '✅ Payment profile created!'
+                  : 'Profile changes saved.')),
         );
       }
     }
@@ -103,20 +109,39 @@ class _AddProfileViewState extends State<AddProfileView> {
           ),
           title: Text(
             'Select Method',
-            style: GoogleFonts.plusJakartaSans(color: const Color(0xFF0F172A), fontWeight: FontWeight.bold, fontSize: 18),
+            style: GoogleFonts.plusJakartaSans(
+                color: const Color(0xFF0F172A),
+                fontWeight: FontWeight.bold,
+                fontSize: 18),
           ),
           shape: const Border(bottom: BorderSide(color: Color(0xFFE2E8F0))),
         ),
         body: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            _buildGroup('🏦 Commercial Banks', StorageService.pakistanBanks.where((b) => b.category == 'bank').toList()),
+            _buildGroup(
+                '🏦 Commercial Banks',
+                StorageService.pakistanBanks
+                    .where((b) => b.category == 'bank')
+                    .toList()),
             const SizedBox(height: 20),
-            _buildGroup('📱 Digital Wallets', StorageService.pakistanBanks.where((b) => b.category == 'wallet').toList()),
+            _buildGroup(
+                '📱 Digital Wallets',
+                StorageService.pakistanBanks
+                    .where((b) => b.category == 'wallet')
+                    .toList()),
             const SizedBox(height: 20),
-            _buildGroup('⚡ Raast ID', StorageService.pakistanBanks.where((b) => b.category == 'raast').toList()),
+            _buildGroup(
+                '⚡ Raast ID',
+                StorageService.pakistanBanks
+                    .where((b) => b.category == 'raast')
+                    .toList()),
             const SizedBox(height: 20),
-            _buildGroup('💼 Microfinance Banks', StorageService.pakistanBanks.where((b) => b.category == 'microfinance').toList()),
+            _buildGroup(
+                '💼 Microfinance Banks',
+                StorageService.pakistanBanks
+                    .where((b) => b.category == 'microfinance')
+                    .toList()),
           ],
         ),
       );
@@ -144,7 +169,10 @@ class _AddProfileViewState extends State<AddProfileView> {
         ),
         title: Text(
           isEditing ? 'Edit Profile' : 'Fill Details',
-          style: GoogleFonts.plusJakartaSans(color: const Color(0xFF0F172A), fontWeight: FontWeight.bold, fontSize: 18),
+          style: GoogleFonts.plusJakartaSans(
+              color: const Color(0xFF0F172A),
+              fontWeight: FontWeight.bold,
+              fontSize: 18),
         ),
         shape: const Border(bottom: BorderSide(color: Color(0xFFE2E8F0))),
       ),
@@ -171,11 +199,17 @@ class _AddProfileViewState extends State<AddProfileView> {
                       children: [
                         Text(
                           _selectedBank!.name,
-                          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.white),
+                          style: GoogleFonts.plusJakartaSans(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                              color: Colors.white),
                         ),
                         Text(
                           _selectedBank!.category.toUpperCase(),
-                          style: GoogleFonts.plusJakartaSans(fontSize: 10, color: Colors.white.withOpacity(0.7), fontWeight: FontWeight.bold),
+                          style: GoogleFonts.plusJakartaSans(
+                              fontSize: 10,
+                              color: Colors.white.withOpacity(0.7),
+                              fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
@@ -196,48 +230,57 @@ class _AddProfileViewState extends State<AddProfileView> {
                   TextFormField(
                     initialValue: _title,
                     textCapitalization: TextCapitalization.characters,
-                    style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w600),
-                    decoration: const InputDecoration(hintText: 'e.g. WAQAR YOUNAS'),
-                    validator: (val) => val == null || val.isEmpty ? 'Account title is required' : null,
+                    style: GoogleFonts.plusJakartaSans(
+                        fontSize: 14, fontWeight: FontWeight.w600),
+                    decoration:
+                        const InputDecoration(hintText: 'e.g. WAQAR YOUNAS'),
+                    validator: (val) => val == null || val.isEmpty
+                        ? 'Account title is required'
+                        : null,
                     onSaved: (val) => _title = val ?? '',
                   ),
                   const SizedBox(height: 16),
-
                   _buildLabel('Account Number / Mobile Number *'),
                   const SizedBox(height: 6),
                   TextFormField(
                     initialValue: _accountNumber,
                     keyboardType: TextInputType.number,
-                    style: GoogleFonts.spaceGrotesk(fontSize: 14, fontWeight: FontWeight.w600),
-                    decoration: InputDecoration(hintText: _selectedBank!.placeholderAccount ?? 'e.g. 0300 1234567'),
-                    validator: (val) => val == null || val.isEmpty ? 'Account number is required' : null,
+                    style: GoogleFonts.spaceGrotesk(
+                        fontSize: 14, fontWeight: FontWeight.w600),
+                    decoration: InputDecoration(
+                        hintText: _selectedBank!.placeholderAccount ??
+                            'e.g. 0300 1234567'),
+                    validator: (val) => val == null || val.isEmpty
+                        ? 'Account number is required'
+                        : null,
                     onSaved: (val) => _accountNumber = val ?? '',
                   ),
                   const SizedBox(height: 16),
-
                   if (_selectedBank!.category == 'bank') ...[
                     _buildLabel('IBAN (Optional)'),
                     const SizedBox(height: 6),
                     TextFormField(
                       initialValue: _iban,
                       textCapitalization: TextCapitalization.characters,
-                      style: GoogleFonts.spaceGrotesk(fontSize: 14, fontWeight: FontWeight.w600),
-                      decoration: const InputDecoration(hintText: 'e.g. PK12 ABCD 0001 2345 6789 01'),
+                      style: GoogleFonts.spaceGrotesk(
+                          fontSize: 14, fontWeight: FontWeight.w600),
+                      decoration: const InputDecoration(
+                          hintText: 'e.g. PK12 ABCD 0001 2345 6789 01'),
                       onSaved: (val) => _iban = val ?? '',
                     ),
                     const SizedBox(height: 16),
                   ],
-
                   _buildLabel('Nickname / Label'),
                   const SizedBox(height: 6),
                   TextFormField(
                     initialValue: _nickname,
-                    style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w600),
-                    decoration: const InputDecoration(hintText: 'e.g. Salary, Freelance, Mobile'),
+                    style: GoogleFonts.plusJakartaSans(
+                        fontSize: 14, fontWeight: FontWeight.w600),
+                    decoration: const InputDecoration(
+                        hintText: 'e.g. Salary, Freelance, Mobile'),
                     onSaved: (val) => _nickname = val ?? '',
                   ),
                   const SizedBox(height: 24),
-
                   _buildLabel('Card Theme (Optional)'),
                   const SizedBox(height: 12),
                   SizedBox(
@@ -245,15 +288,20 @@ class _AddProfileViewState extends State<AddProfileView> {
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: _premiumThemes.length,
-                      separatorBuilder: (context, index) => const SizedBox(width: 12),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(width: 12),
                       itemBuilder: (context, index) {
                         final theme = _premiumThemes[index];
-                        final isSelected = (_customTheme ?? '') == theme['value'];
+                        final isSelected =
+                            (_customTheme ?? '') == theme['value'];
                         final isDefault = theme['value'] == '';
 
                         List<Color> colors;
                         if (isDefault) {
-                          colors = [const Color(0xFFE2E8F0), const Color(0xFFF1F5F9)];
+                          colors = [
+                            const Color(0xFFE2E8F0),
+                            const Color(0xFFF1F5F9)
+                          ];
                         } else {
                           final hexes = theme['value']!.split(',');
                           colors = [
@@ -278,13 +326,16 @@ class _AddProfileViewState extends State<AddProfileView> {
                                 colors: colors,
                               ),
                               border: Border.all(
-                                color: isSelected ? const Color(0xFF6C5CE7) : Colors.transparent,
+                                color: isSelected
+                                    ? const Color(0xFF6C5CE7)
+                                    : Colors.transparent,
                                 width: 3,
                               ),
                               boxShadow: isSelected
                                   ? [
                                       BoxShadow(
-                                        color: const Color(0xFF6C5CE7).withOpacity(0.3),
+                                        color: const Color(0xFF6C5CE7)
+                                            .withOpacity(0.3),
                                         blurRadius: 8,
                                         offset: const Offset(0, 4),
                                       )
@@ -292,7 +343,8 @@ class _AddProfileViewState extends State<AddProfileView> {
                                   : null,
                             ),
                             child: isDefault
-                                ? const Icon(Icons.block, color: Color(0xFF94A3B8), size: 20)
+                                ? const Icon(Icons.block,
+                                    color: Color(0xFF94A3B8), size: 20)
                                 : null,
                           ),
                         );
@@ -300,7 +352,6 @@ class _AddProfileViewState extends State<AddProfileView> {
                     ),
                   ),
                   const SizedBox(height: 32),
-
                   SizedBox(
                     width: double.infinity,
                     height: 52,
@@ -309,12 +360,16 @@ class _AddProfileViewState extends State<AddProfileView> {
                       icon: const Icon(Icons.qr_code, color: Colors.white),
                       label: Text(
                         isEditing ? 'Save Changes' : 'Generate Profile QR',
-                        style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                        style: GoogleFonts.plusJakartaSans(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white),
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF6C5CE7),
                         elevation: 0,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14)),
                       ),
                     ),
                   ),
@@ -335,7 +390,11 @@ class _AddProfileViewState extends State<AddProfileView> {
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
             title,
-            style: GoogleFonts.plusJakartaSans(fontSize: 11, fontWeight: FontWeight.bold, color: const Color(0xFF94A3B8), letterSpacing: 0.5),
+            style: GoogleFonts.plusJakartaSans(
+                fontSize: 11,
+                fontWeight: FontWeight.bold,
+                color: const Color(0xFF94A3B8),
+                letterSpacing: 0.5),
           ),
         ),
         Container(
@@ -349,16 +408,21 @@ class _AddProfileViewState extends State<AddProfileView> {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: items.length,
-            separatorBuilder: (context, index) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
+            separatorBuilder: (context, index) =>
+                const Divider(height: 1, color: Color(0xFFF1F5F9)),
             itemBuilder: (context, index) {
               final bank = items[index];
               return ListTile(
                 leading: BankLogo(bank: bank, size: 36),
                 title: Text(
                   bank.name,
-                  style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 13, color: const Color(0xFF0F172A)),
+                  style: GoogleFonts.plusJakartaSans(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                      color: const Color(0xFF0F172A)),
                 ),
-                trailing: const Icon(Icons.chevron_right, color: Color(0xFFCBD5E1), size: 18),
+                trailing: const Icon(Icons.chevron_right,
+                    color: Color(0xFFCBD5E1), size: 18),
                 onTap: () {
                   setState(() {
                     _selectedBank = bank;
@@ -376,7 +440,10 @@ class _AddProfileViewState extends State<AddProfileView> {
   Widget _buildLabel(String text) {
     return Text(
       text,
-      style: GoogleFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.bold, color: const Color(0xFF64748B)),
+      style: GoogleFonts.plusJakartaSans(
+          fontSize: 12,
+          fontWeight: FontWeight.bold,
+          color: const Color(0xFF64748B)),
     );
   }
 

@@ -43,7 +43,8 @@ class _ContactsViewState extends State<ContactsView> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator(color: Color(0xFF6C5CE7)));
+      return const Center(
+          child: CircularProgressIndicator(color: Color(0xFF6C5CE7)));
     }
 
     return SafeArea(
@@ -65,13 +66,15 @@ class _ContactsViewState extends State<ContactsView> {
                 ),
                 IconButton(
                   onPressed: widget.onAddPressed,
-                  icon: const Icon(Icons.qr_code_scanner, color: Color(0xFF6C5CE7)),
+                  icon: const Icon(Icons.qr_code_scanner,
+                      color: Color(0xFF6C5CE7)),
                 ),
               ],
             ),
           ),
           Expanded(
-            child: _contacts.isEmpty ? _buildEmptyState() : _buildContactsList(),
+            child:
+                _contacts.isEmpty ? _buildEmptyState() : _buildContactsList(),
           ),
         ],
       ),
@@ -92,18 +95,23 @@ class _ContactsViewState extends State<ContactsView> {
                 color: const Color(0xFFEEF2FF),
                 borderRadius: BorderRadius.circular(28),
               ),
-              child: const Icon(Icons.group_add, size: 38, color: Color(0xFF6C5CE7)),
+              child: const Icon(Icons.group_add,
+                  size: 38, color: Color(0xFF6C5CE7)),
             ),
             const SizedBox(height: 16),
             Text(
               'No contacts yet',
-              style: GoogleFonts.plusJakartaSans(fontSize: 18, fontWeight: FontWeight.w800, color: const Color(0xFF0F172A)),
+              style: GoogleFonts.plusJakartaSans(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF0F172A)),
             ),
             const SizedBox(height: 8),
             Text(
               'Scan ZmaQR codes to save payment profiles of your friends and family.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.plusJakartaSans(fontSize: 14, color: const Color(0xFF94A3B8), height: 1.5),
+              style: GoogleFonts.plusJakartaSans(
+                  fontSize: 14, color: const Color(0xFF94A3B8), height: 1.5),
             ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
@@ -111,12 +119,17 @@ class _ContactsViewState extends State<ContactsView> {
               icon: const Icon(Icons.camera_alt, color: Colors.white),
               label: Text(
                 'Scan QR Code',
-                style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),
+                style: GoogleFonts.plusJakartaSans(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF6C5CE7),
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
               ),
             ),
           ],
@@ -148,7 +161,10 @@ class _ContactsViewState extends State<ContactsView> {
           onDismissed: (_) => _deleteContact(contact.id),
           child: GestureDetector(
             onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => ContactDetailView(contact: contact)));
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => ContactDetailView(contact: contact)));
             },
             child: Container(
               decoration: BoxDecoration(
@@ -171,7 +187,10 @@ class _ContactsViewState extends State<ContactsView> {
                     radius: 24,
                     child: Text(
                       contact.name.substring(0, 1).toUpperCase(),
-                      style: GoogleFonts.plusJakartaSans(color: const Color(0xFF6C5CE7), fontWeight: FontWeight.bold, fontSize: 18),
+                      style: GoogleFonts.plusJakartaSans(
+                          color: const Color(0xFF6C5CE7),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18),
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -200,14 +219,18 @@ class _ContactsViewState extends State<ContactsView> {
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: const Color(0xFFF1F5F9),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
                       '${contact.profiles.length} Accounts',
-                      style: GoogleFonts.plusJakartaSans(fontSize: 11, fontWeight: FontWeight.w700, color: const Color(0xFF64748B)),
+                      style: GoogleFonts.plusJakartaSans(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF64748B)),
                     ),
                   )
                 ],

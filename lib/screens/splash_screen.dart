@@ -85,7 +85,8 @@ class _SplashScreenState extends State<SplashScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(32),
-                      border: Border.all(color: Colors.white.withOpacity(0.2), width: 2),
+                      border: Border.all(
+                          color: Colors.white.withOpacity(0.2), width: 2),
                       boxShadow: [
                         BoxShadow(
                           color: const Color(0xFF6C5CE7).withOpacity(0.6),
@@ -143,7 +144,8 @@ class _SplashScreenState extends State<SplashScreen> {
                     child: LinearProgressIndicator(
                       value: _progress,
                       backgroundColor: Colors.white.withOpacity(0.15),
-                      valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFA5B4FC)),
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                          Color(0xFFA5B4FC)),
                       minHeight: 4,
                     ),
                   ),

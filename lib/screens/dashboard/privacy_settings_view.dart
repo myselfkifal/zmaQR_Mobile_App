@@ -41,7 +41,9 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
       _pinEnabled = value;
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(value ? 'Passcode lock activated!' : 'Passcode lock disabled.')),
+      SnackBar(
+          content: Text(
+              value ? 'Passcode lock activated!' : 'Passcode lock disabled.')),
     );
   }
 
@@ -51,10 +53,12 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           title: Text(
             'Change App PIN',
-            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 18),
+            style: GoogleFonts.plusJakartaSans(
+                fontWeight: FontWeight.bold, fontSize: 18),
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -62,7 +66,8 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
             children: [
               Text(
                 'Enter a 4-digit security PIN to restrict access to your payment vault.',
-                style: GoogleFonts.plusJakartaSans(fontSize: 13, color: const Color(0xFF64748B)),
+                style: GoogleFonts.plusJakartaSans(
+                    fontSize: 13, color: const Color(0xFF64748B)),
               ),
               const SizedBox(height: 14),
               TextField(
@@ -70,12 +75,17 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
                 maxLength: 4,
                 keyboardType: TextInputType.number,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.spaceGrotesk(fontSize: 24, fontWeight: FontWeight.bold, letterSpacing: 8),
+                style: GoogleFonts.spaceGrotesk(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 8),
                 decoration: InputDecoration(
                   counterText: '',
                   filled: true,
                   fillColor: const Color(0xFFF1F5F9),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none),
                 ),
               ),
             ],
@@ -85,7 +95,9 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
               onPressed: () => Navigator.pop(context),
               child: Text(
                 'Cancel',
-                style: GoogleFonts.plusJakartaSans(color: const Color(0xFF94A3B8), fontWeight: FontWeight.bold),
+                style: GoogleFonts.plusJakartaSans(
+                    color: const Color(0xFF94A3B8),
+                    fontWeight: FontWeight.bold),
               ),
             ),
             ElevatedButton(
@@ -102,10 +114,12 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
                   );
                 }
               },
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF6C5CE7)),
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF6C5CE7)),
               child: Text(
                 'Save PIN',
-                style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: Colors.white),
+                style: GoogleFonts.plusJakartaSans(
+                    fontWeight: FontWeight.bold, color: Colors.white),
               ),
             ),
           ],
@@ -119,21 +133,28 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           title: Text(
             'Erase All Data?',
-            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 18, color: const Color(0xFFDC2626)),
+            style: GoogleFonts.plusJakartaSans(
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+                color: const Color(0xFFDC2626)),
           ),
           content: Text(
             'This action is irreversible. All your payment profiles, username handle, and PIN lock configurations will be permanently deleted from this device.',
-            style: GoogleFonts.plusJakartaSans(fontSize: 13, color: const Color(0xFF64748B), height: 1.45),
+            style: GoogleFonts.plusJakartaSans(
+                fontSize: 13, color: const Color(0xFF64748B), height: 1.45),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
               child: Text(
                 'Cancel',
-                style: GoogleFonts.plusJakartaSans(color: const Color(0xFF94A3B8), fontWeight: FontWeight.bold),
+                style: GoogleFonts.plusJakartaSans(
+                    color: const Color(0xFF94A3B8),
+                    fontWeight: FontWeight.bold),
               ),
             ),
             ElevatedButton(
@@ -146,7 +167,8 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
                   // For convenience, clear preferences and let parent state controller handle reload
                   // We show a splash restart message
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Data cleared! Restarting ZmaQR...')),
+                    const SnackBar(
+                        content: Text('Data cleared! Restarting ZmaQR...')),
                   );
                   Future.delayed(const Duration(milliseconds: 1000), () {
                     // Let app rebuild
@@ -157,10 +179,12 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
                   });
                 }
               },
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFDC2626)),
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFDC2626)),
               child: Text(
                 'Permanently Delete',
-                style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: Colors.white),
+                style: GoogleFonts.plusJakartaSans(
+                    fontWeight: FontWeight.bold, color: Colors.white),
               ),
             ),
           ],
@@ -182,7 +206,10 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
         ),
         title: Text(
           'Privacy & Security',
-          style: GoogleFonts.plusJakartaSans(color: const Color(0xFF0F172A), fontWeight: FontWeight.bold, fontSize: 18),
+          style: GoogleFonts.plusJakartaSans(
+              color: const Color(0xFF0F172A),
+              fontWeight: FontWeight.bold,
+              fontSize: 18),
         ),
         shape: const Border(bottom: BorderSide(color: Color(0xFFE2E8F0))),
       ),
@@ -202,7 +229,8 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.security, color: Color(0xFF059669), size: 24),
+                  const Icon(Icons.security,
+                      color: Color(0xFF059669), size: 24),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
@@ -210,12 +238,18 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
                       children: [
                         Text(
                           '100% Client-Side Privacy',
-                          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 14, color: const Color(0xFF065F46)),
+                          style: GoogleFonts.plusJakartaSans(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                              color: const Color(0xFF065F46)),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'All data is encrypted and saved directly in your phone\'s local storage. ZmaQR has no databases, no tracking cookies, and never sends your details to any servers.',
-                          style: GoogleFonts.plusJakartaSans(fontSize: 12, color: const Color(0xFF047857), height: 1.45),
+                          style: GoogleFonts.plusJakartaSans(
+                              fontSize: 12,
+                              color: const Color(0xFF047857),
+                              height: 1.45),
                         ),
                       ],
                     ),
@@ -239,11 +273,15 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
                     onChanged: _togglePin,
                     title: Text(
                       'App Passcode Lock',
-                      style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 14, color: const Color(0xFF0F172A)),
+                      style: GoogleFonts.plusJakartaSans(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                          color: const Color(0xFF0F172A)),
                     ),
                     subtitle: Text(
                       'Require PIN code on app startup',
-                      style: GoogleFonts.plusJakartaSans(fontSize: 12, color: const Color(0xFF94A3B8)),
+                      style: GoogleFonts.plusJakartaSans(
+                          fontSize: 12, color: const Color(0xFF94A3B8)),
                     ),
                     activeColor: const Color(0xFF6C5CE7),
                   ),
@@ -252,13 +290,18 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
                     ListTile(
                       title: Text(
                         'Change Security PIN',
-                        style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 14, color: const Color(0xFF0F172A)),
+                        style: GoogleFonts.plusJakartaSans(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: const Color(0xFF0F172A)),
                       ),
                       subtitle: Text(
                         'Current PIN: $_pin',
-                        style: GoogleFonts.plusJakartaSans(fontSize: 12, color: const Color(0xFF94A3B8)),
+                        style: GoogleFonts.plusJakartaSans(
+                            fontSize: 12, color: const Color(0xFF94A3B8)),
                       ),
-                      trailing: const Icon(Icons.lock_outline, color: Color(0xFF6C5CE7), size: 20),
+                      trailing: const Icon(Icons.lock_outline,
+                          color: Color(0xFF6C5CE7), size: 20),
                       onTap: _showChangePinDialog,
                     ),
                   ],
@@ -275,14 +318,19 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
                 border: Border.all(color: const Color(0xFFE2E8F0)),
               ),
               child: ListTile(
-                leading: const Icon(Icons.delete_forever_outlined, color: Color(0xFFDC2626)),
+                leading: const Icon(Icons.delete_forever_outlined,
+                    color: Color(0xFFDC2626)),
                 title: Text(
                   'Erase App Database',
-                  style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 14, color: const Color(0xFFDC2626)),
+                  style: GoogleFonts.plusJakartaSans(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                      color: const Color(0xFFDC2626)),
                 ),
                 subtitle: Text(
                   'Delete all profiles & reset configuration',
-                  style: GoogleFonts.plusJakartaSans(fontSize: 12, color: const Color(0xFF94A3B8)),
+                  style: GoogleFonts.plusJakartaSans(
+                      fontSize: 12, color: const Color(0xFF94A3B8)),
                 ),
                 onTap: _showResetDialog,
               ),

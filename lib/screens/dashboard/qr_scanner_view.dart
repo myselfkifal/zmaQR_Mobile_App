@@ -26,13 +26,13 @@ class _QRScannerViewState extends State<QRScannerView> {
 
   void _onDetect(BarcodeCapture capture) async {
     if (_isProcessing) return;
-    
+
     final List<Barcode> barcodes = capture.barcodes;
     if (barcodes.isEmpty) return;
 
     final String? rawValue = barcodes.first.rawValue;
     if (rawValue == null) return;
-    
+
     if (!rawValue.contains('zmaqr')) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Scanned unknown format: $rawValue')),
@@ -57,22 +57,23 @@ class _QRScannerViewState extends State<QRScannerView> {
 
       final u = data['u'];
       final List<dynamic> pList = data['p'];
-      
+
       final contact = SavedContact(
         id: u['h'] ?? u['n'],
         name: u['n'] ?? 'Unknown',
         handle: u['h'] ?? '',
         savedAt: DateTime.now().millisecondsSinceEpoch,
-        profiles: pList.map((p) => ContactPaymentProfile(
-          bankId: p['b'] ?? '',
-          accountTitle: p['t'] ?? '',
-          accountNumber: p['a'] ?? '',
-          iban: p['i'],
-        )).toList(),
+        profiles: pList
+            .map((p) => ContactPaymentProfile(
+                  bankId: p['b'] ?? '',
+                  accountTitle: p['t'] ?? '',
+                  accountNumber: p['a'] ?? '',
+                  iban: p['i'],
+                ))
+            .toList(),
       );
 
       _showSaveBottomSheet(contact);
-
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Invalid ZmaQR code format!')),
@@ -108,7 +109,8 @@ class _QRScannerViewState extends State<QRScannerView> {
                 ),
               ),
               const SizedBox(height: 24),
-              const Icon(Icons.person_add_alt_1, size: 56, color: Color(0xFF6C5CE7)),
+              const Icon(Icons.person_add_alt_1,
+                  size: 56, color: Color(0xFF6C5CE7)),
               const SizedBox(height: 16),
               Text(
                 'Save to Contacts?',
@@ -132,7 +134,8 @@ class _QRScannerViewState extends State<QRScannerView> {
                     const Divider(color: Color(0xFFE2E8F0), height: 24),
                     _buildRow('Handle', contact.handle),
                     const Divider(color: Color(0xFFE2E8F0), height: 24),
-                    _buildRow('Payment Methods', '${contact.profiles.length} Accounts'),
+                    _buildRow('Payment Methods',
+                        '${contact.profiles.length} Accounts'),
                   ],
                 ),
               ),
@@ -143,12 +146,15 @@ class _QRScannerViewState extends State<QRScannerView> {
                     child: OutlinedButton(
                       onPressed: () {
                         Navigator.pop(context);
-                        setState(() { _isProcessing = false; });
+                        setState(() {
+                          _isProcessing = false;
+                        });
                         _controller.start();
                       },
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16)),
                         side: const BorderSide(color: Color(0xFFE2E8F0)),
                       ),
                       child: Text(
@@ -169,14 +175,16 @@ class _QRScannerViewState extends State<QRScannerView> {
                           Navigator.pop(context); // close bottom sheet
                           Navigator.pop(context); // go back to contacts
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Contact saved successfully!')),
+                            const SnackBar(
+                                content: Text('Contact saved successfully!')),
                           );
                         }
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF6C5CE7),
                         padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16)),
                       ),
                       child: Text(
                         'Save Contact',
@@ -262,7 +270,8 @@ class _QRScannerViewState extends State<QRScannerView> {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 60),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 decoration: BoxDecoration(
                   color: Colors.black.withOpacity(0.6),
                   borderRadius: BorderRadius.circular(30),

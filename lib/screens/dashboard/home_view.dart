@@ -30,7 +30,8 @@ class _HomeViewState extends State<HomeView> {
   @override
   void initState() {
     super.initState();
-    _confettiController = ConfettiController(duration: const Duration(seconds: 2));
+    _confettiController =
+        ConfettiController(duration: const Duration(seconds: 2));
     _loadData();
   }
 
@@ -50,14 +51,16 @@ class _HomeViewState extends State<HomeView> {
   List<PaymentProfile> get _filteredProfiles {
     return _profiles.where((p) {
       final bank = StorageService.getBankById(p.bankId);
-      final matchesSearch = p.nickname.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-          bank.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-          p.accountTitle.toLowerCase().contains(_searchQuery.toLowerCase());
+      final matchesSearch =
+          p.nickname.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+              bank.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+              p.accountTitle.toLowerCase().contains(_searchQuery.toLowerCase());
 
       if (!matchesSearch) return false;
 
       if (_categoryFilter == 'bank') return bank.category == 'bank';
-      if (_categoryFilter == 'wallet') return bank.category == 'wallet' || bank.category == 'raast';
+      if (_categoryFilter == 'wallet')
+        return bank.category == 'wallet' || bank.category == 'raast';
 
       return true;
     }).toList();
@@ -66,344 +69,424 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     final hasDefault = _profiles.isNotEmpty;
-    final defaultProfile = hasDefault 
-        ? _profiles.firstWhere((p) => p.isDefault, orElse: () => _profiles.first) 
+    final defaultProfile = hasDefault
+        ? _profiles.firstWhere((p) => p.isDefault,
+            orElse: () => _profiles.first)
         : null;
 
     final totalCount = _profiles.length;
-    final bankCount = _profiles.where((p) => StorageService.getBankById(p.bankId).category == 'bank').length;
-    final walletCount = _profiles.where((p) => StorageService.getBankById(p.bankId).category == 'wallet' || StorageService.getBankById(p.bankId).category == 'raast').length;
+    final bankCount = _profiles
+        .where((p) => StorageService.getBankById(p.bankId).category == 'bank')
+        .length;
+    final walletCount = _profiles
+        .where((p) =>
+            StorageService.getBankById(p.bankId).category == 'wallet' ||
+            StorageService.getBankById(p.bankId).category == 'raast')
+        .length;
 
     return SafeArea(
       child: Stack(
         children: [
           RefreshIndicator(
-        onRefresh: () async {
-          _loadData();
-        },
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // User profile header
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            onRefresh: () async {
+              _loadData();
+            },
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // User profile header
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      CircleAvatar(
-                        radius: 23,
-                        backgroundColor: const Color(0xFF6C5CE7),
-                        backgroundImage: widget.user.avatarBase64 != null
-                            ? MemoryImage(base64Decode(widget.user.avatarBase64!))
-                            : null,
-                        child: widget.user.avatarBase64 == null
-                            ? Text(
-                                widget.user.name.substring(0, 1).toUpperCase(),
-                                style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900),
-                              )
-                            : null,
-                      ),
-                      const SizedBox(width: 12),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      Row(
                         children: [
-                          Text(
-                            widget.user.name,
-                            style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A)),
+                          CircleAvatar(
+                            radius: 23,
+                            backgroundColor: const Color(0xFF6C5CE7),
+                            backgroundImage: widget.user.avatarBase64 != null
+                                ? MemoryImage(
+                                    base64Decode(widget.user.avatarBase64!))
+                                : null,
+                            child: widget.user.avatarBase64 == null
+                                ? Text(
+                                    widget.user.name
+                                        .substring(0, 1)
+                                        .toUpperCase(),
+                                    style: GoogleFonts.plusJakartaSans(
+                                        color: Colors.white,
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w900),
+                                  )
+                                : null,
                           ),
-                          Text(
-                            widget.user.handle,
-                            style: GoogleFonts.plusJakartaSans(fontSize: 12, color: const Color(0xFF6C5CE7), fontWeight: FontWeight.bold),
+                          const SizedBox(width: 12),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                widget.user.name,
+                                style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: const Color(0xFF0F172A)),
+                              ),
+                              Text(
+                                widget.user.handle,
+                                style: GoogleFonts.plusJakartaSans(
+                                    fontSize: 12,
+                                    color: const Color(0xFF6C5CE7),
+                                    fontWeight: FontWeight.bold),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFEEF2FF),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: IconButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) =>
+                                          const QRScannerView()),
+                                );
+                              },
+                              icon: const Icon(Icons.qr_code_scanner,
+                                  color: Color(0xFF6C5CE7), size: 20),
+                              tooltip: 'Scan & Save Profile',
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          ElevatedButton.icon(
+                            onPressed: () async {
+                              final beforeCount = _profiles.length;
+                              await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) =>
+                                        const AddProfileView()),
+                              );
+                              _loadData();
+                              final afterList =
+                                  await StorageService.loadProfiles();
+                              if (afterList.length > beforeCount) {
+                                _confettiController.play();
+                              }
+                            },
+                            icon: const Icon(Icons.add,
+                                size: 16, color: Colors.white),
+                            label: Text(
+                              'Add',
+                              style: GoogleFonts.plusJakartaSans(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 13,
+                                  color: Colors.white),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFF6C5CE7),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14)),
+                              elevation: 0,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 14, vertical: 10),
+                            ),
                           ),
                         ],
                       ),
                     ],
                   ),
+                  const SizedBox(height: 20),
+
+                  // Default Hero Card
+                  if (hasDefault && defaultProfile != null) ...[
+                    _buildDefaultHeroCard(defaultProfile),
+                    const SizedBox(height: 32),
+                  ],
+
+                  // Quick Actions
+                  if (hasDefault && defaultProfile != null) ...[
+                    Builder(builder: (context) {
+                      final defaultBank =
+                          StorageService.getBankById(defaultProfile.bankId);
+                      final hexStr =
+                          defaultBank.primaryColor.replaceAll('#', '').trim();
+                      Color dynamicColor;
+                      try {
+                        dynamicColor = Color(int.parse('FF$hexStr', radix: 16));
+                      } catch (_) {
+                        dynamicColor = const Color(0xFF00835D);
+                      }
+                      if (defaultProfile.customTheme != null &&
+                          defaultProfile.customTheme!.isNotEmpty) {
+                        final themeHex = defaultProfile.customTheme!
+                            .split(',')
+                            .first
+                            .replaceAll('#', '')
+                            .trim();
+                        try {
+                          dynamicColor =
+                              Color(int.parse('FF$themeHex', radix: 16));
+                        } catch (_) {}
+                      }
+                      return Row(
+                        children: [
+                          _buildQuickActionCard(
+                              'Share QR',
+                              'Share your QR code',
+                              Icons.ios_share_rounded,
+                              dynamicColor,
+                              () {}),
+                          const SizedBox(width: 12),
+                          _buildQuickActionCard(
+                              'Download QR',
+                              'Save to gallery',
+                              Icons.download_rounded,
+                              dynamicColor,
+                              () {}),
+                        ],
+                      );
+                    }),
+                    const SizedBox(height: 20),
+                  ],
+
+                  // Statistics grid
                   Row(
                     children: [
-                      Container(
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFEEF2FF),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: IconButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (context) => const QRScannerView()),
-                            );
-                          },
-                          icon: const Icon(Icons.qr_code_scanner, color: Color(0xFF6C5CE7), size: 20),
-                          tooltip: 'Scan & Save Profile',
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      ElevatedButton.icon(
-                        onPressed: () async {
-                          final beforeCount = _profiles.length;
-                          await Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => const AddProfileView()),
-                          );
-                          _loadData();
-                          final afterList = await StorageService.loadProfiles();
-                          if (afterList.length > beforeCount) {
-                            _confettiController.play();
-                          }
-                        },
-                        icon: const Icon(Icons.add, size: 16, color: Colors.white),
-                        label: Text(
-                          'Add',
-                          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.white),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF6C5CE7),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                          elevation: 0,
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                        ),
-                      ),
+                      _buildStatCard(
+                          'Total Methods',
+                          '$totalCount',
+                          Icons.account_balance_wallet_outlined,
+                          const Color(0xFF6C5CE7),
+                          const Color(0xFFEEF2FF)),
+                      const SizedBox(width: 10),
+                      _buildStatCard(
+                          'Banks',
+                          '$bankCount',
+                          Icons.account_balance_outlined,
+                          const Color(0xFF00835D),
+                          const Color(0xFFDCFCE7)),
+                      const SizedBox(width: 10),
+                      _buildStatCard(
+                          'E-Wallets',
+                          '$walletCount',
+                          Icons.wallet_rounded,
+                          const Color(0xFFF59E0B),
+                          const Color(0xFFFEF3C7)),
                     ],
                   ),
-                ],
-              ),
-              const SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
-              // Default Hero Card
-              if (hasDefault && defaultProfile != null) ...[
-                _buildDefaultHeroCard(defaultProfile),
-                const SizedBox(height: 32),
-              ],
-
-              // Quick Actions
-              if (hasDefault && defaultProfile != null) ...[
-                Builder(
-                  builder: (context) {
-                    final defaultBank = StorageService.getBankById(defaultProfile.bankId);
-                    final hexStr = defaultBank.primaryColor.replaceAll('#', '').trim();
-                    Color dynamicColor;
-                    try {
-                      dynamicColor = Color(int.parse('FF$hexStr', radix: 16));
-                    } catch (_) {
-                      dynamicColor = const Color(0xFF00835D);
-                    }
-                    if (defaultProfile.customTheme != null && defaultProfile.customTheme!.isNotEmpty) {
-                       final themeHex = defaultProfile.customTheme!.split(',').first.replaceAll('#', '').trim();
-                       try {
-                         dynamicColor = Color(int.parse('FF$themeHex', radix: 16));
-                       } catch (_) {}
-                    }
-                    return Row(
-                      children: [
-                        _buildQuickActionCard('Share QR', 'Share your QR code', Icons.ios_share_rounded, dynamicColor, () {}),
-                        const SizedBox(width: 12),
-                        _buildQuickActionCard('Download QR', 'Save to gallery', Icons.download_rounded, dynamicColor, () {}),
-                      ],
-                    );
-                  }
-                ),
-                const SizedBox(height: 20),
-              ],
-
-              // Statistics grid
-              Row(
-                children: [
-                  _buildStatCard('Total Methods', '$totalCount', Icons.account_balance_wallet_outlined, const Color(0xFF6C5CE7), const Color(0xFFEEF2FF)),
-                  const SizedBox(width: 10),
-                  _buildStatCard('Banks', '$bankCount', Icons.account_balance_outlined, const Color(0xFF00835D), const Color(0xFFDCFCE7)),
-                  const SizedBox(width: 10),
-                  _buildStatCard('E-Wallets', '$walletCount', Icons.wallet_rounded, const Color(0xFFF59E0B), const Color(0xFFFEF3C7)),
-                ],
-              ),
-              const SizedBox(height: 20),
-
-              // Search Bar
-              SizedBox(
-                height: 52,
-                child: TextField(
-                  onChanged: (val) {
-                    setState(() {
-                      _searchQuery = val;
-                    });
-                  },
-                  style: GoogleFonts.plusJakartaSans(fontSize: 15, color: const Color(0xFF0F172A)),
-                  cursorColor: const Color(0xFF6C5CE7),
-                  textAlignVertical: TextAlignVertical.center,
-                  decoration: InputDecoration(
-                    hintText: 'Search profiles...',
-                    hintStyle: GoogleFonts.plusJakartaSans(color: const Color(0xFF94A3B8)),
-                    prefixIcon: const Icon(Icons.search, color: Color(0xFF94A3B8), size: 20),
-                    suffixIcon: const Icon(Icons.filter_list_rounded, color: Color(0xFF94A3B8), size: 20),
-                    filled: true,
-                    fillColor: Colors.white,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: const BorderSide(color: Color(0xFFE2E8F0), width: 1.5),
+                  // Search Bar
+                  SizedBox(
+                    height: 52,
+                    child: TextField(
+                      onChanged: (val) {
+                        setState(() {
+                          _searchQuery = val;
+                        });
+                      },
+                      style: GoogleFonts.plusJakartaSans(
+                          fontSize: 15, color: const Color(0xFF0F172A)),
+                      cursorColor: const Color(0xFF6C5CE7),
+                      textAlignVertical: TextAlignVertical.center,
+                      decoration: InputDecoration(
+                        hintText: 'Search profiles...',
+                        hintStyle: GoogleFonts.plusJakartaSans(
+                            color: const Color(0xFF94A3B8)),
+                        prefixIcon: const Icon(Icons.search,
+                            color: Color(0xFF94A3B8), size: 20),
+                        suffixIcon: const Icon(Icons.filter_list_rounded,
+                            color: Color(0xFF94A3B8), size: 20),
+                        filled: true,
+                        fillColor: Colors.white,
+                        contentPadding:
+                            const EdgeInsets.symmetric(horizontal: 20),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: const BorderSide(
+                              color: Color(0xFFE2E8F0), width: 1.5),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: const BorderSide(
+                              color: Color(0xFF6C5CE7), width: 1.5),
+                        ),
+                        hoverColor: Colors.transparent,
+                      ),
                     ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: const BorderSide(color: Color(0xFF6C5CE7), width: 1.5),
-                    ),
-                    hoverColor: Colors.transparent,
                   ),
-                ),
-              ),
-              const SizedBox(height: 14),
+                  const SizedBox(height: 14),
 
-              // Filter pills
-              Row(
-                  children: [
-                    _buildFilterPill('all', 'All', null),
-                    const SizedBox(width: 8),
-                    _buildFilterPill('bank', 'Banks', Icons.account_balance_outlined),
-                    const SizedBox(width: 8),
-                    _buildFilterPill('wallet', 'E-Wallets', Icons.wallet_rounded),
-                  ],
-              ),
-              const SizedBox(height: 16),
+                  // Filter pills
+                  Row(
+                    children: [
+                      _buildFilterPill('all', 'All', null),
+                      const SizedBox(width: 8),
+                      _buildFilterPill(
+                          'bank', 'Banks', Icons.account_balance_outlined),
+                      const SizedBox(width: 8),
+                      _buildFilterPill(
+                          'wallet', 'E-Wallets', Icons.wallet_rounded),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
 
-              // Profiles list cards
-              if (_filteredProfiles.isEmpty) ...[
-                _buildEmptyState(),
-              ] else ...[
-                ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: _filteredProfiles.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: 10),
-                  itemBuilder: (context, index) {
-                    final p = _filteredProfiles[index];
-                    final bank = StorageService.getBankById(p.bankId);
-                    
-                    return TweenAnimationBuilder<double>(
-                      duration: Duration(milliseconds: 300 + (index * 80)),
-                      tween: Tween<double>(begin: 0.0, end: 1.0),
-                      curve: Curves.easeOut,
-                      builder: (context, value, child) {
-                        return Transform.translate(
-                          offset: Offset(0, 30 * (1.0 - value)),
-                          child: Opacity(
-                            opacity: value,
-                            child: child,
+                  // Profiles list cards
+                  if (_filteredProfiles.isEmpty) ...[
+                    _buildEmptyState(),
+                  ] else ...[
+                    ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: _filteredProfiles.length,
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 10),
+                      itemBuilder: (context, index) {
+                        final p = _filteredProfiles[index];
+                        final bank = StorageService.getBankById(p.bankId);
+
+                        return TweenAnimationBuilder<double>(
+                          duration: Duration(milliseconds: 300 + (index * 80)),
+                          tween: Tween<double>(begin: 0.0, end: 1.0),
+                          curve: Curves.easeOut,
+                          builder: (context, value, child) {
+                            return Transform.translate(
+                              offset: Offset(0, 30 * (1.0 - value)),
+                              child: Opacity(
+                                opacity: value,
+                                child: child,
+                              ),
+                            );
+                          },
+                          child: GestureDetector(
+                            onTap: () async {
+                              await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ProfileDetailView(
+                                    profile: p,
+                                    onProfilesChanged: _loadData,
+                                  ),
+                                ),
+                              );
+                              _loadData();
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(20),
+                                border:
+                                    Border.all(color: const Color(0xFFE2E8F0)),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.02),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 2),
+                                  )
+                                ],
+                              ),
+                              clipBehavior: Clip.antiAlias,
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 5,
+                                    height: 72,
+                                    color: p.customTheme != null &&
+                                            p.customTheme!.isNotEmpty
+                                        ? _parseColor(
+                                            p.customTheme!.split(',')[0])
+                                        : _parseColor(bank.primaryColor),
+                                  ),
+                                  const SizedBox(width: 14),
+                                  BankLogo(bank: bank, size: 42),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Text(
+                                              p.nickname,
+                                              style:
+                                                  GoogleFonts.plusJakartaSans(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      fontSize: 14,
+                                                      color: const Color(
+                                                          0xFF0F172A)),
+                                            ),
+                                            if (p.isDefault) ...[
+                                              const SizedBox(width: 6),
+                                              const Icon(Icons.star,
+                                                  color: Color(0xFFF59E0B),
+                                                  size: 14),
+                                            ]
+                                          ],
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          p.accountTitle,
+                                          style: GoogleFonts.plusJakartaSans(
+                                              fontSize: 12,
+                                              color: const Color(0xFF64748B)),
+                                        ),
+                                        Text(
+                                          p.iban ?? p.accountNumber,
+                                          style: GoogleFonts.spaceGrotesk(
+                                              fontSize: 11,
+                                              color: const Color(0xFF94A3B8),
+                                              fontWeight: FontWeight.bold),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const Padding(
+                                    padding: EdgeInsets.only(right: 14),
+                                    child: Icon(Icons.chevron_right,
+                                        color: Color(0xFFCBD5E1)),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         );
                       },
-                      child: GestureDetector(
-                        onTap: () async {
-                          await Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => ProfileDetailView(
-                                profile: p,
-                                onProfilesChanged: _loadData,
-                              ),
-                            ),
-                          );
-                          _loadData();
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.02),
-                                blurRadius: 10,
-                                offset: const Offset(0, 2),
-                              )
-                            ],
-                          ),
-                          clipBehavior: Clip.antiAlias,
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 5,
-                                height: 72,
-                                color: p.customTheme != null && p.customTheme!.isNotEmpty 
-                                    ? _parseColor(p.customTheme!.split(',')[0])
-                                    : _parseColor(bank.primaryColor),
-                              ),
-                              const SizedBox(width: 14),
-                              BankLogo(bank: bank, size: 42),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Text(
-                                          p.nickname,
-                                          style: GoogleFonts.plusJakartaSans(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 14,
-                                              color: const Color(0xFF0F172A)),
-                                        ),
-                                        if (p.isDefault) ...[
-                                          const SizedBox(width: 6),
-                                          const Icon(Icons.star,
-                                              color: Color(0xFFF59E0B), size: 14),
-                                        ]
-                                      ],
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      p.accountTitle,
-                                      style: GoogleFonts.plusJakartaSans(
-                                          fontSize: 12,
-                                          color: const Color(0xFF64748B)),
-                                    ),
-                                    Text(
-                                      p.iban ?? p.accountNumber,
-                                      style: GoogleFonts.spaceGrotesk(
-                                          fontSize: 11,
-                                          color: const Color(0xFF94A3B8),
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const Padding(
-                                padding: EdgeInsets.only(right: 14),
-                                child:
-                                    Icon(Icons.chevron_right, color: Color(0xFFCBD5E1)),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ),
-        ),
+          Align(
+            alignment: Alignment.topCenter,
+            child: ConfettiWidget(
+              confettiController: _confettiController,
+              blastDirectionality: BlastDirectionality.explosive,
+              shouldLoop: false,
+              colors: const [
+                Color(0xFF6C5CE7),
+                Color(0xFF00835D),
+                Color(0xFFF59E0B),
+                Colors.pinkAccent,
+                Colors.lightBlueAccent,
+              ],
+            ),
+          ),
+        ],
       ),
-      Align(
-        alignment: Alignment.topCenter,
-        child: ConfettiWidget(
-          confettiController: _confettiController,
-          blastDirectionality: BlastDirectionality.explosive,
-          shouldLoop: false,
-          colors: const [
-            Color(0xFF6C5CE7),
-            Color(0xFF00835D),
-            Color(0xFFF59E0B),
-            Colors.pinkAccent,
-            Colors.lightBlueAccent,
-          ],
-        ),
-      ),
-    ],
-  ),
-);
-}
+    );
+  }
 
   Widget _buildDefaultHeroCard(PaymentProfile p) {
     return AnimatedHeroCard(
@@ -423,7 +506,8 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
-  Widget _buildStatCard(String label, String value, IconData icon, Color color, Color bgColor) {
+  Widget _buildStatCard(
+      String label, String value, IconData icon, Color color, Color bgColor) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
@@ -445,11 +529,18 @@ class _HomeViewState extends State<HomeView> {
                 children: [
                   Text(
                     value,
-                    style: GoogleFonts.spaceGrotesk(fontSize: 20, fontWeight: FontWeight.w800, color: color, height: 1.1),
+                    style: GoogleFonts.spaceGrotesk(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        color: color,
+                        height: 1.1),
                   ),
                   Text(
                     label,
-                    style: GoogleFonts.plusJakartaSans(fontSize: 10, fontWeight: FontWeight.bold, color: const Color(0xFF64748B)),
+                    style: GoogleFonts.plusJakartaSans(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF64748B)),
                   ),
                 ],
               ),
@@ -460,7 +551,8 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
-  Widget _buildQuickActionCard(String title, String subtitle, IconData icon, Color iconColor, VoidCallback onTap) {
+  Widget _buildQuickActionCard(String title, String subtitle, IconData icon,
+      Color iconColor, VoidCallback onTap) {
     return Expanded(
       child: GestureDetector(
         onTap: onTap,
@@ -496,11 +588,15 @@ class _HomeViewState extends State<HomeView> {
                   children: [
                     Text(
                       title,
-                      style: GoogleFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A)),
+                      style: GoogleFonts.plusJakartaSans(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF0F172A)),
                     ),
                     Text(
                       subtitle,
-                      style: GoogleFonts.plusJakartaSans(fontSize: 10, color: const Color(0xFF64748B)),
+                      style: GoogleFonts.plusJakartaSans(
+                          fontSize: 10, color: const Color(0xFF64748B)),
                     ),
                   ],
                 ),
@@ -524,14 +620,20 @@ class _HomeViewState extends State<HomeView> {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           color: isSelected ? const Color(0xFF6C5CE7) : Colors.white,
-          border: Border.all(color: isSelected ? const Color(0xFF6C5CE7) : const Color(0xFFE2E8F0), width: 1.5),
+          border: Border.all(
+              color: isSelected
+                  ? const Color(0xFF6C5CE7)
+                  : const Color(0xFFE2E8F0),
+              width: 1.5),
           borderRadius: BorderRadius.circular(999),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 14, color: isSelected ? Colors.white : const Color(0xFF64748B)),
+              Icon(icon,
+                  size: 14,
+                  color: isSelected ? Colors.white : const Color(0xFF64748B)),
               const SizedBox(width: 6),
             ],
             Text(
@@ -561,12 +663,18 @@ class _HomeViewState extends State<HomeView> {
                 color: const Color(0xFFEEF2FF),
                 borderRadius: BorderRadius.circular(28),
               ),
-              child: const Icon(Icons.qr_code_2, size: 38, color: Color(0xFF6C5CE7)),
+              child: const Icon(Icons.qr_code_2,
+                  size: 38, color: Color(0xFF6C5CE7)),
             ),
             const SizedBox(height: 16),
             Text(
-              _searchQuery.isNotEmpty ? 'No search results' : 'No payment profiles yet',
-              style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w800, color: const Color(0xFF0F172A)),
+              _searchQuery.isNotEmpty
+                  ? 'No search results'
+                  : 'No payment profiles yet',
+              style: GoogleFonts.plusJakartaSans(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFF0F172A)),
             ),
             const SizedBox(height: 6),
             Padding(
@@ -576,7 +684,8 @@ class _HomeViewState extends State<HomeView> {
                     ? 'Try checking spelling or search with a different keyword.'
                     : 'Add your first bank account, JazzCash, or Easypaisa to generate a profile QR instantly.',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.plusJakartaSans(fontSize: 13, color: const Color(0xFF94A3B8), height: 1.45),
+                style: GoogleFonts.plusJakartaSans(
+                    fontSize: 13, color: const Color(0xFF94A3B8), height: 1.45),
               ),
             ),
           ],
@@ -599,13 +708,15 @@ class AnimatedHeroCard extends StatefulWidget {
   final PaymentProfile profile;
   final VoidCallback onTap;
 
-  const AnimatedHeroCard({super.key, required this.profile, required this.onTap});
+  const AnimatedHeroCard(
+      {super.key, required this.profile, required this.onTap});
 
   @override
   State<AnimatedHeroCard> createState() => _AnimatedHeroCardState();
 }
 
-class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerProviderStateMixin {
+class _AnimatedHeroCardState extends State<AnimatedHeroCard>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
   @override
@@ -644,10 +755,12 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
         emptyColor: Colors.white,
       );
 
-      final picData = await painter.toImageData(600, format: ui.ImageByteFormat.png);
+      final picData =
+          await painter.toImageData(600, format: ui.ImageByteFormat.png);
       if (picData != null) {
         final buffer = picData.buffer.asUint8List();
-        final xFile = XFile.fromData(buffer, mimeType: 'image/png', name: 'zmaqr_$bankName.png');
+        final xFile = XFile.fromData(buffer,
+            mimeType: 'image/png', name: 'zmaqr_$bankName.png');
         await Share.shareXFiles(
           [xFile],
           text: 'Here is my ZmaQR code for $bankName!',
@@ -668,7 +781,8 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
     final payload = StorageService.generateSinglePayload(widget.profile);
 
     List<Color> gradientColors;
-    if (widget.profile.customTheme != null && widget.profile.customTheme!.isNotEmpty) {
+    if (widget.profile.customTheme != null &&
+        widget.profile.customTheme!.isNotEmpty) {
       final hexes = widget.profile.customTheme!.split(',');
       gradientColors = [_parse(hexes[0]), _parse(hexes[1])];
     } else {
@@ -708,7 +822,8 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: gradientColors.last.withOpacity(0.35 + (_controller.value * 0.1)),
+                    color: gradientColors.last
+                        .withOpacity(0.35 + (_controller.value * 0.1)),
                     blurRadius: 16 + (_controller.value * 8),
                     offset: Offset(0, 8 + (_controller.value * 4)),
                   )
@@ -772,13 +887,15 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
                         Text(
                           widget.profile.nickname,
                           style: GoogleFonts.plusJakartaSans(
-                              fontSize: 13, color: Colors.white.withOpacity(0.85)),
+                              fontSize: 13,
+                              color: Colors.white.withOpacity(0.85)),
                         ),
                       ],
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(8),
@@ -786,7 +903,8 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.star, color: Color(0xFFFFD700), size: 12),
+                        const Icon(Icons.star,
+                            color: Color(0xFFFFD700), size: 12),
                         const SizedBox(width: 4),
                         Text(
                           'Default',
@@ -800,9 +918,9 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
                   ),
                 ],
               ),
-              
+
               const SizedBox(height: 18),
-              
+
               // UNIVERSAL QR TITLE
               Column(
                 mainAxisSize: MainAxisSize.min,
@@ -810,14 +928,14 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
                   Text(
                     'Universal QR',
                     style: GoogleFonts.plusJakartaSans(
-                        fontSize: 13, 
+                        fontSize: 13,
                         fontWeight: FontWeight.w800,
                         color: Colors.white),
                   ),
                   Text(
                     'Scan to view payment methods',
                     style: GoogleFonts.plusJakartaSans(
-                        fontSize: 10, 
+                        fontSize: 10,
                         fontWeight: FontWeight.w500,
                         color: Colors.white.withOpacity(0.85)),
                   ),
@@ -827,12 +945,12 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
 
               // CENTER QR
               AnimatedScannerQR(
-                payload: payload, 
+                payload: payload,
                 size: 190,
               ),
-              
+
               const SizedBox(height: 24),
-              
+
               // BOTTOM DETAILS
               Stack(
                 clipBehavior: Clip.none,
@@ -842,9 +960,11 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          _obscureAccount 
-                            ? _maskAccount(widget.profile.iban ?? widget.profile.accountNumber)
-                            : (widget.profile.iban ?? widget.profile.accountNumber),
+                          _obscureAccount
+                              ? _maskAccount(widget.profile.iban ??
+                                  widget.profile.accountNumber)
+                              : (widget.profile.iban ??
+                                  widget.profile.accountNumber),
                           textAlign: TextAlign.center,
                           style: GoogleFonts.spaceGrotesk(
                               fontSize: 17,
@@ -854,18 +974,24 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
                         ),
                         const SizedBox(height: 8),
                         GestureDetector(
-                          onTap: () => setState(() => _obscureAccount = !_obscureAccount),
+                          onTap: () => setState(
+                              () => _obscureAccount = !_obscureAccount),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: Colors.white.withOpacity(0.4), width: 1),
+                              border: Border.all(
+                                  color: Colors.white.withOpacity(0.4),
+                                  width: 1),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  _obscureAccount ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                                  _obscureAccount
+                                      ? Icons.visibility_outlined
+                                      : Icons.visibility_off_outlined,
                                   color: Colors.white,
                                   size: 14,
                                 ),
@@ -887,7 +1013,7 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
                           widget.profile.accountTitle.toUpperCase(),
                           textAlign: TextAlign.center,
                           style: GoogleFonts.plusJakartaSans(
-                              fontSize: 11, 
+                              fontSize: 11,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.5,
                               color: Colors.white.withOpacity(0.9)),
@@ -906,9 +1032,11 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard> with SingleTickerPr
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.15),
                           shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white.withOpacity(0.3), width: 1.5),
+                          border: Border.all(
+                              color: Colors.white.withOpacity(0.3), width: 1.5),
                         ),
-                        child: const Icon(Icons.ios_share_rounded, color: Colors.white, size: 20),
+                        child: const Icon(Icons.ios_share_rounded,
+                            color: Colors.white, size: 20),
                       ),
                     ),
                   ),
@@ -934,8 +1062,8 @@ class AnimatedScannerQR extends StatefulWidget {
   final double size;
 
   const AnimatedScannerQR({
-    super.key, 
-    required this.payload, 
+    super.key,
+    required this.payload,
     this.size = 220,
   });
 
@@ -943,7 +1071,8 @@ class AnimatedScannerQR extends StatefulWidget {
   State<AnimatedScannerQR> createState() => _AnimatedScannerQRState();
 }
 
-class _AnimatedScannerQRState extends State<AnimatedScannerQR> with SingleTickerProviderStateMixin {
+class _AnimatedScannerQRState extends State<AnimatedScannerQR>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
   @override
@@ -967,7 +1096,7 @@ class _AnimatedScannerQRState extends State<AnimatedScannerQR> with SingleTicker
       animation: _controller,
       builder: (context, child) {
         final scale = 1.0 + (_controller.value * 0.03); // Subtle 3% scale pulse
-        
+
         return Transform.scale(
           scale: scale,
           child: Container(
@@ -979,7 +1108,8 @@ class _AnimatedScannerQRState extends State<AnimatedScannerQR> with SingleTicker
               borderRadius: BorderRadius.circular(24),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.15 + (_controller.value * 0.05)),
+                  color: Colors.black
+                      .withOpacity(0.15 + (_controller.value * 0.05)),
                   blurRadius: 20 + (_controller.value * 10),
                   offset: Offset(0, 10 + (_controller.value * 5)),
                 )

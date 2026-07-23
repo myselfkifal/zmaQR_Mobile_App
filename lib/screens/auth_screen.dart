@@ -10,7 +10,8 @@ class AuthScreen extends StatefulWidget {
   State<AuthScreen> createState() => _AuthScreenState();
 }
 
-class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateMixin {
+class _AuthScreenState extends State<AuthScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final _formKey = GlobalKey<FormState>();
 
@@ -84,7 +85,9 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                     animation: _tabController,
                     builder: (context, child) {
                       return Text(
-                        _tabController.index == 0 ? 'Create Account' : 'Welcome Back',
+                        _tabController.index == 0
+                            ? 'Create Account'
+                            : 'Welcome Back',
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 28,
                           fontWeight: FontWeight.w800,
@@ -141,8 +144,10 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                         ),
                         labelColor: Colors.white,
                         unselectedLabelColor: const Color(0xFF94A3B8),
-                        labelStyle: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 13),
-                        unselectedLabelStyle: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 13),
+                        labelStyle: GoogleFonts.plusJakartaSans(
+                            fontWeight: FontWeight.bold, fontSize: 13),
+                        unselectedLabelStyle: GoogleFonts.plusJakartaSans(
+                            fontWeight: FontWeight.bold, fontSize: 13),
                         indicatorSize: TabBarIndicatorSize.tab,
                         dividerColor: Colors.transparent,
                         tabs: const [
@@ -168,7 +173,9 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                                 hint: 'e.g. Waqar Younas',
                                 initialValue: _name,
                                 onSaved: (val) => _name = val ?? '',
-                                validator: (val) => val == null || val.isEmpty ? 'Please enter your name' : null,
+                                validator: (val) => val == null || val.isEmpty
+                                    ? 'Please enter your name'
+                                    : null,
                               ),
                               const SizedBox(height: 16),
                               _buildLabel('Phone Number'),
@@ -179,7 +186,9 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                                 initialValue: _phone,
                                 keyboardType: TextInputType.phone,
                                 onSaved: (val) => _phone = val ?? '',
-                                validator: (val) => val == null || val.isEmpty ? 'Please enter your phone number' : null,
+                                validator: (val) => val == null || val.isEmpty
+                                    ? 'Please enter your phone number'
+                                    : null,
                               ),
                               const SizedBox(height: 16),
                             ],
@@ -192,8 +201,10 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                               keyboardType: TextInputType.emailAddress,
                               onSaved: (val) => _email = val ?? '',
                               validator: (val) {
-                                if (val == null || val.isEmpty) return 'Please enter email';
-                                if (!val.contains('@')) return 'Please enter valid email';
+                                if (val == null || val.isEmpty)
+                                  return 'Please enter email';
+                                if (!val.contains('@'))
+                                  return 'Please enter valid email';
                                 return null;
                               },
                             ),
@@ -205,11 +216,18 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                               hint: '••••••••',
                               obscureText: !_showPassword,
                               suffixIcon: IconButton(
-                                icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: const Color(0xFF94A3B8)),
-                                onPressed: () => setState(() => _showPassword = !_showPassword),
+                                icon: Icon(
+                                    _showPassword
+                                        ? Icons.visibility_off_outlined
+                                        : Icons.visibility_outlined,
+                                    color: const Color(0xFF94A3B8)),
+                                onPressed: () => setState(
+                                    () => _showPassword = !_showPassword),
                               ),
                               onSaved: (val) => _password = val ?? '',
-                              validator: (val) => val == null || val.length < 6 ? 'Password must be at least 6 characters' : null,
+                              validator: (val) => val == null || val.length < 6
+                                  ? 'Password must be at least 6 characters'
+                                  : null,
                             ),
                             if (!isSignUp) ...[
                               Align(
@@ -218,7 +236,10 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                                   onPressed: () {},
                                   child: Text(
                                     'Forgot Password?',
-                                    style: GoogleFonts.plusJakartaSans(color: const Color(0xFF6C5CE7), fontWeight: FontWeight.bold, fontSize: 13),
+                                    style: GoogleFonts.plusJakartaSans(
+                                        color: const Color(0xFF6C5CE7),
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 13),
                                   ),
                                 ),
                               ),
@@ -231,7 +252,8 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                                 onPressed: _submit,
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xFF6C5CE7),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(14)),
                                   elevation: 0,
                                 ),
                                 child: Row(
@@ -239,10 +261,14 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                                   children: [
                                     Text(
                                       isSignUp ? 'Create Account' : 'Sign In',
-                                      style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                                      style: GoogleFonts.plusJakartaSans(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white),
                                     ),
                                     const SizedBox(width: 8),
-                                    const Icon(Icons.arrow_forward, color: Colors.white),
+                                    const Icon(Icons.arrow_forward,
+                                        color: Colors.white),
                                   ],
                                 ),
                               ),
@@ -252,10 +278,18 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                               child: RichText(
                                 textAlign: TextAlign.center,
                                 text: TextSpan(
-                                  style: GoogleFonts.plusJakartaSans(color: const Color(0xFF94A3B8), fontSize: 12),
+                                  style: GoogleFonts.plusJakartaSans(
+                                      color: const Color(0xFF94A3B8),
+                                      fontSize: 12),
                                   children: const [
-                                    TextSpan(text: 'By continuing, you agree to our '),
-                                    TextSpan(text: 'Terms of Service', style: TextStyle(color: Color(0xFF6C5CE7), fontWeight: FontWeight.bold)),
+                                    TextSpan(
+                                        text:
+                                            'By continuing, you agree to our '),
+                                    TextSpan(
+                                        text: 'Terms of Service',
+                                        style: TextStyle(
+                                            color: Color(0xFF6C5CE7),
+                                            fontWeight: FontWeight.bold)),
                                   ],
                                 ),
                               ),
@@ -302,15 +336,20 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       keyboardType: keyboardType,
       onSaved: onSaved,
       validator: validator,
-      style: GoogleFonts.plusJakartaSans(fontSize: 15, fontWeight: FontWeight.w600, color: const Color(0xFF0F172A)),
+      style: GoogleFonts.plusJakartaSans(
+          fontSize: 15,
+          fontWeight: FontWeight.w600,
+          color: const Color(0xFF0F172A)),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: GoogleFonts.plusJakartaSans(color: const Color(0xFF94A3B8), fontWeight: FontWeight.normal),
+        hintStyle: GoogleFonts.plusJakartaSans(
+            color: const Color(0xFF94A3B8), fontWeight: FontWeight.normal),
         prefixIcon: Icon(icon, color: const Color(0xFF94A3B8)),
         suffixIcon: suffixIcon,
         filled: true,
         fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+        contentPadding:
+            const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: Color(0xFFE2E8F0), width: 1.5),

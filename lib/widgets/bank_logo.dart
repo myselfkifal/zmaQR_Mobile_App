@@ -33,7 +33,8 @@ class BankLogo extends StatelessWidget {
           ? Image.asset(
               bank.logoPath!,
               fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) => _buildFallback(context),
+              errorBuilder: (context, error, stackTrace) =>
+                  _buildFallback(context),
             )
           : _buildFallback(context),
     );
@@ -50,7 +51,9 @@ class BankLogo extends StatelessWidget {
         color: primary,
       ),
       child: Text(
-        bank.shortName.length > 3 ? bank.shortName.substring(0, 3) : bank.shortName,
+        bank.shortName.length > 3
+            ? bank.shortName.substring(0, 3)
+            : bank.shortName,
         style: TextStyle(
           color: Colors.white,
           fontWeight: FontWeight.bold,

@@ -124,8 +124,10 @@ class _DashboardShellState extends State<DashboardShell> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _buildNavItem(0, Icons.home_rounded, Icons.home_rounded, 'Home'),
-                  _buildNavItem(1, Icons.person_outline_rounded, Icons.person_rounded, 'Contacts'),
+                  _buildNavItem(
+                      0, Icons.home_rounded, Icons.home_rounded, 'Home'),
+                  _buildNavItem(1, Icons.person_outline_rounded,
+                      Icons.person_rounded, 'Contacts'),
                 ],
               ),
             ),
@@ -153,8 +155,10 @@ class _DashboardShellState extends State<DashboardShell> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _buildNavItem(3, Icons.pie_chart_outline_rounded, Icons.pie_chart_rounded, 'Analytics'),
-                  _buildNavItem(4, Icons.settings_outlined, Icons.settings_rounded, 'Settings'),
+                  _buildNavItem(3, Icons.pie_chart_outline_rounded,
+                      Icons.pie_chart_rounded, 'Analytics'),
+                  _buildNavItem(4, Icons.settings_outlined,
+                      Icons.settings_rounded, 'Settings'),
                 ],
               ),
             ),
@@ -164,9 +168,12 @@ class _DashboardShellState extends State<DashboardShell> {
     );
   }
 
-  Widget _buildNavItem(int index, IconData outline, IconData solid, String label) {
+  Widget _buildNavItem(
+      int index, IconData outline, IconData solid, String label) {
     final isSelected = _currentIndex == index;
-    final color = isSelected ? const Color(0xFF6C5CE7) : const Color(0xFF64748B); // Darkened inactive color
+    final color = isSelected
+        ? const Color(0xFF6C5CE7)
+        : const Color(0xFF64748B); // Darkened inactive color
 
     return InkWell(
       onTap: () => setState(() => _currentIndex = index),
@@ -231,12 +238,17 @@ class _AnalyticsViewState extends State<_AnalyticsView> {
     final profiles = await StorageService.loadProfiles();
     setState(() {
       _total = profiles.length;
-      _banks = profiles.where((p) => StorageService.getBankById(p.bankId).category == 'bank').length;
+      _banks = profiles
+          .where((p) => StorageService.getBankById(p.bankId).category == 'bank')
+          .length;
       _wallets = profiles.where((p) {
         final cat = StorageService.getBankById(p.bankId).category;
         return cat == 'wallet' || cat == 'raast';
       }).length;
-      _microfinance = profiles.where((p) => StorageService.getBankById(p.bankId).category == 'microfinance').length;
+      _microfinance = profiles
+          .where((p) =>
+              StorageService.getBankById(p.bankId).category == 'microfinance')
+          .length;
     });
   }
 
@@ -251,12 +263,15 @@ class _AnalyticsViewState extends State<_AnalyticsView> {
             Text(
               'Analytics',
               style: GoogleFonts.plusJakartaSans(
-                fontSize: 26, fontWeight: FontWeight.w900, color: const Color(0xFF0F172A),
+                fontSize: 26,
+                fontWeight: FontWeight.w900,
+                color: const Color(0xFF0F172A),
               ),
             ),
             Text(
               'Overview of your payment profiles',
-              style: GoogleFonts.plusJakartaSans(fontSize: 13, color: const Color(0xFF94A3B8)),
+              style: GoogleFonts.plusJakartaSans(
+                  fontSize: 13, color: const Color(0xFF94A3B8)),
             ),
             const SizedBox(height: 24),
 
@@ -282,11 +297,21 @@ class _AnalyticsViewState extends State<_AnalyticsView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Total Profiles', style: GoogleFonts.plusJakartaSans(color: Colors.white.withOpacity(0.8), fontSize: 13, fontWeight: FontWeight.w600)),
+                  Text('Total Profiles',
+                      style: GoogleFonts.plusJakartaSans(
+                          color: Colors.white.withOpacity(0.8),
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
-                  Text('$_total', style: GoogleFonts.spaceGrotesk(color: Colors.white, fontSize: 52, fontWeight: FontWeight.w900)),
+                  Text('$_total',
+                      style: GoogleFonts.spaceGrotesk(
+                          color: Colors.white,
+                          fontSize: 52,
+                          fontWeight: FontWeight.w900)),
                   const SizedBox(height: 4),
-                  Text('Payment methods saved', style: GoogleFonts.plusJakartaSans(color: Colors.white.withOpacity(0.7), fontSize: 12)),
+                  Text('Payment methods saved',
+                      style: GoogleFonts.plusJakartaSans(
+                          color: Colors.white.withOpacity(0.7), fontSize: 12)),
                 ],
               ),
             ),
@@ -295,24 +320,40 @@ class _AnalyticsViewState extends State<_AnalyticsView> {
             // Stat grid
             Row(
               children: [
-                Expanded(child: _statCard('🏦', 'Banks', '$_banks', const Color(0xFF0072FF), const Color(0xFFEEF4FF))),
+                Expanded(
+                    child: _statCard('🏦', 'Banks', '$_banks',
+                        const Color(0xFF0072FF), const Color(0xFFEEF4FF))),
                 const SizedBox(width: 14),
-                Expanded(child: _statCard('📱', 'Wallets', '$_wallets', const Color(0xFF00A86B), const Color(0xFFEEFAF4))),
+                Expanded(
+                    child: _statCard('📱', 'Wallets', '$_wallets',
+                        const Color(0xFF00A86B), const Color(0xFFEEFAF4))),
               ],
             ),
             const SizedBox(height: 14),
             Row(
               children: [
-                Expanded(child: _statCard('🏘️', 'Microfinance', '$_microfinance', const Color(0xFFF59E0B), const Color(0xFFFFFBEB))),
+                Expanded(
+                    child: _statCard('🏘️', 'Microfinance', '$_microfinance',
+                        const Color(0xFFF59E0B), const Color(0xFFFFFBEB))),
                 const SizedBox(width: 14),
-                Expanded(child: _statCard('⭐', 'Default Set', _total > 0 ? 'Yes' : 'No', const Color(0xFF6C5CE7), const Color(0xFFF3F0FF))),
+                Expanded(
+                    child: _statCard(
+                        '⭐',
+                        'Default Set',
+                        _total > 0 ? 'Yes' : 'No',
+                        const Color(0xFF6C5CE7),
+                        const Color(0xFFF3F0FF))),
               ],
             ),
             const SizedBox(height: 28),
 
             Text(
               'QR CODE',
-              style: GoogleFonts.plusJakartaSans(fontSize: 11, fontWeight: FontWeight.bold, color: const Color(0xFF94A3B8), letterSpacing: 1.2),
+              style: GoogleFonts.plusJakartaSans(
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF94A3B8),
+                  letterSpacing: 1.2),
             ),
             const SizedBox(height: 12),
             Container(
@@ -324,15 +365,25 @@ class _AnalyticsViewState extends State<_AnalyticsView> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.qr_code_2, color: Color(0xFF6C5CE7), size: 44),
+                  const Icon(Icons.qr_code_2,
+                      color: Color(0xFF6C5CE7), size: 44),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Universal QR', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 15, color: const Color(0xFF0F172A))),
+                        Text('Universal QR',
+                            style: GoogleFonts.plusJakartaSans(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                                color: const Color(0xFF0F172A))),
                         const SizedBox(height: 4),
-                        Text('Tap the center QR button to view your unified payment QR that contains all $_total profiles at once.', style: GoogleFonts.plusJakartaSans(fontSize: 12, color: const Color(0xFF94A3B8), height: 1.4)),
+                        Text(
+                            'Tap the center QR button to view your unified payment QR that contains all $_total profiles at once.',
+                            style: GoogleFonts.plusJakartaSans(
+                                fontSize: 12,
+                                color: const Color(0xFF94A3B8),
+                                height: 1.4)),
                       ],
                     ),
                   ),
@@ -346,7 +397,8 @@ class _AnalyticsViewState extends State<_AnalyticsView> {
     );
   }
 
-  Widget _statCard(String emoji, String label, String value, Color accent, Color bg) {
+  Widget _statCard(
+      String emoji, String label, String value, Color accent, Color bg) {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -359,9 +411,15 @@ class _AnalyticsViewState extends State<_AnalyticsView> {
         children: [
           Text(emoji, style: const TextStyle(fontSize: 26)),
           const SizedBox(height: 10),
-          Text(value, style: GoogleFonts.spaceGrotesk(fontSize: 28, fontWeight: FontWeight.w900, color: accent)),
+          Text(value,
+              style: GoogleFonts.spaceGrotesk(
+                  fontSize: 28, fontWeight: FontWeight.w900, color: accent)),
           const SizedBox(height: 2),
-          Text(label, style: GoogleFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.bold, color: const Color(0xFF64748B))),
+          Text(label,
+              style: GoogleFonts.plusJakartaSans(
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF64748B))),
         ],
       ),
     );
