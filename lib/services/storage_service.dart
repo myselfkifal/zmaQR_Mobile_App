@@ -4,7 +4,7 @@ import '../models/payment_profile.dart';
 import '../models/saved_contact.dart';
 
 class StorageService {
-  static const String _profilesKey = 'zmaqr_profiles_v4';
+  static const String _profilesKey = 'zmaqr_profiles_v5';
   static const String _sessionKey = 'zmaqr_session_v2';
   static const String _pinKey = 'zmaqr_pin';
   static const String _pinEnabledKey = 'zmaqr_pin_enabled';
@@ -164,29 +164,7 @@ class StorageService {
   }
 
   // ─── Default Demo Seed ──────────────────────────────────────────
-  static final List<PaymentProfile> seedProfiles = [
-    PaymentProfile(
-      id: 'p-1', nickname: 'HBL – Salary Account', bankId: 'hbl',
-      accountTitle: 'ZULQIFAL KHAN', accountNumber: '00427901847103',
-      iban: 'PK12 HABB 0001 2345 6789 01', profileType: 'personal', isDefault: true,
-      createdAt: DateTime.now().millisecondsSinceEpoch - 6000000,
-      updatedAt: DateTime.now().millisecondsSinceEpoch - 6000000
-    ),
-    PaymentProfile(
-      id: 'p-2', nickname: 'Meezan – Savings', bankId: 'meezan',
-      accountTitle: 'ZULQIFAL KHAN', accountNumber: '01010102983741',
-      iban: 'PK36 MEZN 0001 0101 0298 3741', profileType: 'personal', isDefault: false,
-      createdAt: DateTime.now().millisecondsSinceEpoch - 5000000,
-      updatedAt: DateTime.now().millisecondsSinceEpoch - 5000000
-    ),
-    PaymentProfile(
-      id: 'p-3', nickname: 'JazzCash – Mobile', bankId: 'jazzcash',
-      accountTitle: 'ZULQIFAL KHAN', accountNumber: '03121234567',
-      profileType: 'personal', isDefault: false,
-      createdAt: DateTime.now().millisecondsSinceEpoch - 4000000,
-      updatedAt: DateTime.now().millisecondsSinceEpoch - 4000000
-    )
-  ];
+  static final List<PaymentProfile> seedProfiles = [];
 
   // ─── Profile Storage ────────────────────────────────────────────
   static Future<List<PaymentProfile>> loadProfiles() async {
