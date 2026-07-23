@@ -161,7 +161,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'JOHN DOE',
+                                          'WAQAR YOUNAS',
                                           style: GoogleFonts.plusJakartaSans(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w800,
@@ -169,7 +169,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                           ),
                                         ),
                                         Text(
-                                          '@johndoe',
+                                          '@waqar',
                                           style: GoogleFonts.plusJakartaSans(
                                             fontSize: 10,
                                             color: const Color(0xFF94A3B8),

@@ -197,7 +197,7 @@ class _AddProfileViewState extends State<AddProfileView> {
                     initialValue: _title,
                     textCapitalization: TextCapitalization.characters,
                     style: GoogleFonts.plusJakartaSans(fontSize: 14, fontWeight: FontWeight.w600),
-                    decoration: const InputDecoration(hintText: 'e.g. JOHN DOE'),
+                    decoration: const InputDecoration(hintText: 'e.g. WAQAR YOUNAS'),
                     validator: (val) => val == null || val.isEmpty ? 'Account title is required' : null,
                     onSaved: (val) => _title = val ?? '',
                   ),

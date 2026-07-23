@@ -165,7 +165,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                               const SizedBox(height: 6),
                               _buildInputField(
                                 icon: Icons.person_outline,
-                                hint: 'e.g. John Doe',
+                                hint: 'e.g. Waqar Younas',
                                 initialValue: _name,
                                 onSaved: (val) => _name = val ?? '',
                                 validator: (val) => val == null || val.isEmpty ? 'Please enter your name' : null,
@@ -187,7 +187,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                             const SizedBox(height: 6),
                             _buildInputField(
                               icon: Icons.email_outlined,
-                              hint: 'john.doe@example.com',
+                              hint: 'waqar.younas@example.com',
                               initialValue: _email,
                               keyboardType: TextInputType.emailAddress,
                               onSaved: (val) => _email = val ?? '',
