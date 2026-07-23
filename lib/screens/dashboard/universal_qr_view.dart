@@ -35,11 +35,23 @@ class _UniversalQRViewState extends State<UniversalQRView> {
   Widget build(BuildContext context) {
     final payload = StorageService.generateUnifiedPayload(widget.user, _profiles);
 
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFC),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: Navigator.canPop(context) 
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back, color: Color(0xFF0F172A)),
+                onPressed: () => Navigator.pop(context),
+              )
+            : null,
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               'Universal QR',
@@ -258,8 +270,6 @@ class _UniversalQRViewState extends State<UniversalQRView> {
                         );
                       },
                     ),
-                  ],
-                ],
               ),
             ),
           ],
