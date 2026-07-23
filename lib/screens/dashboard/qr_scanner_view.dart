@@ -13,7 +13,9 @@ class QRScannerView extends StatefulWidget {
 }
 
 class _QRScannerViewState extends State<QRScannerView> {
-  final MobileScannerController _controller = MobileScannerController();
+  final MobileScannerController _controller = MobileScannerController(
+    formats: const [BarcodeFormat.qrCode],
+  );
   bool _isProcessing = false;
 
   @override
@@ -31,7 +33,7 @@ class _QRScannerViewState extends State<QRScannerView> {
     final String? rawValue = barcodes.first.rawValue;
     if (rawValue == null) return;
     
-    if (!rawValue.contains('"zmaqr"')) {
+    if (!rawValue.contains('zmaqr')) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Scanned unknown format: $rawValue')),
       );
@@ -233,6 +235,7 @@ class _QRScannerViewState extends State<QRScannerView> {
           MobileScanner(
             controller: _controller,
             onDetect: _onDetect,
+            fit: BoxFit.cover,
           ),
           SafeArea(
             child: Padding(
