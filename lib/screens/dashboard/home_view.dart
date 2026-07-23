@@ -65,8 +65,10 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
-    final defaultProfile = _profiles.firstWhere((p) => p.isDefault, orElse: () => _profiles.isNotEmpty ? _profiles[0] : _profiles.first);
-    final hasDefault = _profiles.any((p) => p.isDefault);
+    final hasDefault = _profiles.isNotEmpty;
+    final defaultProfile = hasDefault 
+        ? _profiles.firstWhere((p) => p.isDefault, orElse: () => _profiles.first) 
+        : null;
 
     final totalCount = _profiles.length;
     final bankCount = _profiles.where((p) => StorageService.getBankById(p.bankId).category == 'bank').length;
@@ -171,13 +173,13 @@ class _HomeViewState extends State<HomeView> {
               const SizedBox(height: 20),
 
               // Default Hero Card
-              if (hasDefault) ...[
+              if (hasDefault && defaultProfile != null) ...[
                 _buildDefaultHeroCard(defaultProfile),
                 const SizedBox(height: 32),
               ],
 
               // Quick Actions
-              if (hasDefault) ...[
+              if (hasDefault && defaultProfile != null) ...[
                 Builder(
                   builder: (context) {
                     final defaultBank = StorageService.getBankById(defaultProfile.bankId);
