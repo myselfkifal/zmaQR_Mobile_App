@@ -29,7 +29,14 @@ class _QRScannerViewState extends State<QRScannerView> {
     if (barcodes.isEmpty) return;
 
     final String? rawValue = barcodes.first.rawValue;
-    if (rawValue == null || !rawValue.contains('"zmaqr"')) return;
+    if (rawValue == null) return;
+    
+    if (!rawValue.contains('"zmaqr"')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Scanned unknown format: $rawValue')),
+      );
+      return;
+    }
 
     setState(() {
       _isProcessing = true;
