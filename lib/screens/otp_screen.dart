@@ -66,9 +66,25 @@ class _OtpScreenState extends State<OtpScreen> {
 
   void _onDigitChange(int idx, String val) {
     if (val.length > 1) {
-      val = val.substring(val.length - 1);
-      _controllers[idx].text = val;
+      // Handle paste
+      for (int i = 0; i < val.length && (idx + i) < 8; i++) {
+        _controllers[idx + i].text = val[i];
+        _otp[idx + i] = val[i];
+      }
+      setState(() {
+        _error = '';
+      });
+      
+      final nextIdx = idx + val.length;
+      if (nextIdx < 8) {
+        FocusScope.of(context).requestFocus(_focusNodes[nextIdx]);
+      } else {
+        FocusScope.of(context).unfocus();
+        if (_otp.every((d) => d.isNotEmpty)) _verifyCode();
+      }
+      return;
     }
+
     setState(() {
       _otp[idx] = val;
       _error = '';
@@ -237,7 +253,6 @@ class _OtpScreenState extends State<OtpScreen> {
                           focusNode: _focusNodes[index],
                           keyboardType: TextInputType.number,
                           textAlign: TextAlign.center,
-                          maxLength: 1,
                           onChanged: (val) => _onDigitChange(index, val),
                           style: GoogleFonts.spaceGrotesk(
                             fontSize: 22,
