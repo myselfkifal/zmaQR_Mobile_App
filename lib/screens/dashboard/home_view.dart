@@ -979,8 +979,47 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
             children: [
               // TOP HEADER
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Left side
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // DEFAULT METHOD
+                      Row(
+                        children: [
+                          Text(
+                            'DEFAULT METHOD',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          const Icon(Icons.star_border, color: Colors.white, size: 14),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        bank.name,
+                        style: GoogleFonts.plusJakartaSans(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                            height: 1.1),
+                      ),
+                      Text(
+                        widget.profile.nickname,
+                        style: GoogleFonts.plusJakartaSans(
+                            fontSize: 14,
+                            color: Colors.white.withOpacity(0.85)),
+                      ),
+                    ],
+                  ),
+                  // Right side (Logo)
                   Container(
                     width: 60,
                     padding: const EdgeInsets.all(4),
@@ -1010,52 +1049,6 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
                               ),
                             ),
                           ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 4),
-                        Text(
-                          bank.name,
-                          style: GoogleFonts.plusJakartaSans(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w900,
-                              color: Colors.white,
-                              height: 1.1),
-                        ),
-                        Text(
-                          widget.profile.nickname,
-                          style: GoogleFonts.plusJakartaSans(
-                              fontSize: 13,
-                              color: Colors.white.withOpacity(0.85)),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.star,
-                            color: Color(0xFFFFD700), size: 12),
-                        const SizedBox(width: 4),
-                        Text(
-                          'Default',
-                          style: GoogleFonts.plusJakartaSans(
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white),
-                        ),
-                      ],
-                    ),
                   ),
                 ],
               ),
@@ -1096,105 +1089,89 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
               const SizedBox(height: 24),
 
               // BOTTOM DETAILS
-              Stack(
-                clipBehavior: Clip.none,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Center(
+                  Expanded(
                     child: Column(
-                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
+                          widget.profile.accountTitle.toUpperCase(),
+                          style: GoogleFonts.plusJakartaSans(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: 0.5,
+                              color: Colors.white.withOpacity(0.85)),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
                           _obscureAccount
-                              ? _maskAccount(widget.profile.iban ??
-                                  widget.profile.accountNumber)
-                              : (widget.profile.iban ??
-                                  widget.profile.accountNumber),
-                          textAlign: TextAlign.center,
+                              ? _maskAccount(widget.profile.iban ?? widget.profile.accountNumber)
+                              : (widget.profile.iban ?? widget.profile.accountNumber),
                           style: GoogleFonts.spaceGrotesk(
-                              fontSize: 17,
+                              fontSize: 18,
                               fontWeight: FontWeight.w900,
                               color: Colors.white,
                               letterSpacing: 0.5),
                         ),
-                        const SizedBox(height: 8),
-                        GestureDetector(
-                          onTap: () => setState(
-                              () => _obscureAccount = !_obscureAccount),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                  color: Colors.white.withOpacity(0.4),
-                                  width: 1),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  _obscureAccount
-                                      ? Icons.visibility_outlined
-                                      : Icons.visibility_off_outlined,
-                                  color: Colors.white,
-                                  size: 14,
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  _obscureAccount ? 'Show' : 'Hide',
-                                  style: GoogleFonts.plusJakartaSans(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.3),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.white.withOpacity(0.2)),
-                          ),
-                          child: Text(
-                            widget.profile.accountTitle.toUpperCase(),
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.plusJakartaSans(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.5,
-                                color: Colors.white),
-                          ),
-                        ),
                       ],
                     ),
                   ),
-                  Positioned(
-                    right: 0,
-                    bottom: 0,
-                    child: GestureDetector(
-                      onTap: () async {
-                        final user = await StorageService.loadUser();
-                        final payload = StorageService.generateSinglePayload(user!, widget.profile);
-                        _shareQR(payload, bank.name);
-                      },
-                      child: Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.15),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                              color: Colors.white.withOpacity(0.3), width: 1.5),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      GestureDetector(
+                        onTap: () => setState(() => _obscureAccount = !_obscureAccount),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(24),
+                            border: Border.all(color: Colors.white.withOpacity(0.4), width: 1.2),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                _obscureAccount ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                                color: Colors.white,
+                                size: 16,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                _obscureAccount ? 'Show' : 'Hide',
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        child: const Icon(Icons.ios_share_rounded,
-                            color: Colors.white, size: 20),
                       ),
-                    ),
+                      const SizedBox(width: 6),
+                      GestureDetector(
+                        onTap: () async {
+                          final user = await StorageService.loadUser();
+                          final payload = StorageService.generateSinglePayload(user!, widget.profile);
+                          _shareQR(payload, bank.name);
+                        },
+                        child: Container(
+                          width: 42,
+                          height: 42,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.15),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                                color: Colors.white.withOpacity(0.3), width: 1.5),
+                          ),
+                          child: const Icon(Icons.ios_share_rounded,
+                              color: Colors.white, size: 18),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
