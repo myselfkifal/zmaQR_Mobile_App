@@ -1140,10 +1140,10 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
                     if (_payload != null)
                       AnimatedScannerQR(
                         payload: _payload!,
-                        size: 68, // Slightly bigger since no padding box
+                        size: 110, // Make it big enough to scan easily
                       )
                     else
-                      const SizedBox(width: 68, height: 68, child: Center(child: CircularProgressIndicator(color: Colors.white))),
+                      const SizedBox(width: 110, height: 110, child: Center(child: CircularProgressIndicator(color: Colors.white))),
                   ],
                 ),
               ],
