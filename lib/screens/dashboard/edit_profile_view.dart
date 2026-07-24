@@ -158,18 +158,30 @@ class _EditProfileViewState extends State<EditProfileView> {
                     avatarBase64: widget.user.avatarBase64,
                     isVerified: widget.user.isVerified,
                   );
-                  await StorageService.saveUser(updated);
-                  // Update cloud user data
-                  if (updated.phone != null) {
-                    await CloudService.updateUser(updated);
-                  }
-                  widget.onUserUpdated(updated);
-                  
-                  if (mounted) {
-                    Navigator.pop(context);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Profile updated successfully!')),
-                    );
+                  try {
+                    // Update cloud user data
+                    if (updated.phone != null) {
+                      await CloudService.updateUser(updated);
+                    }
+                    await StorageService.saveUser(updated);
+                    widget.onUserUpdated(updated);
+                    
+                    if (mounted) {
+                      Navigator.pop(context);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Profile updated successfully!')),
+                      );
+                    }
+                  } catch (e) {
+                    if (e.toString().contains('HANDLE_TAKEN')) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('⚠️ That @handle is already taken by someone else! Please try another one.')),
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('An unexpected error occurred.')),
+                      );
+                    }
                   }
                 },
                 style: ElevatedButton.styleFrom(

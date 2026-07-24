@@ -39,6 +39,9 @@ class CloudService {
         return user;
       }
     } catch (e) {
+      if (e.toString().contains('unique constraint') || e.toString().contains('users_handle_key')) {
+        throw Exception('HANDLE_TAKEN');
+      }
       print('Cloud login error: $e');
       return null;
     }
@@ -55,6 +58,9 @@ class CloudService {
       }).eq('phone', user.phone!);
       return true;
     } catch (e) {
+      if (e.toString().contains('unique constraint') || e.toString().contains('users_handle_key')) {
+        throw Exception('HANDLE_TAKEN');
+      }
       print('Cloud update user error: $e');
       return false;
     }

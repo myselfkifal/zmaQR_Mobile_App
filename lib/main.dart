@@ -315,18 +315,30 @@ class _FlowControllerState extends State<FlowController> {
             isVerified: true,
           );
           
-          final cloudUser = await CloudService.loginOrRegister(user);
-          if (cloudUser != null) {
-            await StorageService.saveUser(cloudUser);
-            await StorageService.saveProfiles([]); // Clear local profiles on fresh signup
-            setState(() {
-              _user = cloudUser;
-              _step = 'dashboard';
-            });
-          } else {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Failed to register. Please try again.')),
-            );
+          try {
+            final cloudUser = await CloudService.loginOrRegister(user);
+            if (cloudUser != null) {
+              await StorageService.saveUser(cloudUser);
+              await StorageService.saveProfiles([]); // Clear local profiles on fresh signup
+              setState(() {
+                _user = cloudUser;
+                _step = 'dashboard';
+              });
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Failed to register. Please try again.')),
+              );
+            }
+          } catch (e) {
+            if (e.toString().contains('HANDLE_TAKEN')) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('⚠️ That @handle is already taken by someone else! Please try another one.')),
+              );
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('An unexpected error occurred.')),
+              );
+            }
           }
         },
       );
