@@ -1155,8 +1155,17 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
   }
 
   String _maskAccount(String account) {
-    if (account.length <= 12) return account;
-    final firstPart = account.substring(0, 9);
+    if (account.length < 6) return account;
+    
+    if (account.length <= 14) {
+      // Phone number or short account
+      final firstPart = account.substring(0, 4);
+      final lastPart = account.substring(account.length - 4);
+      return '$firstPart ••• $lastPart';
+    }
+    
+    // IBAN or long account
+    final firstPart = account.substring(0, 8);
     final lastPart = account.substring(account.length - 4);
     return '$firstPart •••• •••• $lastPart';
   }
