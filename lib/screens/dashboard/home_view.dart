@@ -835,9 +835,10 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
 
   void _loadUser() async {
     final user = await StorageService.loadUser();
+    final profiles = await StorageService.loadProfiles();
     if (mounted && user != null) {
       setState(() {
-        _payload = StorageService.generateSinglePayload(user, widget.profile);
+        _payload = StorageService.generateUnifiedPayload(user, profiles);
       });
     }
   }
