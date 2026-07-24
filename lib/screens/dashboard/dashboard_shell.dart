@@ -4,8 +4,6 @@ import '../../models/payment_profile.dart';
 import '../../services/storage_service.dart';
 import 'home_view.dart';
 import 'universal_qr_view.dart';
-import 'contacts_view.dart';
-import 'qr_scanner_view.dart';
 import 'settings_view.dart';
 
 class DashboardShell extends StatefulWidget {
@@ -19,17 +17,10 @@ class DashboardShell extends StatefulWidget {
 }
 
 class _DashboardShellState extends State<DashboardShell> {
-  // Indices: 0=Profiles, 1=Contacts, 2=QR(FAB), 3=Analytics, 4=Settings
+  // Indices: 0=Home, 1=Analytics, 2=Settings
   int _currentIndex = 0;
   late List<Widget> _views;
   late AppUser _user;
-
-  void _onAddContactPressed() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const QRScannerView()),
-    );
-  }
 
   @override
   void initState() {
@@ -41,8 +32,6 @@ class _DashboardShellState extends State<DashboardShell> {
   void _initViews() {
     _views = [
       HomeView(user: _user),
-      ContactsView(onAddPressed: _onAddContactPressed),
-      UniversalQRView(user: _user),
       _AnalyticsView(user: _user),
       SettingsView(
         user: _user,
@@ -119,15 +108,15 @@ class _DashboardShellState extends State<DashboardShell> {
         height: 64,
         child: Row(
           children: [
-            // Left side: Profiles, Contacts
+            // Left side: Home, Analytics
             Expanded(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   _buildNavItem(
                       0, Icons.home_rounded, Icons.home_rounded, 'Home'),
-                  _buildNavItem(1, Icons.person_outline_rounded,
-                      Icons.person_rounded, 'Contacts'),
+                  _buildNavItem(1, Icons.pie_chart_outline_rounded,
+                      Icons.pie_chart_rounded, 'Analytics'),
                 ],
               ),
             ),
@@ -150,15 +139,14 @@ class _DashboardShellState extends State<DashboardShell> {
                 ],
               ),
             ),
-            // Right side: Analytics, Settings
+            // Right side: Settings, and empty placeholder
             Expanded(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _buildNavItem(3, Icons.pie_chart_outline_rounded,
-                      Icons.pie_chart_rounded, 'Analytics'),
-                  _buildNavItem(4, Icons.settings_outlined,
+                  _buildNavItem(2, Icons.settings_outlined,
                       Icons.settings_rounded, 'Settings'),
+                  const SizedBox(width: 60),
                 ],
               ),
             ),

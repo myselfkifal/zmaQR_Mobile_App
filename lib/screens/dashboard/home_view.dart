@@ -10,7 +10,6 @@ import '../../services/storage_service.dart';
 import '../../widgets/bank_logo.dart';
 import 'add_profile_view.dart';
 import 'profile_detail_view.dart';
-import 'qr_scanner_view.dart';
 
 class HomeView extends StatefulWidget {
   final AppUser user;
@@ -146,26 +145,6 @@ class _HomeViewState extends State<HomeView> {
                       ),
                       Row(
                         children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFEEF2FF),
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: IconButton(
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) =>
-                                          const QRScannerView()),
-                                );
-                              },
-                              icon: const Icon(Icons.qr_code_scanner,
-                                  color: Color(0xFF6C5CE7), size: 20),
-                              tooltip: 'Scan & Save Profile',
-                            ),
-                          ),
-                          const SizedBox(width: 8),
                           ElevatedButton.icon(
                             onPressed: () async {
                               final beforeCount = _profiles.length;

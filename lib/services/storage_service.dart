@@ -1,14 +1,12 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/payment_profile.dart';
-import '../models/saved_contact.dart';
 
 class StorageService {
   static const String _profilesKey = 'zmaqr_profiles_v5';
   static const String _sessionKey = 'zmaqr_session_v2';
   static const String _pinKey = 'zmaqr_pin';
   static const String _pinEnabledKey = 'zmaqr_pin_enabled';
-  static const String _contactsKey = 'zmaqr_contacts_v1';
 
   // ─── Pakistani Banks & Wallets ──────────────────────────────────
   static const List<BankInfo> pakistanBanks = [
@@ -361,37 +359,6 @@ class StorageService {
   static Future<void> clearUser() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_sessionKey);
-  }
-
-  // ─── Contacts Storage ───────────────────────────────────────────
-  static Future<List<SavedContact>> loadContacts() async {
-    final prefs = await SharedPreferences.getInstance();
-    final String? raw = prefs.getString(_contactsKey);
-    if (raw == null) return [];
-    try {
-      final List<dynamic> decoded = json.decode(raw);
-      return decoded.map((item) => SavedContact.fromJson(item)).toList();
-    } catch (_) {
-      return [];
-    }
-  }
-
-  static Future<void> saveContact(SavedContact contact) async {
-    final contacts = await loadContacts();
-    // Remove if exists to update
-    contacts.removeWhere((c) => c.id == contact.id);
-    contacts.insert(0, contact); // Add to top
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-        _contactsKey, json.encode(contacts.map((c) => c.toJson()).toList()));
-  }
-
-  static Future<void> deleteContact(String id) async {
-    final contacts = await loadContacts();
-    contacts.removeWhere((c) => c.id == id);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-        _contactsKey, json.encode(contacts.map((c) => c.toJson()).toList()));
   }
 
   // ─── Security Options ───────────────────────────────────────────
