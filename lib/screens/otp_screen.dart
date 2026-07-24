@@ -20,10 +20,10 @@ class OtpScreen extends StatefulWidget {
 }
 
 class _OtpScreenState extends State<OtpScreen> {
-  final List<String> _otp = List.generate(6, (_) => '');
-  final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
+  final List<String> _otp = List.generate(8, (_) => '');
+  final List<FocusNode> _focusNodes = List.generate(8, (_) => FocusNode());
   final List<TextEditingController> _controllers =
-      List.generate(6, (_) => TextEditingController());
+      List.generate(8, (_) => TextEditingController());
 
   int _timerCount = 30;
   late Timer _timer;
@@ -74,7 +74,7 @@ class _OtpScreenState extends State<OtpScreen> {
       _error = '';
     });
 
-    if (val.isNotEmpty && idx < 5) {
+    if (val.isNotEmpty && idx < 7) {
       FocusScope.of(context).requestFocus(_focusNodes[idx + 1]);
     }
 
@@ -89,7 +89,7 @@ class _OtpScreenState extends State<OtpScreen> {
 
   Future<void> _verifyCode() async {
     final entered = _otp.join();
-    if (entered.length < 6) return;
+    if (entered.length < 8) return;
 
     setState(() {
       _isLoading = true;
@@ -115,7 +115,7 @@ class _OtpScreenState extends State<OtpScreen> {
           for (var ctrl in _controllers) {
             ctrl.clear();
           }
-          _otp.fillRange(0, 6, '');
+          _otp.fillRange(0, 8, '');
         });
         FocusScope.of(context).requestFocus(_focusNodes[0]);
       }
@@ -207,7 +207,7 @@ class _OtpScreenState extends State<OtpScreen> {
                         height: 1.4,
                       ),
                       children: [
-                        const TextSpan(text: 'We sent a 4-digit code to\n'),
+                        const TextSpan(text: 'We sent an 8-digit code to\n'),
                         TextSpan(
                           text: widget.email,
                           style: const TextStyle(
@@ -228,10 +228,10 @@ class _OtpScreenState extends State<OtpScreen> {
                   // OTP input boxes
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: List.generate(6, (index) {
+                    children: List.generate(8, (index) {
                       return SizedBox(
-                        width: 48,
-                        height: 60,
+                        width: 35,
+                        height: 50,
                         child: TextField(
                           controller: _controllers[index],
                           focusNode: _focusNodes[index],
@@ -240,7 +240,7 @@ class _OtpScreenState extends State<OtpScreen> {
                           maxLength: 1,
                           onChanged: (val) => _onDigitChange(index, val),
                           style: GoogleFonts.spaceGrotesk(
-                            fontSize: 26,
+                            fontSize: 22,
                             fontWeight: FontWeight.w800,
                             color: const Color(0xFF6C5CE7),
                           ),
