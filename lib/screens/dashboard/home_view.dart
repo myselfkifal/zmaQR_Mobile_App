@@ -5,8 +5,11 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:confetti/confetti.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import '../../models/app_user.dart';
 import '../../models/payment_profile.dart';
 import '../../services/storage_service.dart';
+import '../../services/pwa_service.dart';
 import '../../widgets/bank_logo.dart';
 import 'add_profile_view.dart';
 import 'profile_detail_view.dart';
@@ -258,6 +261,22 @@ class _HomeViewState extends State<HomeView> {
                       ),
                       Row(
                         children: [
+                          if (kIsWeb) ...[
+                            IconButton(
+                              onPressed: () {
+                                if (isPwaInstallable) {
+                                  promptPwaInstall();
+                                } else {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text('App is already installed or not supported on this browser.')),
+                                  );
+                                }
+                              },
+                              icon: const Icon(Icons.download, color: Color(0xFF6C5CE7)),
+                              tooltip: 'Install App',
+                            ),
+                            const SizedBox(width: 4),
+                          ],
                           ElevatedButton.icon(
                             onPressed: () async {
                               final beforeCount = _profiles.length;

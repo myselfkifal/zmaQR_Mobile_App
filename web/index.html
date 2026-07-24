@@ -35,5 +35,28 @@
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
+  <script>
+    let deferredPrompt;
+    window.isPwaInstallable = false;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      // Prevent the mini-infobar from appearing on mobile
+      e.preventDefault();
+      // Stash the event so it can be triggered later.
+      deferredPrompt = e;
+      // Notify Flutter that the PWA is installable
+      window.isPwaInstallable = true;
+    });
+
+    window.promptPwaInstall = async function () {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`User response to the install prompt: ${outcome}`);
+        deferredPrompt = null;
+        window.isPwaInstallable = false;
+      }
+    };
+  </script>
 </body>
 </html>

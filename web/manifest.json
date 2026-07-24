@@ -1,11 +1,11 @@
 {
-    "name": "zmaqr",
-    "short_name": "zmaqr",
+    "name": "ZmaQR",
+    "short_name": "ZmaQR",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0F172A",
+    "theme_color": "#0F172A",
+    "description": "ZmaQR - Universal Payment Profiles",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
