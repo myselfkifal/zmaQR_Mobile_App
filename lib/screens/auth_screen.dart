@@ -210,41 +210,7 @@ class _AuthScreenState extends State<AuthScreen>
                               },
                             ),
                             const SizedBox(height: 16),
-                            _buildLabel('Password'),
-                            const SizedBox(height: 6),
-                            _buildInputField(
-                              icon: Icons.lock_outline,
-                              hint: '••••••••',
-                              obscureText: !_showPassword,
-                              suffixIcon: IconButton(
-                                icon: Icon(
-                                    _showPassword
-                                        ? Icons.visibility_off_outlined
-                                        : Icons.visibility_outlined,
-                                    color: const Color(0xFF94A3B8)),
-                                onPressed: () => setState(
-                                    () => _showPassword = !_showPassword),
-                              ),
-                              onSaved: (val) => _password = val ?? '',
-                              validator: (val) => val == null || val.length < 6
-                                  ? 'Password must be at least 6 characters'
-                                  : null,
-                            ),
-                            if (!isSignUp) ...[
-                              Align(
-                                alignment: Alignment.centerRight,
-                                child: TextButton(
-                                  onPressed: () {},
-                                  child: Text(
-                                    'Forgot Password?',
-                                    style: GoogleFonts.plusJakartaSans(
-                                        color: const Color(0xFF6C5CE7),
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 13),
-                                  ),
-                                ),
-                              ),
-                            ],
+                            const SizedBox(height: 16),
                             SizedBox(height: isSignUp ? 32 : 16),
                             SizedBox(
                               width: double.infinity,

@@ -113,8 +113,7 @@ class _FlowControllerState extends State<FlowController> {
   String _pendingName = '';
   String _pendingEmail = '';
   String _pendingPhone = '';
-
-  // Web deep-link state
+  bool _isLoginFlow = false;
   String _scannedPayerName = '';
   String _scannedPayerHandle = '';
   List<PaymentProfile> _scannedProfiles = [];
@@ -264,8 +263,33 @@ class _FlowControllerState extends State<FlowController> {
     if (_step == 'auth') {
       return AuthScreen(
         onDone: (name, email, phone, isLogin) async {
-          if (isLogin) {
-            final cloudUser = await CloudService.login(phone);
+          setState(() {
+            _pendingName = name;
+            _pendingEmail = email;
+            _pendingPhone = phone;
+            _isLoginFlow = isLogin;
+          });
+          
+          try {
+            await CloudService.sendEmailOtp(email);
+            setState(() {
+              _step = 'otp';
+            });
+          } catch (e) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Failed to send OTP: $e')),
+            );
+          }
+        },
+      );
+    }
+    if (_step == 'otp') {
+      return OtpScreen(
+        email: _pendingEmail,
+        onVerified: () async {
+          if (_isLoginFlow) {
+            // Check if they exist in public.users
+            final cloudUser = await CloudService.login(_pendingEmail);
             if (cloudUser != null) {
               await StorageService.saveUser(cloudUser);
               final profiles = await CloudService.getProfiles(cloudUser.phone!);
@@ -275,26 +299,12 @@ class _FlowControllerState extends State<FlowController> {
                 _user = cloudUser;
                 _step = 'dashboard';
               });
-            } else {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Account not found. Please sign up instead.')),
-              );
+              return;
             }
-          } else {
-            setState(() {
-              _pendingName = name;
-              _pendingEmail = email;
-              _pendingPhone = phone;
-              _step = 'otp';
-            });
+            // If they don't exist in public.users, they need to finish setup
           }
+          setState(() => _step = 'username');
         },
-      );
-    }
-    if (_step == 'otp') {
-      return OtpScreen(
-        email: _pendingEmail,
-        onVerified: () => setState(() => _step = 'username'),
         onBack: () => setState(() => _step = 'auth'),
       );
     }

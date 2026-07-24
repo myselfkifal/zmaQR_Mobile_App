@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../services/cloud_service.dart';
 
 class OtpScreen extends StatefulWidget {
   final String email;
@@ -19,15 +20,16 @@ class OtpScreen extends StatefulWidget {
 }
 
 class _OtpScreenState extends State<OtpScreen> {
-  final List<String> _otp = ['', '', '', ''];
-  final List<FocusNode> _focusNodes = List.generate(4, (_) => FocusNode());
+  final List<String> _otp = List.generate(6, (_) => '');
+  final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
   final List<TextEditingController> _controllers =
-      List.generate(4, (_) => TextEditingController());
+      List.generate(6, (_) => TextEditingController());
 
   int _timerCount = 30;
   late Timer _timer;
   String _error = '';
   bool _isVerified = false;
+  bool _isLoading = false;
 
   @override
   void initState() {
@@ -72,7 +74,7 @@ class _OtpScreenState extends State<OtpScreen> {
       _error = '';
     });
 
-    if (val.isNotEmpty && idx < 3) {
+    if (val.isNotEmpty && idx < 5) {
       FocusScope.of(context).requestFocus(_focusNodes[idx + 1]);
     }
 
@@ -85,23 +87,38 @@ class _OtpScreenState extends State<OtpScreen> {
     // Backspace handling
   }
 
-  void _verifyCode() {
+  Future<void> _verifyCode() async {
     final entered = _otp.join();
-    // Simulate check: allow '1234' or any digits for demo
-    if (entered == '1234' || entered.length == 4) {
-      setState(() {
-        _isVerified = true;
-      });
-      Future.delayed(const Duration(milliseconds: 700), widget.onVerified);
-    } else {
-      setState(() {
-        _error = 'Incorrect code. (Hint: 1234)';
-        for (var ctrl in _controllers) {
-          ctrl.clear();
-        }
-        _otp.fillRange(0, 4, '');
-      });
-      FocusScope.of(context).requestFocus(_focusNodes[0]);
+    if (entered.length < 6) return;
+
+    setState(() {
+      _isLoading = true;
+      _error = '';
+    });
+
+    try {
+      // Call CloudService to verify
+      await CloudService.verifyEmailOtp(widget.email, entered);
+      
+      if (mounted) {
+        setState(() {
+          _isVerified = true;
+          _isLoading = false;
+        });
+        Future.delayed(const Duration(milliseconds: 700), widget.onVerified);
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = 'Incorrect code. Please try again.';
+          _isLoading = false;
+          for (var ctrl in _controllers) {
+            ctrl.clear();
+          }
+          _otp.fillRange(0, 6, '');
+        });
+        FocusScope.of(context).requestFocus(_focusNodes[0]);
+      }
     }
   }
 
@@ -211,10 +228,10 @@ class _OtpScreenState extends State<OtpScreen> {
                   // OTP input boxes
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: List.generate(4, (index) {
+                    children: List.generate(6, (index) {
                       return SizedBox(
-                        width: 58,
-                        height: 64,
+                        width: 48,
+                        height: 60,
                         child: TextField(
                           controller: _controllers[index],
                           focusNode: _focusNodes[index],
@@ -299,14 +316,24 @@ class _OtpScreenState extends State<OtpScreen> {
                             borderRadius: BorderRadius.circular(14)),
                         elevation: 0,
                       ),
-                      child: Text(
-                        'Verify Code',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
+                      child: _isLoading
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                    Colors.white),
+                              ),
+                            )
+                          : Text(
+                              'Verify Code',
+                              style: GoogleFonts.plusJakartaSans(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
                     ),
                   ),
                   const SizedBox(height: 24),

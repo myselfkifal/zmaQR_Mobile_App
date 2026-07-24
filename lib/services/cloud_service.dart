@@ -4,20 +4,20 @@ import '../models/payment_profile.dart';
 class CloudService {
   static final SupabaseClient _supabase = Supabase.instance.client;
 
-  /// Logs in a user by phone. Returns null if not found.
-  static Future<AppUser?> login(String phone) async {
+  /// Logs in a user by email. Returns null if not found.
+  static Future<AppUser?> login(String email) async {
     try {
       final existingUsers = await _supabase
           .from('users')
           .select()
-          .eq('phone', phone)
+          .eq('email', email)
           .limit(1);
 
       if (existingUsers.isNotEmpty) {
         final data = existingUsers.first;
         return AppUser(
           name: data['name'],
-          email: '', // Not stored in this MVP
+          email: data['email'] ?? email,
           phone: data['phone'],
           handle: data['handle'],
           password: '',
@@ -38,6 +38,7 @@ class CloudService {
     try {
       await _supabase.from('users').insert({
         'phone': user.phone,
+        'email': user.email,
         'name': user.name,
         'handle': user.handle,
         'avatar_base64': user.avatarBase64,
@@ -152,5 +153,22 @@ class CloudService {
       print('Cloud delete profile error: $e');
       return false;
     }
+  }
+
+  /// Sends a 6-digit OTP to the provided email
+  static Future<void> sendEmailOtp(String email) async {
+    await _supabase.auth.signInWithOtp(
+      email: email,
+      shouldCreateUser: true, // Creates an auth.users record if new
+    );
+  }
+
+  /// Verifies the 6-digit OTP
+  static Future<AuthResponse> verifyEmailOtp(String email, String otp) async {
+    return await _supabase.auth.verifyOTP(
+      email: email,
+      token: otp,
+      type: OtpType.magiclink, // signInWithOtp uses magiclink type for OTPs
+    );
   }
 }
