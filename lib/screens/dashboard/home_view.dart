@@ -42,9 +42,41 @@ class _HomeViewState extends State<HomeView> {
 
   void _loadData() async {
     final list = await StorageService.loadProfiles();
-    setState(() {
-      _profiles = list;
-    });
+    if (mounted) {
+      setState(() {
+        _profiles = list;
+      });
+    }
+  }
+
+  Future<void> _shareQR(String payload, String bankName) async {
+    try {
+      final painter = QrPainter(
+        data: payload,
+        version: QrVersions.auto,
+        errorCorrectionLevel: QrErrorCorrectLevel.Q,
+        color: const Color(0xFF0F172A),
+        emptyColor: Colors.white,
+      );
+
+      final picData =
+          await painter.toImageData(600, format: ui.ImageByteFormat.png);
+      if (picData != null) {
+        final buffer = picData.buffer.asUint8List();
+        final xFile = XFile.fromData(buffer,
+            mimeType: 'image/png', name: 'zmaqr_$bankName.png');
+        await Share.shareXFiles(
+          [xFile],
+          text: 'Here is my ZmaQR code for $bankName!',
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to share QR: $e')),
+        );
+      }
+    }
   }
 
   List<PaymentProfile> get _filteredProfiles {
@@ -223,14 +255,22 @@ class _HomeViewState extends State<HomeView> {
                               'Share your QR code',
                               Icons.ios_share_rounded,
                               dynamicColor,
-                              () {}),
+                              () {
+                                final payload = StorageService.generateSinglePayload(defaultProfile);
+                                final bank = StorageService.getBankById(defaultProfile.bankId);
+                                _shareQR(payload, bank.name);
+                              }),
                           const SizedBox(width: 12),
                           _buildQuickActionCard(
                               'Download QR',
                               'Save to gallery',
                               Icons.download_rounded,
                               dynamicColor,
-                              () {}),
+                              () {
+                                final payload = StorageService.generateSinglePayload(defaultProfile);
+                                final bank = StorageService.getBankById(defaultProfile.bankId);
+                                _shareQR(payload, bank.name);
+                              }),
                         ],
                       );
                     }),

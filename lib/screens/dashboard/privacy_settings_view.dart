@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:local_auth/local_auth.dart';
 import '../../services/storage_service.dart';
 
 class PrivacySettingsView extends StatefulWidget {
@@ -12,10 +11,8 @@ class PrivacySettingsView extends StatefulWidget {
 
 class _PrivacySettingsViewState extends State<PrivacySettingsView> {
   bool _pinEnabled = false;
-  bool _biometricEnabled = false;
   String _pin = '1234';
   final _pinController = TextEditingController();
-  final LocalAuthentication _auth = LocalAuthentication();
 
   @override
   void initState() {
@@ -31,11 +28,9 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
 
   void _loadSettings() async {
     final enabled = await StorageService.isPinEnabled();
-    final bioEnabled = await StorageService.isBiometricEnabled();
     final p = await StorageService.getPin();
     setState(() {
       _pinEnabled = enabled;
-      _biometricEnabled = bioEnabled;
       _pin = p;
     });
   }
@@ -45,53 +40,15 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
     setState(() {
       _pinEnabled = value;
     });
-    if (!value && _biometricEnabled) {
-       // Also turn off biometrics if PIN is turned off
-       _toggleBiometric(false);
-    }
+    
+    // Clear previous snackbars to prevent stacking if user taps rapidly
+    ScaffoldMessenger.of(context).clearSnackBars();
+    
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
           content: Text(
               value ? 'Passcode lock activated!' : 'Passcode lock disabled.')),
     );
-  }
-
-  void _toggleBiometric(bool value) async {
-    if (value) {
-      // Check if device supports it before enabling
-      try {
-        final canCheck = await _auth.canCheckBiometrics;
-        final isSupported = await _auth.isDeviceSupported();
-        if (!canCheck || !isSupported) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Biometric authentication is not supported or not set up on this device.')),
-          );
-          return;
-        }
-        // Actually prompt the user to make sure it's them
-        final didAuthenticate = await _auth.authenticate(
-          localizedReason: 'Verify your identity to enable biometric unlock',
-          options: const AuthenticationOptions(stickyAuth: true),
-        );
-        if (!didAuthenticate) return;
-      } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
-        return;
-      }
-    }
-
-    await StorageService.setBiometricEnabled(value);
-    setState(() {
-      _biometricEnabled = value;
-    });
-    
-    // Automatically enable PIN if biometrics is enabled, as fallback
-    if (value && !_pinEnabled) {
-      await StorageService.setPinEnabled(true);
-      setState(() { _pinEnabled = true; });
-    }
   }
 
   void _showChangePinDialog() {
@@ -327,24 +284,6 @@ class _PrivacySettingsViewState extends State<PrivacySettingsView> {
                     ),
                     subtitle: Text(
                       'Require PIN code on app startup',
-                      style: GoogleFonts.plusJakartaSans(
-                          fontSize: 12, color: const Color(0xFF94A3B8)),
-                    ),
-                    activeColor: const Color(0xFF6C5CE7),
-                  ),
-                  const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                  SwitchListTile(
-                    value: _biometricEnabled,
-                    onChanged: _toggleBiometric,
-                    title: Text(
-                      'Fingerprint / Face ID',
-                      style: GoogleFonts.plusJakartaSans(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                          color: const Color(0xFF0F172A)),
-                    ),
-                    subtitle: Text(
-                      'Unlock app with biometric authentication',
                       style: GoogleFonts.plusJakartaSans(
                           fontSize: 12, color: const Color(0xFF94A3B8)),
                     ),
