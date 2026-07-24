@@ -830,6 +830,16 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
       vsync: this,
       duration: const Duration(seconds: 4),
     )..repeat(reverse: true);
+    _loadUser();
+  }
+
+  void _loadUser() async {
+    final user = await StorageService.loadUser();
+    if (mounted && user != null) {
+      setState(() {
+        _payload = StorageService.generateSinglePayload(user, widget.profile);
+      });
+    }
   }
 
   @override
@@ -839,6 +849,7 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
   }
 
   bool _obscureAccount = true;
+  String? _payload;
 
   Color _parse(String hexStr) {
     try {
@@ -1055,10 +1066,13 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
               const SizedBox(height: 8),
 
               // CENTER QR
-              AnimatedScannerQR(
-                payload: payload,
-                size: 190,
-              ),
+              if (_payload != null)
+                AnimatedScannerQR(
+                  payload: _payload!,
+                  size: 190,
+                )
+              else
+                const SizedBox(height: 190, child: Center(child: CircularProgressIndicator(color: Colors.white))),
 
               const SizedBox(height: 24),
 
