@@ -4,46 +4,53 @@ import '../models/payment_profile.dart';
 class CloudService {
   static final SupabaseClient _supabase = Supabase.instance.client;
 
-  /// Registers a new user or logs them in if phone matches.
-  /// Note: In a production app, we would use Supabase Auth (OTP or Email).
-  /// For this MVP, we are directly querying the 'users' table using phone number.
-  static Future<AppUser?> loginOrRegister(AppUser user) async {
-    if (user.phone == null) return null;
+  /// Logs in a user by phone. Returns null if not found.
+  static Future<AppUser?> login(String phone) async {
     try {
-      // Check if user exists by phone
       final existingUsers = await _supabase
           .from('users')
           .select()
-          .eq('phone', user.phone!)
+          .eq('phone', phone)
           .limit(1);
 
       if (existingUsers.isNotEmpty) {
-        // User exists, return the cloud version
         final data = existingUsers.first;
         return AppUser(
           name: data['name'],
-          email: user.email,
+          email: '', // Not stored in this MVP
           phone: data['phone'],
           handle: data['handle'],
-          password: user.password,
-          isVerified: user.isVerified,
+          password: '',
+          isVerified: true,
           avatarBase64: data['avatar_base64'],
         );
-      } else {
-        // User doesn't exist, insert them
-        await _supabase.from('users').insert({
-          'phone': user.phone,
-          'name': user.name,
-          'handle': user.handle,
-          'avatar_base64': user.avatarBase64,
-        });
-        return user;
       }
+      return null;
     } catch (e) {
-      if (e.toString().contains('unique constraint') || e.toString().contains('users_handle_key')) {
+      print('Cloud login error: $e');
+      return null;
+    }
+  }
+
+  /// Registers a new user. Throws exception if handle or phone is taken.
+  static Future<AppUser?> register(AppUser user) async {
+    if (user.phone == null) return null;
+    try {
+      await _supabase.from('users').insert({
+        'phone': user.phone,
+        'name': user.name,
+        'handle': user.handle,
+        'avatar_base64': user.avatarBase64,
+      });
+      return user;
+    } catch (e) {
+      if (e.toString().contains('users_handle_key') || e.toString().contains('handle')) {
         throw Exception('HANDLE_TAKEN');
       }
-      print('Cloud login error: $e');
+      if (e.toString().contains('users_phone_key') || e.toString().contains('phone')) {
+        throw Exception('PHONE_TAKEN');
+      }
+      print('Cloud register error: $e');
       return null;
     }
   }

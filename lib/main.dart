@@ -262,15 +262,7 @@ class _FlowControllerState extends State<FlowController> {
       return AuthScreen(
         onDone: (name, email, phone, isLogin) async {
           if (isLogin) {
-            final dummyUser = AppUser(
-              name: '',
-              handle: '',
-              email: email,
-              phone: phone,
-              isVerified: true,
-            );
-            
-            final cloudUser = await CloudService.loginOrRegister(dummyUser);
+            final cloudUser = await CloudService.login(phone);
             if (cloudUser != null) {
               await StorageService.saveUser(cloudUser);
               final profiles = await CloudService.getProfiles(cloudUser.phone!);
@@ -282,7 +274,7 @@ class _FlowControllerState extends State<FlowController> {
               });
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Failed to login. Please try again.')),
+                const SnackBar(content: Text('Account not found. Please sign up instead.')),
               );
             }
           } else {
@@ -316,7 +308,7 @@ class _FlowControllerState extends State<FlowController> {
           );
           
           try {
-            final cloudUser = await CloudService.loginOrRegister(user);
+            final cloudUser = await CloudService.register(user);
             if (cloudUser != null) {
               await StorageService.saveUser(cloudUser);
               await StorageService.saveProfiles([]); // Clear local profiles on fresh signup
@@ -333,6 +325,10 @@ class _FlowControllerState extends State<FlowController> {
             if (e.toString().contains('HANDLE_TAKEN')) {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('⚠️ That @handle is already taken by someone else! Please try another one.')),
+              );
+            } else if (e.toString().contains('PHONE_TAKEN')) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('⚠️ That phone number is already registered! Please log in instead.')),
               );
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
