@@ -333,9 +333,16 @@ class _FlowControllerState extends State<FlowController> {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('⚠️ That phone number is already registered! Please log in instead.')),
               );
+            } else if (e.toString().contains('DB_ERROR')) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('Database Error: ${e.toString().replaceAll('Exception: DB_ERROR: ', '')}'),
+                  duration: const Duration(seconds: 5),
+                ),
+              );
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('An unexpected error occurred.')),
+                SnackBar(content: Text('An unexpected error occurred: $e')),
               );
             }
           }

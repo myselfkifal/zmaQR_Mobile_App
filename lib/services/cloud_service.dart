@@ -50,8 +50,7 @@ class CloudService {
       if (e.toString().contains('users_phone_key') || e.toString().contains('phone')) {
         throw Exception('PHONE_TAKEN');
       }
-      print('Cloud register error: $e');
-      return null;
+      throw Exception('DB_ERROR: ${e.toString()}');
     }
   }
 
