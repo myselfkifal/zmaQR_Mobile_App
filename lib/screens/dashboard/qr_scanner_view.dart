@@ -123,31 +123,11 @@ class _QRScannerViewState extends State<QRScannerView> {
         ),
         actions: [
           IconButton(
-            icon: ValueListenableBuilder(
-              valueListenable: _scannerController.torchState,
-              builder: (context, state, child) {
-                switch (state) {
-                  case TorchState.off:
-                    return const Icon(Icons.flash_off, color: Colors.white);
-                  case TorchState.on:
-                    return const Icon(Icons.flash_on, color: Colors.yellow);
-                }
-              },
-            ),
+            icon: const Icon(Icons.flashlight_on, color: Colors.white),
             onPressed: () => _scannerController.toggleTorch(),
           ),
           IconButton(
-            icon: ValueListenableBuilder(
-              valueListenable: _scannerController.cameraFacingState,
-              builder: (context, state, child) {
-                switch (state) {
-                  case CameraFacing.front:
-                    return const Icon(Icons.camera_front, color: Colors.white);
-                  case CameraFacing.back:
-                    return const Icon(Icons.camera_rear, color: Colors.white);
-                }
-              },
-            ),
+            icon: const Icon(Icons.cameraswitch, color: Colors.white),
             onPressed: () => _scannerController.switchCamera(),
           ),
         ],
