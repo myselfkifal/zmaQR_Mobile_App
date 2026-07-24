@@ -35,9 +35,6 @@ class _OtpScreenState extends State<OtpScreen> {
   void initState() {
     super.initState();
     _startTimer();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      FocusScope.of(context).requestFocus(_focusNodes[0]);
-    });
   }
 
   void _startTimer() {
@@ -251,6 +248,7 @@ class _OtpScreenState extends State<OtpScreen> {
                         child: TextField(
                           controller: _controllers[index],
                           focusNode: _focusNodes[index],
+                          autofocus: index == 0,
                           keyboardType: TextInputType.number,
                           textAlign: TextAlign.center,
                           onChanged: (val) => _onDigitChange(index, val),
