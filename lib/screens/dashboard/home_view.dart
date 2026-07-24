@@ -974,208 +974,205 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
               child: child,
             );
           },
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // TOP HEADER
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Left side
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // DEFAULT METHOD
-                      Row(
+          child: AspectRatio(
+            aspectRatio: 1.586,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // TOP ROW
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Left side
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'DEFAULT METHOD',
-                            style: GoogleFonts.plusJakartaSans(
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                              letterSpacing: 0.5,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          const Icon(Icons.star_border, color: Colors.white, size: 14),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        bank.name,
-                        style: GoogleFonts.plusJakartaSans(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
-                            height: 1.1),
-                      ),
-                      Text(
-                        widget.profile.nickname,
-                        style: GoogleFonts.plusJakartaSans(
-                            fontSize: 14,
-                            color: Colors.white.withOpacity(0.85)),
-                      ),
-                    ],
-                  ),
-                  // Right side (Logo)
-                  Container(
-                    width: 60,
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.08),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        )
-                      ],
-                    ),
-                    child: bank.logoPath != null
-                        ? Image.asset(
-                            bank.logoPath!,
-                            fit: BoxFit.contain,
-                          )
-                        : Center(
-                            child: Text(
-                              bank.shortName,
-                              style: GoogleFonts.plusJakartaSans(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 11,
-                                color: const Color(0xFF0F172A),
-                              ),
-                            ),
-                          ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 18),
-
-              // UNIVERSAL QR TITLE
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'Universal QR',
-                    style: GoogleFonts.plusJakartaSans(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white),
-                  ),
-                  Text(
-                    'Scan to view payment methods',
-                    style: GoogleFonts.plusJakartaSans(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.white.withOpacity(0.85)),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-
-              // CENTER QR
-              if (_payload != null)
-                AnimatedScannerQR(
-                  payload: _payload!,
-                  size: 190,
-                )
-              else
-                const SizedBox(height: 190, child: Center(child: CircularProgressIndicator(color: Colors.white))),
-
-              const SizedBox(height: 24),
-
-              // BOTTOM DETAILS
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          widget.profile.accountTitle.toUpperCase(),
-                          style: GoogleFonts.plusJakartaSans(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: 0.5,
-                              color: Colors.white.withOpacity(0.85)),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          _obscureAccount
-                              ? _maskAccount(widget.profile.iban ?? widget.profile.accountNumber)
-                              : (widget.profile.iban ?? widget.profile.accountNumber),
-                          style: GoogleFonts.spaceGrotesk(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w900,
-                              color: Colors.white,
-                              letterSpacing: 0.5),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      GestureDetector(
-                        onTap: () => setState(() => _obscureAccount = !_obscureAccount),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(24),
-                            border: Border.all(color: Colors.white.withOpacity(0.4), width: 1.2),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
+                          // DEFAULT METHOD
+                          Row(
                             children: [
-                              Icon(
-                                _obscureAccount ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                                color: Colors.white,
-                                size: 16,
+                              Text(
+                                'DEFAULT METHOD',
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                  letterSpacing: 0.5,
+                                ),
                               ),
                               const SizedBox(width: 4),
-                              Text(
-                                _obscureAccount ? 'Show' : 'Hide',
+                              const Icon(Icons.star_border, color: Colors.white, size: 14),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            bank.name,
+                            style: GoogleFonts.plusJakartaSans(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.white,
+                                height: 1.1),
+                          ),
+                          Text(
+                            widget.profile.nickname,
+                            style: GoogleFonts.plusJakartaSans(
+                                fontSize: 13,
+                                color: Colors.white.withOpacity(0.85)),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // Right side (Logo)
+                    Container(
+                      width: 50,
+                      height: 50,
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.08),
+                            blurRadius: 10,
+                            offset: const Offset(0, 4),
+                          )
+                        ],
+                      ),
+                      child: bank.logoPath != null
+                          ? Image.asset(
+                              bank.logoPath!,
+                              fit: BoxFit.contain,
+                            )
+                          : Center(
+                              child: Text(
+                                bank.shortName,
                                 style: GoogleFonts.plusJakartaSans(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 11,
+                                  color: const Color(0xFF0F172A),
+                                ),
+                              ),
+                            ),
+                    ),
+                  ],
+                ),
+                
+                // BOTTOM ROW
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    // Bottom Left
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            widget.profile.accountTitle.toUpperCase(),
+                            style: GoogleFonts.plusJakartaSans(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 0.5,
+                                color: Colors.white.withOpacity(0.85)),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            _obscureAccount
+                                ? _maskAccount(widget.profile.iban ?? widget.profile.accountNumber)
+                                : (widget.profile.iban ?? widget.profile.accountNumber),
+                            style: GoogleFonts.spaceGrotesk(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.white,
+                                letterSpacing: 0.5),
+                          ),
+                          const SizedBox(height: 10),
+                          // Action Buttons
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              GestureDetector(
+                                onTap: () => setState(() => _obscureAccount = !_obscureAccount),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(24),
+                                    border: Border.all(color: Colors.white.withOpacity(0.4), width: 1.2),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        _obscureAccount ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                                        color: Colors.white,
+                                        size: 12,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        _obscureAccount ? 'Show' : 'Hide',
+                                        style: GoogleFonts.plusJakartaSans(
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              GestureDetector(
+                                onTap: () async {
+                                  final user = await StorageService.loadUser();
+                                  final payload = StorageService.generateSinglePayload(user!, widget.profile);
+                                  _shareQR(payload, bank.name);
+                                },
+                                child: Container(
+                                  width: 32,
+                                  height: 32,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withOpacity(0.15),
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                        color: Colors.white.withOpacity(0.3), width: 1.5),
+                                  ),
+                                  child: const Icon(Icons.ios_share_rounded,
+                                      color: Colors.white, size: 14),
                                 ),
                               ),
                             ],
                           ),
-                        ),
+                        ],
                       ),
-                      const SizedBox(width: 6),
-                      GestureDetector(
-                        onTap: () async {
-                          final user = await StorageService.loadUser();
-                          final payload = StorageService.generateSinglePayload(user!, widget.profile);
-                          _shareQR(payload, bank.name);
-                        },
-                        child: Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.15),
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                                color: Colors.white.withOpacity(0.3), width: 1.5),
-                          ),
-                          child: const Icon(Icons.ios_share_rounded,
-                              color: Colors.white, size: 18),
+                    ),
+                    // Bottom Right: QR Code (as a small smart chip)
+                    if (_payload != null)
+                      Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(8),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.1),
+                              blurRadius: 4,
+                              offset: const Offset(0, 2),
+                            )
+                          ]
                         ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
+                        child: AnimatedScannerQR(
+                          payload: _payload!,
+                          size: 64, // Small size to act like a smart chip
+                        ),
+                      )
+                    else
+                      const SizedBox(width: 64, height: 64, child: Center(child: CircularProgressIndicator(color: Colors.white))),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
