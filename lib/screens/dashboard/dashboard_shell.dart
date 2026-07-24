@@ -4,6 +4,7 @@ import '../../models/payment_profile.dart';
 import '../../services/storage_service.dart';
 import 'home_view.dart';
 import 'universal_qr_view.dart';
+import 'help_support_view.dart';
 import 'settings_view.dart';
 
 class DashboardShell extends StatefulWidget {
@@ -17,7 +18,7 @@ class DashboardShell extends StatefulWidget {
 }
 
 class _DashboardShellState extends State<DashboardShell> {
-  // Indices: 0=Home, 1=Analytics, 2=Settings
+  // Indices: 0=Home, 1=Analytics, 2=Support, 3=Settings
   int _currentIndex = 0;
   late List<Widget> _views;
   late AppUser _user;
@@ -33,6 +34,7 @@ class _DashboardShellState extends State<DashboardShell> {
     _views = [
       HomeView(user: _user),
       _AnalyticsView(user: _user),
+      const HelpSupportView(),
       SettingsView(
         user: _user,
         onLogout: widget.onLogout,
@@ -139,14 +141,15 @@ class _DashboardShellState extends State<DashboardShell> {
                 ],
               ),
             ),
-            // Right side: Settings, and empty placeholder
+            // Right side: Support, Settings
             Expanded(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _buildNavItem(2, Icons.settings_outlined,
+                  _buildNavItem(2, Icons.support_agent_outlined,
+                      Icons.support_agent_rounded, 'Support'),
+                  _buildNavItem(3, Icons.settings_outlined,
                       Icons.settings_rounded, 'Settings'),
-                  const SizedBox(width: 60),
                 ],
               ),
             ),

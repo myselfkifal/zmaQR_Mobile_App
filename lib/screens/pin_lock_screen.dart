@@ -16,17 +16,30 @@ class _PinLockScreenState extends State<PinLockScreen> {
   final List<String> _pin = ['', '', '', ''];
   String _error = '';
   String _savedPin = '1234';
+  bool _bioEnabled = false;
 
   final LocalAuthentication _auth = LocalAuthentication();
 
   @override
   void initState() {
     super.initState();
-    _loadSavedPin();
-    Future.delayed(const Duration(milliseconds: 500), _authenticate);
+    _loadSettings();
+  }
+
+  void _loadSettings() async {
+    final p = await StorageService.getPin();
+    final bio = await StorageService.isBiometricEnabled();
+    setState(() {
+      _savedPin = p;
+      _bioEnabled = bio;
+    });
+    if (_bioEnabled) {
+      Future.delayed(const Duration(milliseconds: 500), _authenticate);
+    }
   }
 
   Future<void> _authenticate() async {
+    if (!_bioEnabled) return;
     try {
       final canCheck = await _auth.canCheckBiometrics;
       final isDeviceSupported = await _auth.isDeviceSupported();
@@ -42,13 +55,6 @@ class _PinLockScreenState extends State<PinLockScreen> {
     } catch (e) {
       // Graceful fallback to PIN
     }
-  }
-
-  void _loadSavedPin() async {
-    final p = await StorageService.getPin();
-    setState(() {
-      _savedPin = p;
-    });
   }
 
   void _onKeyPress(String val) {
@@ -202,11 +208,11 @@ class _PinLockScreenState extends State<PinLockScreen> {
                   }
                   if (index == 11) {
                     // Biometric button
-                    return IconButton(
+                    return _bioEnabled ? IconButton(
                       onPressed: _authenticate,
                       icon: Icon(Icons.fingerprint,
                           color: Colors.white.withOpacity(0.7), size: 32),
-                    );
+                    ) : const SizedBox.shrink();
                   }
                   final key = index == 10 ? '0' : '${index + 1}';
                   return Container(

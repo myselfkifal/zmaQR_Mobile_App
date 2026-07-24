@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../models/payment_profile.dart';
 import '../../services/storage_service.dart';
 import 'privacy_settings_view.dart';
+import 'edit_profile_view.dart';
 
 class SettingsView extends StatefulWidget {
   final AppUser user;
@@ -23,29 +24,12 @@ class SettingsView extends StatefulWidget {
 }
 
 class _SettingsViewState extends State<SettingsView> {
-  late TextEditingController _nameController;
-  late TextEditingController _handleController;
-  late TextEditingController _emailController;
-  late TextEditingController _phoneController;
   String? _avatarBase64;
 
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.user.name);
-    _handleController = TextEditingController(text: widget.user.handle);
-    _emailController = TextEditingController(text: widget.user.email);
-    _phoneController = TextEditingController(text: widget.user.phone ?? '');
     _avatarBase64 = widget.user.avatarBase64;
-  }
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    _handleController.dispose();
-    _emailController.dispose();
-    _phoneController.dispose();
-    super.dispose();
   }
 
   Future<void> _pickImage() async {
@@ -72,119 +56,6 @@ class _SettingsViewState extends State<SettingsView> {
         );
       }
     }
-  }
-
-  void _showEditProfileDialog() {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Text(
-            'Edit Profile & Contacts',
-            style: GoogleFonts.plusJakartaSans(
-                fontWeight: FontWeight.bold, fontSize: 18),
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildFieldLabel('Full Name'),
-                TextField(
-                  controller: _nameController,
-                  style: GoogleFonts.plusJakartaSans(fontSize: 14),
-                  decoration: const InputDecoration(hintText: 'Full Name'),
-                ),
-                const SizedBox(height: 12),
-                _buildFieldLabel('Handle'),
-                TextField(
-                  controller: _handleController,
-                  style: GoogleFonts.plusJakartaSans(fontSize: 14),
-                  decoration: const InputDecoration(hintText: '@handle'),
-                ),
-                const SizedBox(height: 12),
-                _buildFieldLabel('Email Address'),
-                TextField(
-                  controller: _emailController,
-                  style: GoogleFonts.plusJakartaSans(fontSize: 14),
-                  decoration: const InputDecoration(hintText: 'Email'),
-                ),
-                const SizedBox(height: 12),
-                _buildFieldLabel('WhatsApp / Contact Number'),
-                TextField(
-                  controller: _phoneController,
-                  style: GoogleFonts.plusJakartaSans(fontSize: 14),
-                  keyboardType: TextInputType.phone,
-                  decoration:
-                      const InputDecoration(hintText: 'e.g. 03121234567'),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(
-                'Cancel',
-                style: GoogleFonts.plusJakartaSans(
-                    color: const Color(0xFF94A3B8),
-                    fontWeight: FontWeight.bold),
-              ),
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                final updated = AppUser(
-                  name: _nameController.text,
-                  handle: _handleController.text.startsWith('@')
-                      ? _handleController.text
-                      : '@${_handleController.text}',
-                  email: _emailController.text,
-                  phone: _phoneController.text.isEmpty
-                      ? null
-                      : _phoneController.text,
-                  avatarBase64: _avatarBase64,
-                  isVerified: widget.user.isVerified,
-                );
-                await StorageService.saveUser(updated);
-                widget.onUserUpdated(updated);
-                if (mounted) {
-                  Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text('Profile updated successfully!')),
-                  );
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF6C5CE7),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
-              ),
-              child: Text(
-                'Save Changes',
-                style: GoogleFonts.plusJakartaSans(
-                    fontWeight: FontWeight.bold, color: Colors.white),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _buildFieldLabel(String label) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
-      child: Text(
-        label.toUpperCase(),
-        style: GoogleFonts.plusJakartaSans(
-            fontSize: 10,
-            fontWeight: FontWeight.bold,
-            color: const Color(0xFF94A3B8)),
-      ),
-    );
   }
 
   void _showAboutAppBottomSheet() {
@@ -417,7 +288,17 @@ class _SettingsViewState extends State<SettingsView> {
                     icon: Icons.person_outline,
                     title: 'Edit Profile Details',
                     subtitle: 'Name, username, email & phone',
-                    onTap: _showEditProfileDialog,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => EditProfileView(
+                            user: widget.user,
+                            onUserUpdated: widget.onUserUpdated,
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),

@@ -7,6 +7,7 @@ class StorageService {
   static const String _sessionKey = 'zmaqr_session_v2';
   static const String _pinKey = 'zmaqr_pin';
   static const String _pinEnabledKey = 'zmaqr_pin_enabled';
+  static const String _biometricEnabledKey = 'zmaqr_biometric_enabled';
 
   // ─── Pakistani Banks & Wallets ──────────────────────────────────
   static const List<BankInfo> pakistanBanks = [
@@ -380,6 +381,16 @@ class StorageService {
   static Future<void> setPin(String pin) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_pinKey, pin);
+  }
+
+  static Future<bool> isBiometricEnabled() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_biometricEnabledKey) ?? false;
+  }
+
+  static Future<void> setBiometricEnabled(bool enabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_biometricEnabledKey, enabled);
   }
 
   static Future<void> resetApp() async {
