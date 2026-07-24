@@ -8,12 +8,13 @@ class CloudService {
   /// Note: In a production app, we would use Supabase Auth (OTP or Email).
   /// For this MVP, we are directly querying the 'users' table using phone number.
   static Future<AppUser?> loginOrRegister(AppUser user) async {
+    if (user.phone == null) return null;
     try {
       // Check if user exists by phone
       final existingUsers = await _supabase
           .from('users')
           .select()
-          .eq('phone', user.phone)
+          .eq('phone', user.phone!)
           .limit(1);
 
       if (existingUsers.isNotEmpty) {
