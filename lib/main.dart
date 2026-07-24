@@ -57,7 +57,7 @@ class ZmaQRApp extends StatelessWidget {
             child: LayoutBuilder(
               builder: (context, constraints) {
                 // If on desktop screen, render inside a centered mock mobile device viewport
-                if (constraints.maxWidth > 1024) {
+                if (constraints.maxWidth > 1370) {
                   return Container(
                     width: 390,
                     height: 844,
