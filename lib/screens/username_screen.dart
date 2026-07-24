@@ -22,12 +22,14 @@ class _UsernameScreenState extends State<UsernameScreen> {
   @override
   void initState() {
     super.initState();
-    _suggested = widget.name
-        .toLowerCase()
-        .replaceAll(RegExp(r'\s+'), '')
-        .substring(0, widget.name.length > 12 ? 12 : widget.name.length);
+    _suggested = widget.name.isNotEmpty 
+        ? widget.name
+            .toLowerCase()
+            .replaceAll(RegExp(r'\s+'), '')
+            .substring(0, widget.name.length > 12 ? 12 : widget.name.length)
+        : '';
     _controller.text = _suggested;
-    _checkAvailability(_suggested);
+    if (_suggested.isNotEmpty) _checkAvailability(_suggested);
   }
 
   @override
@@ -163,7 +165,7 @@ class _UsernameScreenState extends State<UsernameScreen> {
                           radius: 26,
                           backgroundColor: const Color(0xFF6C5CE7),
                           child: Text(
-                            widget.name.substring(0, 1).toUpperCase(),
+                            widget.name.isNotEmpty ? widget.name.substring(0, 1).toUpperCase() : '?',
                             style: GoogleFonts.plusJakartaSans(
                                 color: Colors.white,
                                 fontSize: 20,
@@ -176,7 +178,7 @@ class _UsernameScreenState extends State<UsernameScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                widget.name,
+                                widget.name.isNotEmpty ? widget.name : 'New User',
                                 style: GoogleFonts.plusJakartaSans(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w800,

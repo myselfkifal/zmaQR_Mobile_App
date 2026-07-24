@@ -34,7 +34,6 @@ class CloudService {
 
   /// Registers a new user. Throws exception if handle or phone is taken.
   static Future<AppUser?> register(AppUser user) async {
-    if (user.phone == null) return null;
     try {
       await _supabase.from('users').insert({
         'phone': user.phone,
