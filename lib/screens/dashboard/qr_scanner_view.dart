@@ -49,7 +49,7 @@ class _QRScannerViewState extends State<QRScannerView> {
         final uri = Uri.tryParse(code);
         if (uri != null && uri.queryParameters.containsKey('data')) {
           final base64String = uri.queryParameters['data']!;
-          data = utf8.decode(base64UrlDecode(base64String));
+          data = utf8.decode(base64Url.decode(base64String));
         }
       }
 

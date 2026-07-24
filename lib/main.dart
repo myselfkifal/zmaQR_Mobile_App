@@ -119,7 +119,7 @@ class _FlowControllerState extends State<FlowController> {
     if (uri.queryParameters.containsKey('data')) {
       try {
         final base64String = uri.queryParameters['data']!;
-        final jsonString = utf8.decode(base64UrlDecode(base64String));
+        final jsonString = utf8.decode(base64Url.decode(base64String));
         final payload = json.decode(jsonString);
 
         if (payload.containsKey('zmaqr') && payload['zmaqr'] == 'v1') {
