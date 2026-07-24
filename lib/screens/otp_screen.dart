@@ -388,14 +388,7 @@ class _OtpScreenState extends State<OtpScreen> {
                             ),
                           ),
                   ),
-                  const SizedBox(height: 16),
-                  Text(
-                    '💡 Demo tip: Enter any 4 digits (e.g. 1234)',
-                    style: GoogleFonts.plusJakartaSans(
-                      color: const Color(0xFF94A3B8),
-                      fontSize: 12,
-                    ),
-                  ),
+
                 ],
               ),
             ),
