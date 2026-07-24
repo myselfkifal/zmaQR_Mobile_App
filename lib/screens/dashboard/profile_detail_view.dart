@@ -117,9 +117,9 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
     await StorageService.saveProfiles(updated);
     
     // Sync all updated profiles to cloud since multiple may have changed (default removed from one, added to another)
-    if (_user != null && _user!.phone != null) {
+    if (_user != null) {
       for (var p in updated) {
-        await CloudService.syncProfile(p, _user!.phone!);
+        await CloudService.syncProfile(p, _user!.handle);
       }
     }
     

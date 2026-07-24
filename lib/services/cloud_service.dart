@@ -75,22 +75,12 @@ class CloudService {
   }
 
   /// Syncs a single profile to Supabase
-  static Future<bool> syncProfile(PaymentProfile profile, String userPhone) async {
+  static Future<bool> syncProfile(PaymentProfile profile, String userHandle) async {
     try {
-      // First get the user id
-      final users = await _supabase
-          .from('users')
-          .select('id')
-          .eq('phone', userPhone)
-          .limit(1);
-          
-      if (users.isEmpty) return false;
-      final userId = users.first['id'];
-
       // Upsert profile
       await _supabase.from('payment_profiles').upsert({
         'id': profile.id,
-        'user_id': userId,
+        'user_id': userHandle,
         'bank_id': profile.bankId,
         'account_title': profile.accountTitle,
         'account_number': profile.accountNumber,
@@ -108,23 +98,14 @@ class CloudService {
     }
   }
 
-  /// Fetch all profiles for a given phone number
-  static Future<List<PaymentProfile>> getProfiles(String userPhone) async {
+  /// Fetch all profiles for a given handle
+  static Future<List<PaymentProfile>> getProfiles(String userHandle) async {
     try {
-      // First get user id
-      final users = await _supabase
-          .from('users')
-          .select('id')
-          .eq('phone', userPhone)
-          .limit(1);
-          
-      if (users.isEmpty) return [];
-      final userId = users.first['id'];
 
       final data = await _supabase
           .from('payment_profiles')
           .select()
-          .eq('user_id', userId);
+          .eq('user_id', userHandle);
 
       return data.map((json) => PaymentProfile(
         id: json['id'],

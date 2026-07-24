@@ -85,8 +85,8 @@ class _AddProfileViewState extends State<AddProfileView> {
       await StorageService.saveProfiles(profiles);
 
       final user = await StorageService.loadUser();
-      if (user != null && user.phone != null) {
-        await CloudService.syncProfile(profile, user.phone!);
+      if (user != null) {
+        await CloudService.syncProfile(profile, user.handle);
       }
 
       if (mounted) {

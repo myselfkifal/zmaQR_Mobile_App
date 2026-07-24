@@ -292,7 +292,7 @@ class _FlowControllerState extends State<FlowController> {
             final cloudUser = await CloudService.login(_pendingEmail);
             if (cloudUser != null) {
               await StorageService.saveUser(cloudUser);
-              final profiles = await CloudService.getProfiles(cloudUser.phone!);
+              final profiles = await CloudService.getProfiles(cloudUser.handle);
               await StorageService.saveProfiles(profiles);
               
               setState(() {
