@@ -1,5 +1,4 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../models/app_user.dart';
 import '../models/payment_profile.dart';
 
 class CloudService {
@@ -22,10 +21,11 @@ class CloudService {
         final data = existingUsers.first;
         return AppUser(
           name: data['name'],
-          email: user.email, // Email isn't in our schema, keep local
+          email: user.email,
           phone: data['phone'],
           handle: data['handle'],
-          pin: user.pin, // Keep local pin
+          password: user.password,
+          isVerified: user.isVerified,
           avatarBase64: data['avatar_base64'],
         );
       } else {

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
-import '../../models/app_user.dart';
+
 import '../../models/payment_profile.dart';
 import '../../services/storage_service.dart';
 import '../../services/cloud_service.dart';
