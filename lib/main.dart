@@ -143,13 +143,29 @@ class _FlowControllerState extends State<FlowController> {
     }
     if (_step == 'auth') {
       return AuthScreen(
-        onDone: (name, email, phone) {
-          setState(() {
-            _pendingName = name;
-            _pendingEmail = email;
-            _pendingPhone = phone;
-            _step = 'otp';
-          });
+        onDone: (name, email, phone, isLogin) async {
+          if (isLogin) {
+            // Bypass OTP and Username for Login
+            final user = AppUser(
+              name: 'Demo User',
+              handle: '@demo_user',
+              email: email,
+              phone: '03000000000',
+              isVerified: true,
+            );
+            await StorageService.saveUser(user);
+            setState(() {
+              _user = user;
+              _step = 'dashboard';
+            });
+          } else {
+            setState(() {
+              _pendingName = name;
+              _pendingEmail = email;
+              _pendingPhone = phone;
+              _step = 'otp';
+            });
+          }
         },
       );
     }

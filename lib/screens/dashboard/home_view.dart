@@ -52,7 +52,7 @@ class _HomeViewState extends State<HomeView> {
 
   Future<void> _shareQR(String payload, String bankName) async {
     try {
-      final painter = QrPainter(
+      final qrPainter = QrPainter(
         data: payload,
         version: QrVersions.auto,
         errorCorrectionLevel: QrErrorCorrectLevel.Q,
@@ -60,15 +60,95 @@ class _HomeViewState extends State<HomeView> {
         emptyColor: Colors.white,
       );
 
-      final picData =
-          await painter.toImageData(600, format: ui.ImageByteFormat.png);
-      if (picData != null) {
-        final buffer = picData.buffer.asUint8List();
+      final double width = 800;
+      final double height = 1000;
+      final pictureRecorder = ui.PictureRecorder();
+      final canvas = Canvas(pictureRecorder);
+      
+      // Draw background
+      final bgPaint = Paint()..color = const Color(0xFFF8FAFC);
+      canvas.drawRect(Rect.fromLTWH(0, 0, width, height), bgPaint);
+
+      // Draw top gradient banner
+      final bannerPaint = Paint()
+        ..shader = ui.Gradient.linear(
+          const Offset(0, 0),
+          Offset(width, 200),
+          [const Color(0xFF4F46E5), const Color(0xFF3730A3)],
+        );
+      canvas.drawRect(Rect.fromLTWH(0, 0, width, 250), bannerPaint);
+
+      // Draw text on banner
+      final titlePainter = TextPainter(
+        text: TextSpan(
+          text: "${widget.user.name}'s ZmaQR",
+          style: const TextStyle(
+            fontSize: 48,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      );
+      titlePainter.layout(maxWidth: width - 80);
+      titlePainter.paint(canvas, Offset((width - titlePainter.width) / 2, 60));
+
+      final subTitlePainter = TextPainter(
+        text: TextSpan(
+          text: widget.user.handle,
+          style: TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.bold,
+            color: Colors.white.withAlpha(200),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      );
+      subTitlePainter.layout(maxWidth: width - 80);
+      subTitlePainter.paint(canvas, Offset((width - subTitlePainter.width) / 2, 130));
+
+      // Draw white card for QR
+      final cardPaint = Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.fill;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(const Rect.fromLTWH(100, 280, 600, 520), const Radius.circular(32)),
+        cardPaint,
+      );
+
+      // Draw QR Code
+      canvas.translate(150, 310);
+      qrPainter.paint(canvas, const Size(500, 500));
+      canvas.translate(-150, -310);
+
+      // Draw Ad text at the bottom
+      final adPainter = TextPainter(
+        text: const TextSpan(
+          text: 'Get ZmaQR app today to manage all your\nbank accounts & digital wallets in one place!',
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF6C5CE7),
+            height: 1.4,
+          ),
+        ),
+        textAlign: TextAlign.center,
+        textDirection: TextDirection.ltr,
+      );
+      adPainter.layout(maxWidth: width - 80);
+      adPainter.paint(canvas, Offset((width - adPainter.width) / 2, 850));
+
+      final picture = pictureRecorder.endRecording();
+      final img = await picture.toImage(width.toInt(), height.toInt());
+      final byteData = await img.toByteData(format: ui.ImageByteFormat.png);
+
+      if (byteData != null) {
+        final buffer = byteData.buffer.asUint8List();
         final xFile = XFile.fromData(buffer,
             mimeType: 'image/png', name: 'zmaqr_$bankName.png');
         await Share.shareXFiles(
           [xFile],
-          text: 'Here is my ZmaQR code for $bankName!',
+          text: 'Here is my ZmaQR code for $bankName! Download the ZmaQR app today to scan and pay instantly.',
         );
       }
     } catch (e) {

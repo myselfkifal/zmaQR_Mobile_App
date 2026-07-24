@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AuthScreen extends StatefulWidget {
-  final Function(String name, String email, String phone) onDone;
+  final Function(String name, String email, String phone, bool isLogin) onDone;
 
   const AuthScreen({super.key, required this.onDone});
 
@@ -36,7 +36,8 @@ class _AuthScreenState extends State<AuthScreen>
   void _submit() {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
-      widget.onDone(_name, _email, _phone);
+      final isSignUp = _tabController.index == 0;
+      widget.onDone(_name, _email, _phone, !isSignUp);
     }
   }
 
