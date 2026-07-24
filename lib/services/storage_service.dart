@@ -387,13 +387,8 @@ class StorageService {
     await prefs.clear();
   }
 
-  // ─── QR Payload Generator ───────────────────────────────────────
-  static String generateSinglePayload(PaymentProfile p) {
-    final bank = getBankById(p.bankId);
-    return 'ZmaQR Payment Profile\n'
-        'Name: ${p.accountTitle}\n'
-        'Bank/Wallet: ${bank.name}\n'
-        'Account/IBAN: ${p.iban ?? p.accountNumber}';
+  static String generateSinglePayload(AppUser user, PaymentProfile p) {
+    return generateUnifiedPayload(user, [p]);
   }
 
   static String generateUnifiedPayload(
@@ -410,6 +405,8 @@ class StorageService {
               })
           .toList(),
     };
-    return json.encode(payload);
+    final jsonStr = json.encode(payload);
+    final base64Data = base64UrlEncode(utf8.encode(jsonStr));
+    return 'https://zma-qr-mobile-app.vercel.app/?data=$base64Data';
   }
 }

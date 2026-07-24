@@ -44,7 +44,16 @@ class _QRScannerViewState extends State<QRScannerView> {
     });
 
     try {
-      final Map<String, dynamic> payload = json.decode(code);
+      String data = code;
+      if (code.startsWith('http')) {
+        final uri = Uri.tryParse(code);
+        if (uri != null && uri.queryParameters.containsKey('data')) {
+          final base64String = uri.queryParameters['data']!;
+          data = utf8.decode(base64UrlDecode(base64String));
+        }
+      }
+
+      final Map<String, dynamic> payload = json.decode(data);
 
       if (payload.containsKey('zmaqr') && payload['zmaqr'] == 'v1') {
         final userInfo = payload['u'];

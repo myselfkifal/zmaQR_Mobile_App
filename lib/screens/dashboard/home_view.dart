@@ -336,8 +336,9 @@ class _HomeViewState extends State<HomeView> {
                               'Share your QR code',
                               Icons.ios_share_rounded,
                               dynamicColor,
-                              () {
-                                final payload = StorageService.generateSinglePayload(defaultProfile);
+                              () async {
+                                final user = await StorageService.loadUser();
+                                final payload = StorageService.generateSinglePayload(user!, defaultProfile);
                                 final bank = StorageService.getBankById(defaultProfile.bankId);
                                 _shareQR(payload, bank.name);
                               }),
@@ -347,8 +348,9 @@ class _HomeViewState extends State<HomeView> {
                               'Save to gallery',
                               Icons.download_rounded,
                               dynamicColor,
-                              () {
-                                final payload = StorageService.generateSinglePayload(defaultProfile);
+                              () async {
+                                final user = await StorageService.loadUser();
+                                final payload = StorageService.generateSinglePayload(user!, defaultProfile);
                                 final bank = StorageService.getBankById(defaultProfile.bankId);
                                 _shareQR(payload, bank.name);
                               }),
@@ -880,7 +882,6 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
   @override
   Widget build(BuildContext context) {
     final bank = StorageService.getBankById(widget.profile.bankId);
-    final payload = StorageService.generateSinglePayload(widget.profile);
 
     List<Color> gradientColors;
     if (widget.profile.customTheme != null &&
@@ -1143,7 +1144,11 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
                     right: 0,
                     bottom: 0,
                     child: GestureDetector(
-                      onTap: () => _shareQR(payload, bank.name),
+                      onTap: () async {
+                        final user = await StorageService.loadUser();
+                        final payload = StorageService.generateSinglePayload(user!, widget.profile);
+                        _shareQR(payload, bank.name);
+                      },
                       child: Container(
                         width: 44,
                         height: 44,

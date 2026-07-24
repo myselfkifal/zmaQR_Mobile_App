@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'models/payment_profile.dart';
 import 'services/storage_service.dart';
+import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'screens/splash_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/auth_screen.dart';
@@ -9,6 +11,7 @@ import 'screens/otp_screen.dart';
 import 'screens/username_screen.dart';
 import 'screens/pin_lock_screen.dart';
 import 'screens/dashboard/dashboard_shell.dart';
+import 'screens/dashboard/scanned_profiles_view.dart';
 
 void main() {
   runApp(const ZmaQRApp());
@@ -99,6 +102,11 @@ class _FlowControllerState extends State<FlowController> {
   String _pendingEmail = '';
   String _pendingPhone = '';
 
+  // Web deep-link state
+  String _scannedPayerName = '';
+  String _scannedPayerHandle = '';
+  List<PaymentProfile> _scannedProfiles = [];
+
   @override
   void initState() {
     super.initState();
@@ -106,7 +114,45 @@ class _FlowControllerState extends State<FlowController> {
   }
 
   void _checkInitialState() async {
-    // We wait for splash state delay, but here is local load logic
+    // Check if launched with web data parameter
+    final uri = Uri.base;
+    if (uri.queryParameters.containsKey('data')) {
+      try {
+        final base64String = uri.queryParameters['data']!;
+        final jsonString = utf8.decode(base64UrlDecode(base64String));
+        final payload = json.decode(jsonString);
+
+        if (payload.containsKey('zmaqr') && payload['zmaqr'] == 'v1') {
+          final userInfo = payload['u'];
+          final List<dynamic> profilesData = payload['p'];
+
+          final List<PaymentProfile> scannedList = profilesData.map((map) {
+            return PaymentProfile(
+              id: 'scanned_${map['b']}_${DateTime.now().millisecondsSinceEpoch}',
+              nickname: map['t'],
+              bankId: map['b'],
+              accountTitle: map['t'],
+              accountNumber: map['a'],
+              iban: map['i'],
+              profileType: 'personal',
+              isDefault: false,
+              createdAt: DateTime.now().millisecondsSinceEpoch,
+              updatedAt: DateTime.now().millisecondsSinceEpoch,
+            );
+          }).toList();
+
+          setState(() {
+            _scannedPayerName = userInfo['n'];
+            _scannedPayerHandle = userInfo['h'];
+            _scannedProfiles = scannedList;
+            _step = 'scanned';
+          });
+          return; // Skip standard flow
+        }
+      } catch (e) {
+        // Fallback to normal flow if data parsing fails
+      }
+    }
   }
 
   void _onSplashDone() async {
@@ -135,6 +181,17 @@ class _FlowControllerState extends State<FlowController> {
 
   @override
   Widget build(BuildContext context) {
+    if (_step == 'scanned') {
+      return ScannedProfilesView(
+        payerName: _scannedPayerName,
+        payerHandle: _scannedPayerHandle,
+        profiles: _scannedProfiles,
+        onClose: () {
+          // Send them back to onboarding since they don't have a session
+          setState(() => _step = 'splash');
+        },
+      );
+    }
     if (_step == 'splash') {
       return SplashScreen(onDone: _onSplashDone);
     }

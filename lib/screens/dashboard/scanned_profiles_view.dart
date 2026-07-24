@@ -9,12 +9,14 @@ class ScannedProfilesView extends StatelessWidget {
   final String payerName;
   final String payerHandle;
   final List<PaymentProfile> profiles;
+  final VoidCallback? onClose;
 
   const ScannedProfilesView({
     super.key,
     required this.payerName,
     required this.payerHandle,
     required this.profiles,
+    this.onClose,
   });
 
   @override
@@ -26,7 +28,13 @@ class ScannedProfilesView extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.close, color: Color(0xFF0F172A)),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {
+            if (onClose != null) {
+              onClose!();
+            } else {
+              Navigator.pop(context);
+            }
+          },
         ),
       ),
       body: SafeArea(

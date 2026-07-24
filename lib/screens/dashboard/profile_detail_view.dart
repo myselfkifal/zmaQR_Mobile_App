@@ -26,11 +26,22 @@ class ProfileDetailView extends StatefulWidget {
 
 class _ProfileDetailViewState extends State<ProfileDetailView> {
   late PaymentProfile _profile;
+  AppUser? _user;
 
   @override
   void initState() {
     super.initState();
     _profile = widget.profile;
+    _loadUser();
+  }
+
+  void _loadUser() async {
+    final user = await StorageService.loadUser();
+    if (mounted) {
+      setState(() {
+        _user = user;
+      });
+    }
   }
 
   void _copyText(String text, String label) {
@@ -142,8 +153,12 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
 
   @override
   Widget build(BuildContext context) {
+    if (_user == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    
     final bank = StorageService.getBankById(_profile.bankId);
-    final payload = StorageService.generateSinglePayload(_profile);
+    final payload = StorageService.generateSinglePayload(_user!, _profile);
 
     List<Color> gradientColors;
     if (_profile.customTheme != null && _profile.customTheme!.isNotEmpty) {
@@ -185,7 +200,7 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
           IconButton(
             icon: const Icon(Icons.ios_share_rounded, color: Color(0xFF6C5CE7)),
             onPressed: () {
-              final payload = StorageService.generateSinglePayload(_profile);
+              final payload = StorageService.generateSinglePayload(_user!, _profile);
               final bank = StorageService.getBankById(_profile.bankId);
               _shareQR(payload, bank.name);
             },

@@ -19,8 +19,8 @@ class _PayerFlowViewState extends State<PayerFlowView> {
   bool _copied = false;
 
   void _copyDetails() {
-    final payload = StorageService.generateSinglePayload(widget.profile);
-    Clipboard.setData(ClipboardData(text: payload));
+    final textToCopy = widget.profile.iban ?? widget.profile.accountNumber;
+    Clipboard.setData(ClipboardData(text: textToCopy));
     setState(() {
       _copied = true;
     });
