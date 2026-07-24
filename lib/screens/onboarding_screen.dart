@@ -87,9 +87,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 },
                 itemBuilder: (context, index) {
                   final slide = _slides[index];
-                  return Column(
-                    children: [
-                      // Illustration card
+                  return SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        // Illustration card
                       Container(
                         width: double.infinity,
                         margin: const EdgeInsets.symmetric(

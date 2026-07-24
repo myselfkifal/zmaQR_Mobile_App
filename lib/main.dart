@@ -67,21 +67,24 @@ class ZmaQRApp extends StatelessWidget {
               builder: (context, constraints) {
                 // If on desktop screen, render inside a centered mock mobile device viewport
                 if (constraints.maxWidth > 1370) {
-                  return Container(
-                    width: 390,
-                    height: 844,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(32),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.4),
-                          blurRadius: 32,
-                          offset: const Offset(0, 12),
-                        ),
-                      ],
+                  return FittedBox(
+                    fit: BoxFit.contain,
+                    child: Container(
+                      width: 390,
+                      height: 844,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(32),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.4),
+                            blurRadius: 32,
+                            offset: const Offset(0, 12),
+                          ),
+                        ],
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: child,
                     ),
-                    clipBehavior: Clip.antiAlias,
-                    child: child,
                   );
                 }
                 // On real mobile device, display fullscreen
