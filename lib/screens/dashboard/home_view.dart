@@ -1027,18 +1027,7 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
                     Container(
                       width: 50,
                       height: 50,
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.08),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          )
-                        ],
-                      ),
+                      alignment: Alignment.centerRight,
                       child: bank.logoPath != null
                           ? Image.asset(
                               bank.logoPath!,
@@ -1049,8 +1038,8 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
                                 bank.shortName,
                                 style: GoogleFonts.plusJakartaSans(
                                   fontWeight: FontWeight.bold,
-                                  fontSize: 11,
-                                  color: const Color(0xFF0F172A),
+                                  fontSize: 16,
+                                  color: Colors.white,
                                 ),
                               ),
                             ),
@@ -1149,26 +1138,12 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
                     ),
                     // Bottom Right: QR Code (as a small smart chip)
                     if (_payload != null)
-                      Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(8),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
-                              blurRadius: 4,
-                              offset: const Offset(0, 2),
-                            )
-                          ]
-                        ),
-                        child: AnimatedScannerQR(
-                          payload: _payload!,
-                          size: 64, // Small size to act like a smart chip
-                        ),
+                      AnimatedScannerQR(
+                        payload: _payload!,
+                        size: 68, // Slightly bigger since no padding box
                       )
                     else
-                      const SizedBox(width: 64, height: 64, child: Center(child: CircularProgressIndicator(color: Colors.white))),
+                      const SizedBox(width: 68, height: 68, child: Center(child: CircularProgressIndicator(color: Colors.white))),
                   ],
                 ),
               ],
@@ -1232,38 +1207,21 @@ class _AnimatedScannerQRState extends State<AnimatedScannerQR>
           child: Container(
             width: widget.size,
             height: widget.size,
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black
-                      .withOpacity(0.15 + (_controller.value * 0.05)),
-                  blurRadius: 20 + (_controller.value * 10),
-                  offset: Offset(0, 10 + (_controller.value * 5)),
-                )
-              ],
-            ),
-            child: Stack(
-              children: [
-                Center(
-                  child: QrImageView(
-                    data: widget.payload,
-                    version: QrVersions.auto,
-                    size: widget.size - 24,
-                    backgroundColor: Colors.white,
-                    eyeStyle: const QrEyeStyle(
-                      eyeShape: QrEyeShape.square,
-                      color: Color(0xFF0F172A),
-                    ),
-                    dataModuleStyle: const QrDataModuleStyle(
-                      dataModuleShape: QrDataModuleShape.square,
-                      color: Color(0xFF1E293B),
-                    ),
-                  ),
+            child: Center(
+              child: QrImageView(
+                data: widget.payload,
+                version: QrVersions.auto,
+                size: widget.size,
+                backgroundColor: Colors.transparent,
+                eyeStyle: const QrEyeStyle(
+                  eyeShape: QrEyeShape.square,
+                  color: Colors.white,
                 ),
-              ],
+                dataModuleStyle: const QrDataModuleStyle(
+                  dataModuleShape: QrDataModuleShape.square,
+                  color: Colors.white,
+                ),
+              ),
             ),
           ),
         );
