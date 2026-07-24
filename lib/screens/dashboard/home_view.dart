@@ -1025,8 +1025,8 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
                     ),
                     // Right side (Logo)
                     Container(
-                      width: 50,
-                      height: 50,
+                      width: 95,
+                      height: 45,
                       alignment: Alignment.centerRight,
                       child: bank.logoPath != null
                           ? Image.asset(
