@@ -4,8 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../models/app_user.dart';
 import '../../models/payment_profile.dart';
 import '../../services/storage_service.dart';
+import '../../services/cloud_service.dart';
 import '../../widgets/bank_logo.dart';
 import 'add_profile_view.dart';
 import 'payer_flow_view.dart';
@@ -97,6 +99,7 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
       final list = await StorageService.loadProfiles();
       list.removeWhere((p) => p.id == _profile.id);
       await StorageService.saveProfiles(list);
+      await CloudService.deleteProfile(_profile.id);
       widget.onProfilesChanged();
       if (mounted) {
         Navigator.pop(context);
@@ -112,6 +115,14 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
     final updated =
         list.map((p) => p.copyWith(isDefault: p.id == _profile.id)).toList();
     await StorageService.saveProfiles(updated);
+    
+    // Sync all updated profiles to cloud since multiple may have changed (default removed from one, added to another)
+    if (_user != null && _user!.phone != null) {
+      for (var p in updated) {
+        await CloudService.syncProfile(p, _user!.phone!);
+      }
+    }
+    
     widget.onProfilesChanged();
     setState(() {
       _profile = _profile.copyWith(isDefault: true);

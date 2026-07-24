@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../models/payment_profile.dart';
 import '../../services/storage_service.dart';
+import '../../services/cloud_service.dart';
 import '../../widgets/bank_logo.dart';
 
 class AddProfileView extends StatefulWidget {
@@ -82,6 +83,12 @@ class _AddProfileViewState extends State<AddProfileView> {
       }
 
       await StorageService.saveProfiles(profiles);
+
+      final user = await StorageService.loadUser();
+      if (user != null && user.phone != null) {
+        await CloudService.syncProfile(profile, user.phone!);
+      }
+
       if (mounted) {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(

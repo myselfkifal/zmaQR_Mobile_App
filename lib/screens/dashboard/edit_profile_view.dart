@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../models/payment_profile.dart';
 import '../../services/storage_service.dart';
+import '../../services/cloud_service.dart';
 
 class EditProfileView extends StatefulWidget {
   final AppUser user;
@@ -158,6 +159,10 @@ class _EditProfileViewState extends State<EditProfileView> {
                     isVerified: widget.user.isVerified,
                   );
                   await StorageService.saveUser(updated);
+                  // Update cloud user data
+                  if (updated.phone != null) {
+                    await CloudService.updateUser(updated);
+                  }
                   widget.onUserUpdated(updated);
                   
                   if (mounted) {

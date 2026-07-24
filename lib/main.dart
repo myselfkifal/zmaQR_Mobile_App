@@ -4,6 +4,8 @@ import 'models/payment_profile.dart';
 import 'services/storage_service.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'services/cloud_service.dart';
 import 'screens/splash_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/auth_screen.dart';
@@ -13,7 +15,14 @@ import 'screens/pin_lock_screen.dart';
 import 'screens/dashboard/dashboard_shell.dart';
 import 'screens/dashboard/scanned_profiles_view.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  await Supabase.initialize(
+    url: 'https://ojbkbcgpemtvxgmcqhkh.supabase.co',
+    anonKey: 'sb_publishable_cFVf2AbmgW8abnoV9aavNg_jaKNNsVb',
+  );
+
   runApp(const ZmaQRApp());
 }
 
@@ -253,19 +262,29 @@ class _FlowControllerState extends State<FlowController> {
       return AuthScreen(
         onDone: (name, email, phone, isLogin) async {
           if (isLogin) {
-            // Bypass OTP and Username for Login
-            final user = AppUser(
-              name: 'Demo User',
-              handle: '@demo_user',
+            final dummyUser = AppUser(
+              name: '',
+              handle: '',
               email: email,
-              phone: '03000000000',
+              phone: phone,
               isVerified: true,
             );
-            await StorageService.saveUser(user);
-            setState(() {
-              _user = user;
-              _step = 'dashboard';
-            });
+            
+            final cloudUser = await CloudService.loginOrRegister(dummyUser);
+            if (cloudUser != null) {
+              await StorageService.saveUser(cloudUser);
+              final profiles = await CloudService.getProfiles(cloudUser.phone!);
+              await StorageService.saveProfiles(profiles);
+              
+              setState(() {
+                _user = cloudUser;
+                _step = 'dashboard';
+              });
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Failed to login. Please try again.')),
+              );
+            }
           } else {
             setState(() {
               _pendingName = name;
@@ -295,11 +314,20 @@ class _FlowControllerState extends State<FlowController> {
             phone: _pendingPhone.isNotEmpty ? _pendingPhone : null,
             isVerified: true,
           );
-          await StorageService.saveUser(user);
-          setState(() {
-            _user = user;
-            _step = 'dashboard';
-          });
+          
+          final cloudUser = await CloudService.loginOrRegister(user);
+          if (cloudUser != null) {
+            await StorageService.saveUser(cloudUser);
+            await StorageService.saveProfiles([]); // Clear local profiles on fresh signup
+            setState(() {
+              _user = cloudUser;
+              _step = 'dashboard';
+            });
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Failed to register. Please try again.')),
+            );
+          }
         },
       );
     }
