@@ -160,11 +160,12 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "🇵🇰 Raast • HBL • JazzCash • Easypaisa",
+                  "Secure • Fast • Unified",
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: Colors.white.withValues(alpha: 0.5),
+                    letterSpacing: 1.0,
                   ),
                 ),
               ],

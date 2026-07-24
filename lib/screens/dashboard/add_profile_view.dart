@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../models/payment_profile.dart';
 import '../../services/storage_service.dart';
@@ -22,6 +23,7 @@ class _AddProfileViewState extends State<AddProfileView> {
   String _iban = '';
   String _nickname = '';
   String? _customTheme;
+  String _searchQuery = '';
 
   final List<Map<String, String>> _premiumThemes = [
     {'name': 'Default', 'value': ''},
@@ -119,28 +121,51 @@ class _AddProfileViewState extends State<AddProfileView> {
         body: ListView(
           padding: const EdgeInsets.all(20),
           children: [
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xFFE2E8F0)),
+              ),
+              child: TextField(
+                onChanged: (val) {
+                  setState(() {
+                    _searchQuery = val.toLowerCase();
+                  });
+                },
+                decoration: const InputDecoration(
+                  hintText: 'Search banks and wallets...',
+                  hintStyle: TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+                  prefixIcon: Icon(Icons.search, color: Color(0xFF94A3B8)),
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                ),
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 14,
+                  color: const Color(0xFF0F172A),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
             _buildGroup(
                 '🏦 Commercial Banks',
                 StorageService.pakistanBanks
-                    .where((b) => b.category == 'bank')
+                    .where((b) => b.category == 'bank' && b.name.toLowerCase().contains(_searchQuery))
                     .toList()),
-            const SizedBox(height: 20),
             _buildGroup(
                 '📱 Digital Wallets',
                 StorageService.pakistanBanks
-                    .where((b) => b.category == 'wallet')
+                    .where((b) => b.category == 'wallet' && b.name.toLowerCase().contains(_searchQuery))
                     .toList()),
-            const SizedBox(height: 20),
             _buildGroup(
                 '⚡ Raast ID',
                 StorageService.pakistanBanks
-                    .where((b) => b.category == 'raast')
+                    .where((b) => b.category == 'raast' && b.name.toLowerCase().contains(_searchQuery))
                     .toList()),
-            const SizedBox(height: 20),
             _buildGroup(
                 '💼 Microfinance Banks',
                 StorageService.pakistanBanks
-                    .where((b) => b.category == 'microfinance')
+                    .where((b) => b.category == 'microfinance' && b.name.toLowerCase().contains(_searchQuery))
                     .toList()),
           ],
         ),
@@ -245,15 +270,36 @@ class _AddProfileViewState extends State<AddProfileView> {
                   TextFormField(
                     initialValue: _accountNumber,
                     keyboardType: TextInputType.number,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      if (_selectedBank!.category == 'wallet' || _selectedBank!.category == 'raast')
+                        LengthLimitingTextInputFormatter(11),
+                    ],
                     style: GoogleFonts.spaceGrotesk(
                         fontSize: 14, fontWeight: FontWeight.w600),
                     decoration: InputDecoration(
                         hintText: _selectedBank!.placeholderAccount ??
                             'e.g. 0300 1234567'),
-                    validator: (val) => val == null || val.isEmpty
-                        ? 'Account number is required'
-                        : null,
-                    onSaved: (val) => _accountNumber = val ?? '',
+                    validator: (val) {
+                      if (val == null || val.isEmpty) {
+                        return 'Account number is required';
+                      }
+                      if (_selectedBank!.category == 'wallet' ||
+                          _selectedBank!.category == 'raast') {
+                        final clean = val.replaceAll(RegExp(r'\s+|-'), '');
+                        if (!RegExp(r'^03\d{9}$').hasMatch(clean)) {
+                          return 'Must be 11 digits starting with 03';
+                        }
+                      }
+                      return null;
+                    },
+                    onSaved: (val) {
+                      if (val != null) {
+                        _accountNumber = val.replaceAll(RegExp(r'\s+|-'), '');
+                      } else {
+                        _accountNumber = '';
+                      }
+                    },
                   ),
                   const SizedBox(height: 16),
                   if (_selectedBank!.category == 'bank') ...[
@@ -383,8 +429,12 @@ class _AddProfileViewState extends State<AddProfileView> {
   }
 
   Widget _buildGroup(String title, List<BankInfo> items) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    if (items.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.only(left: 4, bottom: 8),
@@ -434,6 +484,7 @@ class _AddProfileViewState extends State<AddProfileView> {
           ),
         ),
       ],
+    ),
     );
   }
 

@@ -153,8 +153,16 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
         _parseColor(hexes[1]),
       ];
     } else {
-      final primary = _parseColor(bank.primaryColor);
-      gradientColors = [primary.withOpacity(0.85), primary];
+      final matches = RegExp(r'#([A-Fa-f0-9]{6})').allMatches(bank.accentGradient);
+      if (matches.length >= 2) {
+        gradientColors = [
+          _parseColor(matches.elementAt(0).group(0)!),
+          _parseColor(matches.elementAt(1).group(0)!)
+        ];
+      } else {
+        final primary = _parseColor(bank.primaryColor);
+        gradientColors = [primary.withOpacity(0.85), primary];
+      }
     }
 
     return Scaffold(
@@ -332,11 +340,22 @@ class _ProfileDetailViewState extends State<ProfileDetailView> {
                             color: Colors.white,
                             letterSpacing: 0.5),
                       ),
-                      Text(
-                        _profile.accountTitle,
-                        style: GoogleFonts.plusJakartaSans(
-                            fontSize: 12,
-                            color: Colors.white.withOpacity(0.75)),
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.3),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Colors.white.withOpacity(0.2)),
+                        ),
+                        child: Text(
+                          _profile.accountTitle.toUpperCase(),
+                          style: GoogleFonts.plusJakartaSans(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                              letterSpacing: 0.5),
+                        ),
                       ),
                     ],
                   ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../models/payment_profile.dart';
 import '../../services/storage_service.dart';
@@ -55,7 +56,7 @@ class _EditProfileViewState extends State<EditProfileView> {
     );
   }
 
-  Widget _buildTextField(TextEditingController controller, String hint, {TextInputType? keyboardType}) {
+  Widget _buildTextField(TextEditingController controller, String hint, {TextInputType? keyboardType, List<TextInputFormatter>? inputFormatters}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       decoration: BoxDecoration(
@@ -74,6 +75,7 @@ class _EditProfileViewState extends State<EditProfileView> {
         controller: controller,
         style: GoogleFonts.plusJakartaSans(fontSize: 14, color: const Color(0xFF0F172A)),
         keyboardType: keyboardType,
+        inputFormatters: inputFormatters,
         decoration: InputDecoration(
           hintText: hint,
           hintStyle: GoogleFonts.plusJakartaSans(color: const Color(0xFFCBD5E1)),
@@ -117,7 +119,15 @@ class _EditProfileViewState extends State<EditProfileView> {
             _buildTextField(_emailController, 'Email', keyboardType: TextInputType.emailAddress),
             
             _buildFieldLabel('WhatsApp / Contact Number'),
-            _buildTextField(_phoneController, 'e.g. 03121234567', keyboardType: TextInputType.phone),
+            _buildTextField(
+              _phoneController, 
+              'e.g. 03121234567', 
+              keyboardType: TextInputType.phone,
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(11),
+              ],
+            ),
             
             const SizedBox(height: 24),
             
@@ -126,6 +136,15 @@ class _EditProfileViewState extends State<EditProfileView> {
               height: 56,
               child: ElevatedButton(
                 onPressed: () async {
+                  if (_phoneController.text.isNotEmpty) {
+                    if (_phoneController.text.length != 11 || !_phoneController.text.startsWith('03')) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Contact number must be exactly 11 digits starting with 03')),
+                      );
+                      return;
+                    }
+                  }
+
                   final updated = AppUser(
                     name: _nameController.text,
                     handle: _handleController.text.startsWith('@')

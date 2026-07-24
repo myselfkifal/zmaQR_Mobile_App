@@ -10,6 +10,7 @@ import '../../services/storage_service.dart';
 import '../../widgets/bank_logo.dart';
 import 'add_profile_view.dart';
 import 'profile_detail_view.dart';
+import 'qr_scanner_view.dart';
 
 class HomeView extends StatefulWidget {
   final AppUser user;
@@ -455,10 +456,12 @@ class _HomeViewState extends State<HomeView> {
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          p.accountTitle,
+                                          p.accountTitle.toUpperCase(),
                                           style: GoogleFonts.plusJakartaSans(
-                                              fontSize: 12,
-                                              color: const Color(0xFF64748B)),
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.bold,
+                                              letterSpacing: 0.5,
+                                              color: const Color(0xFF475569)),
                                         ),
                                         Text(
                                           p.iban ?? p.accountNumber,
@@ -805,8 +808,16 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
       final hexes = widget.profile.customTheme!.split(',');
       gradientColors = [_parse(hexes[0]), _parse(hexes[1])];
     } else {
-      final primary = _parse(bank.primaryColor);
-      gradientColors = [primary.withOpacity(0.85), primary];
+      final matches = RegExp(r'#([A-Fa-f0-9]{6})').allMatches(bank.accentGradient);
+      if (matches.length >= 2) {
+        gradientColors = [
+          _parse(matches.elementAt(0).group(0)!),
+          _parse(matches.elementAt(1).group(0)!)
+        ];
+      } else {
+        final primary = _parse(bank.primaryColor);
+        gradientColors = [primary.withOpacity(0.85), primary];
+      }
     }
 
     return TweenAnimationBuilder<double>(
@@ -1028,14 +1039,22 @@ class _AnimatedHeroCardState extends State<AnimatedHeroCard>
                           ),
                         ),
                         const SizedBox(height: 12),
-                        Text(
-                          widget.profile.accountTitle.toUpperCase(),
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.plusJakartaSans(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.5,
-                              color: Colors.white.withOpacity(0.9)),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withOpacity(0.3),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Colors.white.withOpacity(0.2)),
+                          ),
+                          child: Text(
+                            widget.profile.accountTitle.toUpperCase(),
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.plusJakartaSans(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.5,
+                                color: Colors.white),
+                          ),
                         ),
                       ],
                     ),
@@ -1149,25 +1168,6 @@ class _AnimatedScannerQRState extends State<AnimatedScannerQR>
                     dataModuleStyle: const QrDataModuleStyle(
                       dataModuleShape: QrDataModuleShape.square,
                       color: Color(0xFF1E293B),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: _controller.value * (widget.size - 30),
-                  left: 0,
-                  right: 0,
-                  child: Container(
-                    height: 3,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF6C5CE7).withOpacity(0.7),
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF6C5CE7).withOpacity(0.5),
-                          blurRadius: 8,
-                          spreadRadius: 2,
-                          offset: const Offset(0, 0),
-                        )
-                      ],
                     ),
                   ),
                 ),

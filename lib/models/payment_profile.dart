@@ -114,6 +114,7 @@ class AppUser {
   final String email;
   final String? phone;
   final String? avatarBase64;
+  final String? password;
   final bool isVerified;
 
   AppUser({
@@ -122,6 +123,7 @@ class AppUser {
     required this.email,
     this.phone,
     this.avatarBase64,
+    this.password,
     required this.isVerified,
   });
 
@@ -132,6 +134,7 @@ class AppUser {
       'email': email,
       'phone': phone,
       'avatarBase64': avatarBase64,
+      'password': password,
       'isVerified': isVerified ? 1 : 0,
     };
   }
@@ -143,6 +146,7 @@ class AppUser {
       email: map['email'] ?? '',
       phone: map['phone'],
       avatarBase64: map['avatarBase64'],
+      password: map['password'],
       isVerified: map['isVerified'] == 1 || map['isVerified'] == true,
     );
   }
@@ -153,6 +157,7 @@ class AppUser {
     String? email,
     String? phone,
     String? avatarBase64,
+    String? password,
     bool? isVerified,
   }) {
     return AppUser(
@@ -161,6 +166,7 @@ class AppUser {
       email: email ?? this.email,
       phone: phone ?? this.phone,
       avatarBase64: avatarBase64 ?? this.avatarBase64,
+      password: password ?? this.password,
       isVerified: isVerified ?? this.isVerified,
     );
   }

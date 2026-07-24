@@ -30,11 +30,14 @@ class BankLogo extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: bank.logoPath != null
-          ? Image.asset(
-              bank.logoPath!,
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) =>
-                  _buildFallback(context),
+          ? Padding(
+              padding: EdgeInsets.all(size * 0.18),
+              child: Image.asset(
+                bank.logoPath!,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) =>
+                    _buildFallback(context),
+              ),
             )
           : _buildFallback(context),
     );

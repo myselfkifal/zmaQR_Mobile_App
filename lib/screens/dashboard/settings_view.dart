@@ -6,6 +6,7 @@ import '../../models/payment_profile.dart';
 import '../../services/storage_service.dart';
 import 'privacy_settings_view.dart';
 import 'edit_profile_view.dart';
+import 'change_password_view.dart';
 
 class SettingsView extends StatefulWidget {
   final AppUser user;
@@ -112,11 +113,19 @@ class _SettingsViewState extends State<SettingsView> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Version 1.0.0 🇵🇰',
+                'Version 1.0.0',
                 style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
                     color: const Color(0xFF6C5CE7),
                     fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Built by Zulkifal Khan and Co',
+                style: GoogleFonts.plusJakartaSans(
+                    fontSize: 12,
+                    color: const Color(0xFF94A3B8),
+                    fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 24),
               Text(
@@ -293,6 +302,23 @@ class _SettingsViewState extends State<SettingsView> {
                         context,
                         MaterialPageRoute(
                           builder: (context) => EditProfileView(
+                            user: widget.user,
+                            onUserUpdated: widget.onUserUpdated,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                  _buildSettingsRow(
+                    icon: Icons.lock_outline,
+                    title: 'Change Password',
+                    subtitle: 'Update your account password',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ChangePasswordView(
                             user: widget.user,
                             onUserUpdated: widget.onUserUpdated,
                           ),
