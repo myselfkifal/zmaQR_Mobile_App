@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AuthScreen extends StatefulWidget {
-  final Function(String name, String email, String phone, bool isLogin) onDone;
+  final Future<void> Function(String name, String email, String phone, bool isLogin) onDone;
 
   const AuthScreen({super.key, required this.onDone});
 
@@ -20,6 +20,7 @@ class _AuthScreenState extends State<AuthScreen>
   String _phone = '';
   String _password = '';
   bool _showPassword = false;
+  bool _isLoading = false;
 
   @override
   void initState() {
@@ -33,11 +34,16 @@ class _AuthScreenState extends State<AuthScreen>
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
+      setState(() => _isLoading = true);
       final isSignUp = _tabController.index == 0;
-      widget.onDone(_name, _email, _phone, !isSignUp);
+      try {
+        await widget.onDone(_name, _email, _phone, !isSignUp);
+      } finally {
+        if (mounted) setState(() => _isLoading = false);
+      }
     }
   }
 
@@ -226,16 +232,24 @@ class _AuthScreenState extends State<AuthScreen>
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Text(
-                                      isSignUp ? 'Create Account' : 'Sign In',
-                                      style: GoogleFonts.plusJakartaSans(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.bold,
+                                    if (_isLoading)
+                                      const SizedBox(
+                                        width: 24,
+                                        height: 24,
+                                        child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                                      )
+                                    else ...[
+                                      Text(
+                                        isSignUp ? 'Create Account' : 'Sign In',
+                                        style: GoogleFonts.plusJakartaSans(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      const Icon(Icons.arrow_forward,
                                           color: Colors.white),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    const Icon(Icons.arrow_forward,
-                                        color: Colors.white),
+                                    ],
                                   ],
                                 ),
                               ),

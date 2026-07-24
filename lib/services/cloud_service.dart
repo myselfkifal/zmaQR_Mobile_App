@@ -144,12 +144,22 @@ class CloudService {
     );
   }
 
-  /// Verifies the 6-digit OTP
+  /// Verifies the 6-digit or 8-digit OTP
   static Future<AuthResponse> verifyEmailOtp(String email, String otp) async {
-    return await _supabase.auth.verifyOTP(
-      email: email,
-      token: otp,
-      type: OtpType.magiclink, // signInWithOtp uses magiclink type for OTPs
-    );
+    try {
+      // First try magiclink type (default for existing users)
+      return await _supabase.auth.verifyOTP(
+        email: email,
+        token: otp,
+        type: OtpType.magiclink,
+      );
+    } catch (e) {
+      // If that fails, they might be a brand new user (which uses signup OTP type)
+      return await _supabase.auth.verifyOTP(
+        email: email,
+        token: otp,
+        type: OtpType.signup,
+      );
+    }
   }
 }
