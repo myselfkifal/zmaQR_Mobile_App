@@ -106,6 +106,8 @@ class _FlowControllerState extends State<FlowController> {
   String _scannedPayerName = '';
   String _scannedPayerHandle = '';
   List<PaymentProfile> _scannedProfiles = [];
+  String? _deepLinkError;
+  String? _debugUrl;
 
   @override
   void initState() {
@@ -114,12 +116,30 @@ class _FlowControllerState extends State<FlowController> {
   }
 
   void _checkInitialState() async {
-    // Check if launched with web data parameter
     final uri = Uri.base;
+    final uriStr = uri.toString();
+    String? dataParam;
+    
     if (uri.queryParameters.containsKey('data')) {
+      dataParam = uri.queryParameters['data'];
+    } else if (uriStr.contains('data=')) {
+      final parts = uriStr.split('data=');
+      if (parts.length > 1) {
+        dataParam = parts[1].split('&').first;
+      }
+    }
+
+    if (dataParam != null) {
       try {
-        final base64String = uri.queryParameters['data']!;
-        final jsonString = utf8.decode(base64Url.decode(base64String));
+        final base64String = dataParam;
+        
+        // Add padding if missing
+        String normalized = base64String;
+        while (normalized.length % 4 != 0) {
+          normalized += '=';
+        }
+        
+        final jsonString = utf8.decode(base64Url.decode(normalized));
         final payload = json.decode(jsonString);
 
         if (payload.containsKey('zmaqr') && payload['zmaqr'] == 'v1') {
@@ -150,7 +170,12 @@ class _FlowControllerState extends State<FlowController> {
           return; // Skip standard flow
         }
       } catch (e) {
-        // Fallback to normal flow if data parsing fails
+        setState(() {
+          _deepLinkError = e.toString();
+          _debugUrl = uriStr;
+          _step = 'deeplink_error';
+        });
+        return;
       }
     }
   }
@@ -181,6 +206,32 @@ class _FlowControllerState extends State<FlowController> {
 
   @override
   Widget build(BuildContext context) {
+    if (_step == 'deeplink_error') {
+      return Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.error_outline, color: Colors.red, size: 48),
+                const SizedBox(height: 16),
+                const Text('Failed to load QR code profile', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 8),
+                Text('Error: $_deepLinkError', style: const TextStyle(color: Colors.red)),
+                const SizedBox(height: 8),
+                Text('URL: $_debugUrl', style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                const SizedBox(height: 24),
+                ElevatedButton(
+                  onPressed: () => setState(() => _step = 'splash'),
+                  child: const Text('Go to App'),
+                )
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     if (_step == 'scanned') {
       return ScannedProfilesView(
         payerName: _scannedPayerName,
